@@ -1,0 +1,914 @@
+diff --git a/src/components/habit/HabitForm.tsx b/src/components/habit/HabitForm.tsx
+index 8fbf370..f2c6507 100644
+--- a/src/components/habit/HabitForm.tsx
++++ b/src/components/habit/HabitForm.tsx
+@@ -1,3 +1,4 @@
++import { guardPreviewHabitSave } from "@/lib/landingPreview";
+ import { stripSubtitlePeriod } from "@/lib/utils";
+ import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+ import { Link, useNavigate } from "@tanstack/react-router";
+@@ -341,7 +342,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+   const safetyRisk = getSafetyRiskLevel(name, identityLabel);
+   const suggestedIcon = getSuggestedHabitIconValue({ type, name, identityLabel });
+   const displayedIcon = iconSource === "system" ? suggestedIcon : icon;
+-  const onSubmit = withRepositoryAction(async (e: React.FormEvent) => {
++  const onSubmit = guardPreviewHabitSave(withRepositoryAction(async (e: React.FormEvent) => {
+     e.preventDefault();
+     if (!name.trim()) return;
+     const startDateIso = localDateValueToIso(startDate);
+@@ -383,7 +384,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+       }
+       navigate({ to: "/habits", search: { type: saved.type ?? type } });
+     }
+-  });
++  }));
+   function cancel() {
+     if (onCancel) {
+       onCancel();
+@@ -539,7 +540,7 @@ function HabitEditForm({
+     trackingMethod === "occurrence" &&
+     frequencyGoalEnabled &&
+     (!Number.isFinite(numericFrequencyGoalTarget) || numericFrequencyGoalTarget < 1);
+-  const onSubmit = withRepositoryAction(async (e: React.FormEvent) => {
++  const onSubmit = guardPreviewHabitSave(withRepositoryAction(async (e: React.FormEvent) => {
+     e.preventDefault();
+     if (!name.trim()) return;
+     const startDateIso = localDateValueToIso(startDate);
+@@ -608,7 +609,7 @@ function HabitEditForm({
+       }
+       navigate({ to: "/habits", search: { type: saved.type ?? type } });
+     }
+-  });
++  }));
+   function cancel() {
+     if (onCancel) {
+       onCancel();
+diff --git a/src/components/habit/QuickSetup.tsx b/src/components/habit/QuickSetup.tsx
+index e38887f..4cc0aca 100644
+--- a/src/components/habit/QuickSetup.tsx
++++ b/src/components/habit/QuickSetup.tsx
+@@ -1,3 +1,4 @@
++import { guardPreviewHabitSave } from "@/lib/landingPreview";
+ import { stripSubtitlePeriod } from "@/lib/utils";
+ import { useMemo, useState } from "react";
+ import { Link, useNavigate } from "@tanstack/react-router";
+@@ -140,7 +141,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+     }
+     setStep("template");
+   }
+-  const quickStart = withRepositoryAction(async (t: HabitTemplate) => {
++  const quickStart = guardPreviewHabitSave(withRepositoryAction(async (t: HabitTemplate) => {
+     if (!area) return;
+     const d = templateToDraft(t, defaultType, area);
+     const existing = findActiveHabitByName(repositoryReads.habits.list(), d.name);
+@@ -157,7 +158,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+       flags.celebrate.set(saved.id);
+       navigate({ to: "/habits", search: { type: saved.type ?? defaultType } });
+     }
+-  });
++  }));
+   function customize(t: HabitTemplate) {
+     if (!area) return;
+     setDuplicate(null);
+@@ -165,7 +166,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+     setDraft(templateToDraft(t, defaultType, area));
+     setStep("review");
+   }
+-  const save = withRepositoryAction(async () => {
++  const save = guardPreviewHabitSave(withRepositoryAction(async () => {
+     if (!draft || !draft.name.trim()) return;
+     const startDateIso = localDateValueToIso(draft.startDate);
+     if (!startDateIso || isFutureLocalDateValue(draft.startDate)) return;
+@@ -196,7 +197,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+       flags.celebrate.set(saved.id);
+       navigate({ to: "/habits", search: { type: saved.type ?? draft.type } });
+     }
+-  });
++  }));
+   function back() {
+     setDuplicate(null);
+     if (step === "template") setStep("area");
+diff --git a/src/components/ui/drawer.tsx b/src/components/ui/drawer.tsx
+index 416807e..8f95cf1 100644
+--- a/src/components/ui/drawer.tsx
++++ b/src/components/ui/drawer.tsx
+@@ -9,6 +9,7 @@ import { useAppFrame } from "@/hooks/use-app-frame";
+ import { RepositoryFeedback } from "@/components/layout/RepositoryBoundary";
+ import { useRepositoryRequiresData } from "@/hooks/use-repository";
+ import type { RuntimeRepository } from "@/lib/runtimeRepository";
++import { isLandingPreview } from "@/lib/landingPreview";
+ const Drawer = ({
+   shouldScaleBackground = false,
+   ...props
+@@ -39,6 +40,7 @@ const DrawerOverlay = React.forwardRef<
+ DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName;
+ function DrawerRepositoryBoundary({ children }: { children: React.ReactNode }) {
+   const requiresData = useRepositoryRequiresData();
++  if (isLandingPreview()) return <>{children}</>;
+   return cutoverRuntime ? (
+     <CutoverBoundary runtime={cutoverRuntime} inline requiresData={requiresData}>
+       {children}
+@@ -114,7 +116,7 @@ const DrawerContent = React.forwardRef<
+           )}
+           {...props}
+         >
+-          {hideDefaultClose && cutoverRuntime && <BlockedDrawerClose runtime={cutoverRuntime} />}
++          {hideDefaultClose && cutoverRuntime && !isLandingPreview() && <BlockedDrawerClose runtime={cutoverRuntime} />}
+           {!hideDefaultClose && (
+             <DrawerPrimitive.Close
+               type="button"
+diff --git a/src/lib/appRepository.ts b/src/lib/appRepository.ts
+index 4ac277a..4714736 100644
+--- a/src/lib/appRepository.ts
++++ b/src/lib/appRepository.ts
+@@ -1,12 +1,14 @@
+ import { IDB_MIGRATION_ROLLOUT_ENABLED } from "./cutoverGate";
+ import { RuntimeRepository } from "./runtimeRepository";
+ import type { Repository } from "./repository";
++import { isLandingPreview } from "./landingPreview";
++import { MemoryPreviewRuntime } from "./memoryPreviewRuntime";
+ 
+ // Construction performs no I/O. The root initializes this page-lifetime facade
+ // after mount. Existing authority is honored even when new migrations are off.
+ export const cutoverRuntime = new RuntimeRepository({
+   migrationRolloutEnabled: IDB_MIGRATION_ROLLOUT_ENABLED,
+ });
+-export const repository: Repository = cutoverRuntime;
++export const repository: Repository = isLandingPreview() ? new MemoryPreviewRuntime() : cutoverRuntime;
+ 
+ if (import.meta.hot) import.meta.hot.dispose(() => repository.dispose());
+diff --git a/src/router.tsx b/src/router.tsx
+index f500b3b..2198f96 100644
+--- a/src/router.tsx
++++ b/src/router.tsx
+@@ -1,18 +1,32 @@
+ import { RoutePendingSkeleton } from "@/components/ui-x/RouteLoadingSkeleton";
+-import { createRouter } from "@tanstack/react-router";
++import { createMemoryHistory, createRouter } from "@tanstack/react-router";
++import { getPreviewEnvironment, isAllowedPreviewPath, isLandingPreview, limitLandingPreview } from "./lib/landingPreview";
+ import { routeTree } from "./routeTree.gen";
+ 
+ export const getRouter = () => {
+   const router = createRouter({
+     routeTree,
++    ...(isLandingPreview() ? { history: createMemoryHistory({ initialEntries: ["/habits?type=bad"] }) } : {}),
+     scrollRestoration: true,
+     defaultPendingComponent: RoutePendingSkeleton,
+     defaultPendingMs: 150,
+     defaultPendingMinMs: 0,
+     scrollToTopSelectors: ["#app-scroll"],
+-    defaultPreload: "intent",
++    defaultPreload: isLandingPreview() ? false : "intent",
+     defaultPreloadStaleTime: 30_000,
+   });
+ 
++  if (isLandingPreview()) {
++    router.history.block({
++      enableBeforeUnload: false,
++      blockerFn: ({ nextLocation }) => {
++        if (getPreviewEnvironment()?.locked) return true;
++        if (isAllowedPreviewPath(nextLocation.pathname)) return false;
++        limitLandingPreview("navigation");
++        return true;
++      },
++    });
++  }
++
+   return router;
+ };
+diff --git a/src/routes/__root.tsx b/src/routes/__root.tsx
+index 28af528..a083d3a 100644
+--- a/src/routes/__root.tsx
++++ b/src/routes/__root.tsx
+@@ -8,7 +8,7 @@ import {
+   HeadContent,
+   Scripts,
+ } from "@tanstack/react-router";
+-import { useEffect, type ReactNode } from "react";
++import { useEffect, useState, type ReactNode } from "react";
+ import appCss from "../styles.css?url";
+ import { reportLovableError } from "../lib/lovable-error-reporting";
+ import { LanguageProvider } from "@/components/layout/LanguageProvider";
+@@ -17,6 +17,7 @@ import { useLanguage } from "@/lib/i18n";
+ import { repository, cutoverRuntime } from "@/lib/appRepository";
+ import { CutoverBoundary } from "@/components/layout/CutoverBoundary";
+ import { RepositoryBoundary } from "@/components/layout/RepositoryBoundary";
++import { PREVIEW_INIT_SCRIPT, getPreviewEnvironment, isAllowedPreviewPath, isLandingPreview, limitLandingPreview, startPreviewBridgeWhenRendered } from "@/lib/landingPreview";
+ const THEME_INIT_SCRIPT = `(() => {  const key = "unloop:v1:theme";  const themeColor = { light: "#ffffff", dark: "#1f1d1a" };  const isValid = (value) => value === "light" || value === "dark" || value === "system";  let preference = "system";  try {    const stored = localStorage.getItem(key);    if (isValid(stored)) preference = stored;  } catch {}  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;  const resolved = preference === "system" ? (systemDark ? "dark" : "light") : preference;  document.documentElement.classList.toggle("dark", resolved === "dark");  document.documentElement.dataset.theme = preference;  document.documentElement.style.colorScheme = resolved;  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor[resolved]);})();`;
+ const FAVICON_INIT_SCRIPT = `(() => {  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;  const icon = document.getElementById("theme-favicon");  const href = systemDark    ? "/official-logo-short-dark.svg?v=7"    : "/official-logo-short-light.svg?v=7";  icon?.setAttribute("href", href);})();`;
+ const LANGUAGE_INIT_SCRIPT = `(() => {  const supported = new Set(["en", "pl", "tr", "pt-PT"]);  let language = "en";  try {    const stored = localStorage.getItem("unloop:v1:language");    if (stored && supported.has(stored)) language = stored;  } catch {}  document.documentElement.lang = language;  if (language !== "en") {    document.documentElement.classList.add("unloop-language-loading");    window.setTimeout(() => document.documentElement.classList.remove("unloop-language-loading"), 3000);  }})();`;
+@@ -146,6 +147,7 @@ function RootShell({ children }: { children: ReactNode }) {
+   return (
+     <html lang="en" suppressHydrationWarning>
+       <head>
++        <script dangerouslySetInnerHTML={{ __html: PREVIEW_INIT_SCRIPT }} />
+         <style>{`.unloop-language-loading body { visibility: hidden; }`}</style>
+         <script dangerouslySetInnerHTML={{ __html: LANGUAGE_INIT_SCRIPT }} />
+         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+@@ -210,8 +212,23 @@ async function clearDevelopmentServiceWorkers() {
+   }
+ }
+ 
++function PreviewReadiness() {
++  const { language } = useLanguage();
++  const [translated, setTranslated] = useState(false);
++  useEffect(() => {
++    if (language === getPreviewEnvironment()?.language) setTranslated(true);
++  }, [language]);
++  useEffect(() => {
++    if (!translated) return;
++    return startPreviewBridgeWhenRendered(repository.initialize());
++  }, [translated]);
++  return null;
++}
++
+ function RootComponent() {
+   const pathname = useRouterState({ select: (state) => state.location.pathname });
++  const [preview, setPreview] = useState(import.meta.env.VITE_LANDING_PREVIEW_BUILD === "1");
++  useEffect(() => setPreview(isLandingPreview()), []);
+   const requiresData =
+     pathname.startsWith("/habits") || pathname === "/urge" || pathname === "/settings";
+   useEffect(() => {
+@@ -240,7 +257,7 @@ function RootComponent() {
+     };
+   }, []);
+   useEffect(() => {
+-    if (!import.meta.env.PROD) void clearDevelopmentServiceWorkers();
++    if (!isLandingPreview() && !import.meta.env.PROD) void clearDevelopmentServiceWorkers();
+   }, []);
+ 
+   useEffect(() => {
+@@ -248,12 +265,18 @@ function RootComponent() {
+     void repository.initialize();
+   }, []);
+ 
++  useEffect(() => {
++    if (preview && !isAllowedPreviewPath(pathname)) limitLandingPreview("navigation");
++  }, [preview, pathname]);
++
+   useEffect(() => {
+     let active = true;
+     let loading = false;
+     let retryTimer: number | undefined;
+     let stopNotificationLoop: (() => void) | undefined;
+ 
++    if (isLandingPreview()) return;
++
+     function startNotificationLoop() {
+       if (!active || loading || stopNotificationLoop || !shouldStartNotificationLoop()) return;
+ 
+@@ -322,12 +345,19 @@ function RootComponent() {
+ 
+   return (
+     <LanguageProvider>
++      {preview && <PreviewReadiness />}
+       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+-      <CutoverBoundary runtime={cutoverRuntime} requiresData={requiresData}>
+-        <RepositoryBoundary requiresData={requiresData}>
+-          <Outlet />
+-        </RepositoryBoundary>
+-      </CutoverBoundary>
++      {preview ? (
++        isAllowedPreviewPath(pathname) ? (
++          <RepositoryBoundary requiresData={requiresData}><Outlet /></RepositoryBoundary>
++        ) : null
++      ) : (
++        <CutoverBoundary runtime={cutoverRuntime} requiresData={requiresData}>
++          <RepositoryBoundary requiresData={requiresData}>
++            <Outlet />
++          </RepositoryBoundary>
++        </CutoverBoundary>
++      )}
+     </LanguageProvider>
+   );
+ }
+diff --git b/src/lib/landingPreview.test.ts b/src/lib/landingPreview.test.ts
+new file mode 100644
+index 0000000..f4fef06
+--- /dev/null
++++ b/src/lib/landingPreview.test.ts
+@@ -0,0 +1,367 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import {
++  PREVIEW_CHANNEL,
++  PREVIEW_INIT_SCRIPT,
++  acceptsPreviewMessage,
++  getPreviewEnvironment,
++  guardPreviewHabitSave,
++  isAllowedPreviewPath,
++  isLandingPreview,
++  limitLandingPreview,
++  startPreviewBridge,
++  startPreviewBridgeWhenRendered,
++} from "./landingPreview";
++import { MemoryPreviewRuntime } from "./memoryPreviewRuntime";
++import { getPreviousBuildDayKey } from "./dailyRecap";
++
++const parentOrigin = "https://landing.example";
++const session = "8ee8f376-0042-43b8-afdc-5f3fe4e55840";
++const localDescriptor = Object.getOwnPropertyDescriptor(window, "localStorage")!;
++const sessionDescriptor = Object.getOwnPropertyDescriptor(window, "sessionStorage")!;
++const parentDescriptor = Object.getOwnPropertyDescriptor(window, "parent")!;
++const referrerDescriptor = Object.getOwnPropertyDescriptor(document, "referrer");
++const fontsDescriptor = Object.getOwnPropertyDescriptor(document, "fonts");
++let parent: { postMessage: ReturnType<typeof vi.fn> };
++
++function bootstrap(query = `landingPreview=1&previewParent=${encodeURIComponent(parentOrigin)}&previewSession=${session}`) {
++  window.history.replaceState({}, "", `/habits?${query}`);
++  new Function("window", "document", PREVIEW_INIT_SCRIPT)(window, document);
++}
++
++function event(overrides: Record<string, unknown> = {}) {
++  return new MessageEvent("message", {
++    origin: parentOrigin,
++    source: parent as unknown as Window,
++    data: { channel: PREVIEW_CHANNEL, version: 1, session, type: "connect" },
++    ...overrides,
++  });
++}
++
++beforeEach(() => {
++  parent = { postMessage: vi.fn() };
++  Object.defineProperty(window, "parent", { configurable: true, value: parent });
++  Object.defineProperty(document, "referrer", { configurable: true, value: `${parentOrigin}/` });
++  window.name = "";
++  delete window.__UNLOOPS_LANDING_PREVIEW__;
++  document.documentElement.inert = false;
++});
++
++afterEach(() => {
++  Object.defineProperty(window, "localStorage", localDescriptor);
++  Object.defineProperty(window, "sessionStorage", sessionDescriptor);
++  Object.defineProperty(window, "parent", parentDescriptor);
++  if (referrerDescriptor) Object.defineProperty(document, "referrer", referrerDescriptor);
++  else delete (document as unknown as Record<string, unknown>).referrer;
++  if (fontsDescriptor) Object.defineProperty(document, "fonts", fontsDescriptor);
++  else delete (document as unknown as Record<string, unknown>).fonts;
++  window.name = "";
++  delete window.__UNLOOPS_LANDING_PREVIEW__;
++  document.documentElement.inert = false;
++  vi.restoreAllMocks();
++});
++
++describe("landing preview bootstrap", () => {
++  it("leaves normal embedded visits and top-level app visits untouched", () => {
++    const original = window.localStorage;
++    bootstrap("type=bad");
++    expect(isLandingPreview()).toBe(false);
++    expect(window.localStorage).toBe(original);
++    Object.defineProperty(window, "parent", { configurable: true, value: window });
++    bootstrap();
++    expect(isLandingPreview()).toBe(false);
++    expect(window.localStorage).toBe(original);
++  });
++
++  it("installs private memory stores before app code without reading persistent storage", () => {
++    const read = vi.spyOn(Storage.prototype, "getItem");
++    const write = vi.spyOn(Storage.prototype, "setItem");
++    bootstrap();
++    expect(window.localStorage.getItem("unloop:v1:onboardingComplete")).toBe("true");
++    expect(window.localStorage.getItem("unloop:v1:theme")).toBe("dark");
++    expect(window.localStorage.getItem("unloop:v1:language")).toBe("en");
++    expect(window.localStorage.getItem("unloops:daily-recap-last-shown")).toBe(getPreviousBuildDayKey());
++    expect(window.localStorage.getItem("unloop:v1:habits")).toBeNull();
++    window.localStorage.setItem("unloop:v1:habits", "[]");
++    window.sessionStorage.setItem("draft", "example");
++    expect(window.localStorage.getItem("unloop:v1:habits")).toBe("[]");
++    expect(window.sessionStorage.getItem("draft")).toBe("example");
++    expect(read).not.toHaveBeenCalled();
++    expect(write).not.toHaveBeenCalled();
++    expect(getPreviewEnvironment()).toMatchObject({ valid: true, isolated: true, locked: false, session });
++  });
++
++  it.each([
++    "landingPreview=1",
++    `landingPreview=1&previewParent=javascript:alert(1)&previewSession=${session}`,
++    `landingPreview=1&previewParent=${encodeURIComponent(parentOrigin)}&previewSession=invalid`,
++    `landingPreview=1&previewParent=${encodeURIComponent(parentOrigin + "/path")}&previewSession=${session}`,
++  ])("fails closed for malformed iframe requests: %s", query => {
++    const read = vi.spyOn(Storage.prototype, "getItem");
++    bootstrap(query);
++    expect(isLandingPreview()).toBe(true);
++    expect(getPreviewEnvironment()).toMatchObject({ valid: false, isolated: true, locked: true });
++    expect(document.documentElement.inert).toBe(true);
++    expect(read).not.toHaveBeenCalled();
++  });
++
++  it("retains only preview configuration through reload and new parameters override it", () => {
++    bootstrap();
++    window.localStorage.setItem("draft", "not retained");
++    window.localStorage.setItem("unloop:v1:onboardingComplete", "false");
++    window.localStorage.setItem("unloop:v1:theme", "light");
++    window.localStorage.setItem("unloops:daily-recap-last-shown", "2000-01-01");
++    bootstrap("type=bad");
++    expect(getPreviewEnvironment()?.session).toBe(session);
++    expect(window.localStorage.getItem("draft")).toBeNull();
++    expect(window.localStorage.getItem("unloop:v1:onboardingComplete")).toBe("true");
++    expect(window.localStorage.getItem("unloop:v1:theme")).toBe("dark");
++    expect(window.localStorage.getItem("unloops:daily-recap-last-shown")).toBe(getPreviousBuildDayKey());
++    const next = "7f14b5e2-f8e2-4b14-8a39-a89133b0dd35";
++    bootstrap(`landingPreview=1&previewParent=${encodeURIComponent(parentOrigin)}&previewSession=${next}`);
++    expect(getPreviewEnvironment()?.session).toBe(next);
++    expect(window.localStorage.getItem("unloop:v1:onboardingComplete")).toBe("true");
++    expect(window.localStorage.getItem("unloop:v1:theme")).toBe("dark");
++  });
++
++  it("seeds the real app language from the landing locale and retains it through reload", () => {
++    const query = `landingPreview=1&previewParent=${encodeURIComponent(parentOrigin)}&previewSession=${session}`;
++    for (const language of ["en", "pl", "pt-PT", "tr"]) {
++      bootstrap(`${query}&previewLanguage=${language}`);
++      expect(getPreviewEnvironment()?.language).toBe(language);
++      expect(window.localStorage.getItem("unloop:v1:language")).toBe(language);
++      window.localStorage.setItem("unloop:v1:language", language === "en" ? "tr" : "en");
++      bootstrap("type=bad");
++      expect(window.localStorage.getItem("unloop:v1:language")).toBe(language);
++      expect(JSON.parse(window.name.slice("unloops:landing-preview:".length))).toEqual({ parentOrigin, session, language, theme: "dark" });
++    }
++    bootstrap(`${query}&previewLanguage=pl`);
++    bootstrap(`${query}&previewLanguage=pt-PT`);
++    expect(window.localStorage.getItem("unloop:v1:language")).toBe("pt-PT");
++  });
++
++  it("defaults missing or unsupported locale configuration to English without escaping isolation", () => {
++    const query = `landingPreview=1&previewParent=${encodeURIComponent(parentOrigin)}&previewSession=${session}`;
++    for (const language of [undefined, null, "pt", "invalid", ["pl"], { language: "tr" }, 1]) {
++      window.name = "unloops:landing-preview:" + JSON.stringify({ parentOrigin, session, language });
++      bootstrap("type=bad");
++      expect(getPreviewEnvironment()).toMatchObject({ valid: true, isolated: true, language: "en" });
++      expect(window.localStorage.getItem("unloop:v1:language")).toBe("en");
++    }
++    bootstrap(`${query}&previewLanguage=invalid`);
++    expect(window.localStorage.getItem("unloop:v1:language")).toBe("en");
++  });
++
++  it("seeds and retains the landing theme with a primitive-only dark fallback", () => {
++    const query = `landingPreview=1&previewParent=${encodeURIComponent(parentOrigin)}&previewSession=${session}`;
++    for (const theme of ["light", "dark"]) {
++      bootstrap(`${query}&previewTheme=${theme}`);
++      expect(getPreviewEnvironment()?.theme).toBe(theme);
++      expect(window.localStorage.getItem("unloop:v1:theme")).toBe(theme);
++      bootstrap("type=bad");
++      expect(window.localStorage.getItem("unloop:v1:theme")).toBe(theme);
++    }
++    for (const theme of [undefined, null, "system", "invalid", ["light"], { theme: "dark" }, 1]) {
++      window.name = "unloops:landing-preview:" + JSON.stringify({ parentOrigin, session, theme });
++      bootstrap("type=bad");
++      expect(getPreviewEnvironment()).toMatchObject({ valid: true, isolated: true, theme: "dark" });
++      expect(window.localStorage.getItem("unloop:v1:theme")).toBe("dark");
++    }
++    bootstrap(`${query}&previewTheme=light`);
++    bootstrap(`${query}&previewTheme=dark`);
++    expect(window.localStorage.getItem("unloop:v1:theme")).toBe("dark");
++  });
++
++  it("rejects a mismatched actual parent origin", () => {
++    Object.defineProperty(document, "referrer", { configurable: true, value: "https://other.example/" });
++    bootstrap();
++    expect(getPreviewEnvironment()?.valid).toBe(false);
++    expect(document.documentElement.inert).toBe(true);
++  });
++
++  it("fails closed for standalone preview-build artifacts with missing configuration", () => {
++    Object.defineProperty(window, "parent", { configurable: true, value: window });
++    window.history.replaceState({}, "", "/habits");
++    const compiledPreview = PREVIEW_INIT_SCRIPT.replace(/const previewBuild = (true|false);/, "const previewBuild = true;");
++    const read = vi.spyOn(Storage.prototype, "getItem");
++    new Function("window", "document", compiledPreview)(window, document);
++    expect(getPreviewEnvironment()).toMatchObject({ active: true, valid: false, isolated: true, locked: true });
++    expect(document.documentElement.inert).toBe(true);
++    expect(read).not.toHaveBeenCalled();
++  });
++
++  it("fails closed for malformed retained preview configuration", () => {
++    window.name = "unloops:landing-preview:null";
++    bootstrap("type=bad");
++    expect(getPreviewEnvironment()).toMatchObject({ active: true, valid: false, isolated: true, locked: true });
++    expect(document.documentElement.inert).toBe(true);
++  });
++});
++
++describe("preview protocol and semantic guards", () => {
++  it("validates exact source, origin, channel, version, and session", () => {
++    bootstrap();
++    expect(acceptsPreviewMessage(event())).toBe(true);
++    expect(acceptsPreviewMessage(event({ origin: "https://other.example" }))).toBe(false);
++    expect(acceptsPreviewMessage(event({ source: window }))).toBe(false);
++    for (const patch of [{ session: "other" }, { version: 2 }, { channel: "other" }, { type: "other" }]) {
++      expect(acceptsPreviewMessage(event({ data: { channel: PREVIEW_CHANNEL, version: 1, session, type: "connect", ...patch } }))).toBe(false);
++    }
++  });
++
++  it("announces readiness and reconnects only to the configured parent", () => {
++    bootstrap();
++    const stop = startPreviewBridge();
++    expect(parent.postMessage).toHaveBeenLastCalledWith(expect.objectContaining({ channel: PREVIEW_CHANNEL, version: 1, type: "ready", session }), parentOrigin);
++    const count = parent.postMessage.mock.calls.length;
++    window.dispatchEvent(event({ origin: "https://other.example" }));
++    expect(parent.postMessage).toHaveBeenCalledTimes(count);
++    window.dispatchEvent(event());
++    expect(parent.postMessage).toHaveBeenCalledTimes(count + 1);
++    stop();
++  });
++
++  it("keeps the preview unavailable until initialization, fonts, and two render frames finish", async () => {
++    bootstrap();
++    let initialize!: () => void;
++    let loadFonts!: () => void;
++    const initialization = new Promise<void>(resolve => initialize = resolve);
++    const fonts = new Promise<void>(resolve => loadFonts = resolve);
++    Object.defineProperty(document, "fonts", { configurable: true, value: { ready: fonts } });
++    const frames: FrameRequestCallback[] = [];
++    vi.spyOn(window, "requestAnimationFrame").mockImplementation(callback => frames.push(callback));
++    const stop = startPreviewBridgeWhenRendered(initialization);
++    window.dispatchEvent(event());
++    expect(parent.postMessage).not.toHaveBeenCalled();
++    initialize();
++    await initialization;
++    expect(frames).toHaveLength(0);
++    loadFonts();
++    await Promise.all([initialization, fonts]);
++    await Promise.resolve();
++    expect(frames).toHaveLength(1);
++    expect(getPreviewEnvironment()?.ready).toBe(false);
++    frames.shift()!(0);
++    expect(getPreviewEnvironment()?.ready).toBe(false);
++    frames.shift()!(0);
++    expect(getPreviewEnvironment()?.ready).toBe(true);
++    expect(parent.postMessage).toHaveBeenLastCalledWith(expect.objectContaining({ type: "ready", session }), parentOrigin);
++    stop();
++    const count = parent.postMessage.mock.calls.length;
++    window.dispatchEvent(event());
++    expect(parent.postMessage).toHaveBeenCalledTimes(count);
++  });
++
++  it("does not announce readiness after its loading experience unmounts", async () => {
++    bootstrap();
++    let initialize!: () => void;
++    const initialization = new Promise<void>(resolve => initialize = resolve);
++    const schedule = vi.spyOn(window, "requestAnimationFrame");
++    const stop = startPreviewBridgeWhenRendered(initialization);
++    stop();
++    initialize();
++    await initialization;
++    await Promise.resolve();
++    expect(schedule).not.toHaveBeenCalled();
++    expect(parent.postMessage).not.toHaveBeenCalled();
++    expect(getPreviewEnvironment()?.ready).toBe(false);
++  });
++
++  it("does not expose an app whose initialization failed", async () => {
++    bootstrap();
++    const initialization = Promise.reject(new Error("Preview initialization failed"));
++    const stop = startPreviewBridgeWhenRendered(initialization);
++    await initialization.catch(() => {});
++    await Promise.resolve();
++    expect(parent.postMessage).not.toHaveBeenCalled();
++    expect(getPreviewEnvironment()?.ready).toBe(false);
++    stop();
++  });
++
++  it("validates theme commands without weakening source, origin, or session checks", () => {
++    bootstrap();
++    const data = { channel: PREVIEW_CHANNEL, version: 1, session, type: "set-theme", theme: "light" };
++    expect(acceptsPreviewMessage(event({ data }))).toBe(true);
++    expect(acceptsPreviewMessage(event({ data: { ...data, theme: "dark" } }))).toBe(true);
++    for (const theme of [undefined, null, "system", "invalid", ["light"], new String("dark"), {}, 1]) {
++      expect(acceptsPreviewMessage(event({ data: { ...data, theme } }))).toBe(false);
++    }
++    for (const override of [{ origin: "https://other.example" }, { source: window }, { data: { ...data, session: "old-session" } }, { data: { ...data, channel: "other" } }, { data: { ...data, version: 2 } }]) {
++      expect(acceptsPreviewMessage(event({ data, ...override }))).toBe(false);
++    }
++  });
++
++  it("applies live themes through real app helpers while preserving preview state and its lock", () => {
++    bootstrap();
++    const stop = startPreviewBridge();
++    const location = window.location.href;
++    window.localStorage.setItem("draft", "in-progress habit details");
++    const change = (theme: "light" | "dark") => window.dispatchEvent(event({ data: { channel: PREVIEW_CHANNEL, version: 1, session, type: "set-theme", theme } }));
++    const themeChanged = vi.fn();
++    window.addEventListener("unloop:theme", themeChanged);
++    try {
++      change("light");
++      expect(window.localStorage.getItem("unloop:v1:theme")).toBe("light");
++      expect(document.documentElement.classList.contains("dark")).toBe(false);
++      expect(document.documentElement.dataset.theme).toBe("light");
++      expect(themeChanged).toHaveBeenCalledTimes(1);
++      expect(window.location.href).toBe(location);
++      expect(window.localStorage.getItem("draft")).toBe("in-progress habit details");
++      expect(getPreviewEnvironment()).toMatchObject({ session, theme: "light", locked: false });
++      limitLandingPreview("habit-save");
++      change("dark");
++      expect(window.localStorage.getItem("unloop:v1:theme")).toBe("dark");
++      expect(document.documentElement.classList.contains("dark")).toBe(true);
++      expect(document.documentElement.inert).toBe(true);
++      expect(window.location.href).toBe(location);
++      expect(window.localStorage.getItem("draft")).toBe("in-progress habit details");
++      expect(getPreviewEnvironment()).toMatchObject({ session, theme: "dark", locked: true });
++      expect(JSON.parse(window.name.slice("unloops:landing-preview:".length)).theme).toBe("dark");
++      expect(themeChanged).toHaveBeenCalledTimes(2);
++    } finally {
++      stop();
++      window.removeEventListener("unloop:theme", themeChanged);
++    }
++  });
++
++  it("does not intercept normal saves and stops preview saves before action execution", async () => {
++    const action = vi.fn(async () => true);
++    const guard = guardPreviewHabitSave(action);
++    expect(await guard()).toBe(true);
++    action.mockClear();
++    bootstrap();
++    expect(await guard()).toBe(false);
++    expect(action).not.toHaveBeenCalled();
++    expect(getPreviewEnvironment()?.locked).toBe(true);
++    expect(parent.postMessage).toHaveBeenLastCalledWith(expect.objectContaining({ type: "limit-reached", reason: "habit-save", session }), parentOrigin);
++  });
++
++  it("blocks unrelated paths without a tap counter", () => {
++    for (const path of ["/", "/onboarding", "/habits", "/habits/new", "/habits/new/choose", "/habits/new/manual"]) expect(isAllowedPreviewPath(path)).toBe(true);
++    for (const path of ["/settings", "/api/auth/session", "/support", "/habits/unknown", "/habits/new/../settings"]) expect(isAllowedPreviewPath(path)).toBe(false);
++  });
++
++  it("uses real repository reads in memory and blocks defensive mutation calls", async () => {
++    bootstrap();
++    const runtime = new MemoryPreviewRuntime();
++    await runtime.initialize();
++    expect(runtime.getSnapshot()).toMatchObject({ status: "ready", data: { habits: [] } });
++    expect(runtime.getRuntimeSnapshot()).toMatchObject({ status: "legacy-ready", monitoring: "clean" });
++    void runtime.commands.habits.create({ name: "Not saved" } as never);
++    expect(getPreviewEnvironment()?.locked).toBe(true);
++    expect(runtime.getSnapshot().data?.habits).toHaveLength(0);
++    expect(window.localStorage.getItem("unloop:v1:habits")).toBeNull();
++    runtime.dispose();
++  });
++
++  it("does not inspect persistence if isolation could not be installed", async () => {
++    bootstrap();
++    window.__UNLOOPS_LANDING_PREVIEW__!.isolated = false;
++    const read = vi.spyOn(window.localStorage, "getItem");
++    const runtime = new MemoryPreviewRuntime();
++    await runtime.initialize();
++    expect(runtime.getSnapshot()).toMatchObject({ status: "ready", data: { habits: [] } });
++    expect(read).not.toHaveBeenCalled();
++    expect(limitLandingPreview("navigation")).toBe(true);
++    runtime.dispose();
++  });
++});
+diff --git b/src/lib/landingPreview.ts b/src/lib/landingPreview.ts
+new file mode 100644
+index 0000000..73a5669
+--- /dev/null
++++ b/src/lib/landingPreview.ts
+@@ -0,0 +1,198 @@
++import { applyThemePreference, saveThemePreference } from "./theme";
++
++export const PREVIEW_CHANNEL = "unloops:landing-preview";
++
++export interface PreviewEnvironment {
++  active: true;
++  valid: boolean;
++  isolated: boolean;
++  parentOrigin: string;
++  session: string;
++  language: "en" | "pl" | "pt-PT" | "tr";
++  theme: "light" | "dark";
++  locked: boolean;
++  ready: boolean;
++  reason?: "habit-save" | "navigation";
++}
++
++declare global {
++  interface Window {
++    __UNLOOPS_LANDING_PREVIEW__?: PreviewEnvironment;
++  }
++}
++
++// Runs before theme, language, hydration, or repository code. It never reads
++// browser storage, including when a preview request is malformed.
++export const PREVIEW_INIT_SCRIPT = `(() => { const previewBuild = ${import.meta.env.VITE_LANDING_PREVIEW_BUILD === "1"};` + String.raw`
++  if (window.parent === window && !previewBuild) return;
++  const prefix = "unloops:landing-preview:";
++  const query = new URLSearchParams(window.location.search);
++  let request = null;
++  if (query.has("landingPreview")) {
++    if (query.get("landingPreview") !== "1" && !previewBuild) return;
++    request = { parentOrigin: query.get("previewParent"), session: query.get("previewSession"), language: query.get("previewLanguage"), theme: query.get("previewTheme") };
++  } else if (window.name.startsWith(prefix)) {
++    try {
++      const retained = JSON.parse(window.name.slice(prefix.length));
++      request = retained && typeof retained === "object" ? retained : {};
++    } catch { request = {}; }
++  }
++  if (!request && !previewBuild) return;
++  if (!request) request = {};
++  let valid = false;
++  try {
++    const origin = new URL(request.parentOrigin);
++    valid = window.parent !== window && (origin.protocol === "https:" || origin.protocol === "http:") &&
++      origin.origin === request.parentOrigin &&
++      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(request.session);
++    if (valid && document.referrer) valid = new URL(document.referrer).origin === origin.origin;
++  } catch {}
++  const environment = {
++    active: true, valid, isolated: false,
++    parentOrigin: valid ? request.parentOrigin : "",
++    session: valid ? request.session : "",
++    language: typeof request.language === "string" && ["en", "pl", "pt-PT", "tr"].includes(request.language) ? request.language : "en",
++    theme: request.theme === "light" || request.theme === "dark" ? request.theme : "dark",
++    locked: !valid, ready: false
++  };
++  window.__UNLOOPS_LANDING_PREVIEW__ = environment;
++  const memoryStorage = () => {
++    const values = new Map();
++    return {
++      get length() { return values.size; },
++      getItem(key) { return values.get(String(key)) ?? null; },
++      setItem(key, value) { values.set(String(key), String(value)); },
++      removeItem(key) { values.delete(String(key)); },
++      clear() { values.clear(); },
++      key(index) { return [...values.keys()][Number(index)] ?? null; }
++    };
++  };
++  try {
++    const local = memoryStorage();
++    local.setItem("unloop:v1:onboardingComplete", "true");
++    local.setItem("unloop:v1:theme", environment.theme);
++    local.setItem("unloop:v1:language", environment.language);
++    const previousDay = new Date();
++    previousDay.setDate(previousDay.getDate() - 1);
++    local.setItem("unloops:daily-recap-last-shown", [previousDay.getFullYear(), String(previousDay.getMonth() + 1).padStart(2, "0"), String(previousDay.getDate()).padStart(2, "0")].join("-"));
++    Object.defineProperty(window, "localStorage", { configurable: true, value: local });
++    Object.defineProperty(window, "sessionStorage", { configurable: true, value: memoryStorage() });
++    environment.isolated = true;
++  } catch { environment.valid = false; environment.locked = true; }
++  if (environment.valid) window.name = prefix + JSON.stringify({ parentOrigin: environment.parentOrigin, session: environment.session, language: environment.language, theme: environment.theme });
++  else document.documentElement.inert = true;
++})();`;
++
++export function getPreviewEnvironment(): PreviewEnvironment | undefined {
++  return typeof window === "undefined" ? undefined : window.__UNLOOPS_LANDING_PREVIEW__;
++}
++
++export function isLandingPreview(): boolean {
++  return import.meta.env.VITE_LANDING_PREVIEW_BUILD === "1" || getPreviewEnvironment()?.active === true;
++}
++
++export function isAllowedPreviewPath(pathname: string): boolean {
++  return ["/", "/onboarding", "/habits", "/habits/new", "/habits/new/choose", "/habits/new/manual"].includes(pathname);
++}
++
++function sendPreviewMessage(type: "ready" | "limit-reached") {
++  const environment = getPreviewEnvironment();
++  if (!environment?.valid || !environment.isolated || window.parent === window) return;
++  window.parent.postMessage({
++    channel: PREVIEW_CHANNEL,
++    version: 1,
++    session: environment.session,
++    type,
++    ...(type === "limit-reached" ? { reason: environment.reason } : {}),
++    language: document.documentElement.lang,
++  }, environment.parentOrigin);
++}
++
++export function limitLandingPreview(reason: "habit-save" | "navigation"): boolean {
++  const environment = getPreviewEnvironment();
++  if (!environment) return false;
++  if (!environment.locked) {
++    environment.locked = true;
++    environment.reason = reason;
++    document.documentElement.inert = true;
++  }
++  sendPreviewMessage("limit-reached");
++  return true;
++}
++
++export function acceptsPreviewMessage(event: MessageEvent): boolean {
++  const environment = getPreviewEnvironment();
++  const data = event.data;
++  return Boolean(environment?.valid && environment.isolated &&
++    event.source === window.parent && event.origin === environment.parentOrigin &&
++    data && typeof data === "object" && data.channel === PREVIEW_CHANNEL &&
++    data.version === 1 && data.session === environment.session &&
++    (data.type === "connect" || data.type === "restart" ||
++      (data.type === "set-theme" && (data.theme === "light" || data.theme === "dark"))));
++}
++
++export function startPreviewBridge(): () => void {
++  const environment = getPreviewEnvironment();
++  if (!environment?.valid || !environment.isolated) return () => {};
++  environment.ready = true;
++  const report = () => {
++    sendPreviewMessage("ready");
++    if (environment.locked) sendPreviewMessage("limit-reached");
++  };
++  const receive = (event: MessageEvent) => {
++    if (!acceptsPreviewMessage(event)) return;
++    if (event.data.type === "connect") report();
++    else if (event.data.type === "set-theme") {
++      environment.theme = event.data.theme;
++      saveThemePreference(environment.theme);
++      applyThemePreference(environment.theme);
++      window.name = "unloops:landing-preview:" + JSON.stringify({ parentOrigin: environment.parentOrigin, session: environment.session, language: environment.language, theme: environment.theme });
++    }
++    else {
++      const url = new URL(window.location.href);
++      url.searchParams.set("type", "bad");
++      url.searchParams.set("landingPreview", "1");
++      url.searchParams.set("previewParent", environment.parentOrigin);
++      url.searchParams.set("previewSession", environment.session);
++      url.searchParams.set("previewLanguage", environment.language);
++      url.searchParams.set("previewTheme", environment.theme);
++      window.location.replace(url.href);
++    }
++  };
++  window.addEventListener("message", receive);
++  report();
++  return () => window.removeEventListener("message", receive);
++}
++
++export function startPreviewBridgeWhenRendered(initialization: Promise<void>): () => void {
++  const environment = getPreviewEnvironment();
++  if (!environment?.valid || !environment.isolated) return () => {};
++  let active = true;
++  let frame = 0;
++  let stopBridge = () => {};
++  void Promise.all([initialization, document.fonts?.ready]).then(() => {
++    if (!active) return;
++    frame = requestAnimationFrame(() => {
++      if (!active) return;
++      frame = requestAnimationFrame(() => {
++        if (active) stopBridge = startPreviewBridge();
++      });
++    });
++  }).catch(() => {
++    // The landing page keeps its loading state and offers the existing retry.
++  });
++  return () => {
++    active = false;
++    cancelAnimationFrame(frame);
++    stopBridge();
++  };
++}
++
++export function guardPreviewHabitSave<Args extends unknown[]>(action: (...args: Args) => Promise<boolean>) {
++  return (...args: Args): Promise<boolean> => {
++    if (!isLandingPreview()) return action(...args);
++    (args[0] as { preventDefault?: () => void } | undefined)?.preventDefault?.();
++    limitLandingPreview("habit-save");
++    return Promise.resolve(false);
++  };
++}
+diff --git b/src/lib/memoryPreviewRuntime.ts b/src/lib/memoryPreviewRuntime.ts
+new file mode 100644
+index 0000000..dfce26e
+--- /dev/null
++++ b/src/lib/memoryPreviewRuntime.ts
+@@ -0,0 +1,47 @@
++import { LocalStorageRepository } from "./localStorageRepository";
++import { getPreviewEnvironment, limitLandingPreview } from "./landingPreview";
++import type { Repository, RepositoryCommands, RepositorySnapshot } from "./repository";
++
++const EMPTY: RepositorySnapshot = Object.freeze({
++  status: "ready",
++  data: Object.freeze({ habits: [], slips: [], urges: [], buildEvents: [], checkIns: [], activeUrge: null }),
++});
++const RUNTIME = Object.freeze({ status: "legacy-ready" as const, monitoring: "clean" as const });
++
++/** Uses the app's real legacy reader against the bootstrap's private memory map.
++ * No migration, authority database, shadow persistence, auth, or backup starts. */
++export class MemoryPreviewRuntime implements Repository {
++  private source = new LocalStorageRepository();
++  readonly migrationRolloutEnabled = false;
++  readonly commands: RepositoryCommands;
++
++  constructor() {
++    const block = (object: object, path: string[] = []): object => Object.fromEntries(
++      Object.entries(object).map(([key, value]) => [key, typeof value === "function"
++        ? () => {
++          limitLandingPreview(path[0] === "habits" && key === "create" ? "habit-save" : "navigation");
++          return new Promise<never>(() => {});
++        }
++        : block(value as object, [...path, key])]),
++    );
++    this.commands = block(this.source.commands) as RepositoryCommands;
++  }
++
++  getSnapshot = (): RepositorySnapshot => getPreviewEnvironment()?.isolated ? this.source.getSnapshot() : EMPTY;
++  getServerSnapshot = () => this.source.getServerSnapshot();
++  getRuntimeSnapshot = () => RUNTIME;
++  getRuntimeServerSnapshot = () => RUNTIME;
++  subscribe = (listener: () => void) => this.source.subscribe(listener);
++  subscribeRuntime = this.subscribe;
++  initialize = async () => {
++    if (getPreviewEnvironment()?.isolated) await this.source.initialize();
++  };
++  refresh = async () => {
++    if (getPreviewEnvironment()?.isolated) await this.source.refresh();
++  };
++  exportData = (): Promise<string> => {
++    limitLandingPreview("navigation");
++    return new Promise<never>(() => {});
++  };
++  dispose = () => this.source.dispose();
++}

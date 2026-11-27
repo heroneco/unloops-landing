@@ -1,25 +1,187 @@
 ---
 import '../styles/global.css'
+import { landingLanguages, type LandingLanguage } from '../lib/landing-languages'
 
 interface Props {
-  title: string
-  description: string
+  title?: string
+  description?: string
+  language?: LandingLanguage
+  locale?: string
+  skipToContent?: string
+  themeToLight?: string
+  themeToDark?: string
 }
-
-const { title, description } = Astro.props
+const {
+  title = 'Unloops | Break the habit, not your confidence',
+  description = 'Replace unforgiving streak counters with a 10-minute pause. A free, CBT-inspired habit app with no signup, zero tracking, and on-device privacy.',
+  language = 'en',
+  locale = 'en_GB',
+  skipToContent = 'Skip to content',
+  themeToLight = 'Switch to light mode',
+  themeToDark = 'Switch to dark mode',
+} = Astro.props
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang={language} data-theme-light-label={themeToLight} data-theme-dark-label={themeToDark}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101b22" />
+    <meta name="theme-color" content="#faf8f5" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        let preference = null
+        try {
+          preference = localStorage.getItem('unloops-theme')
+        } catch {}
+        const dark = preference === 'dark' || (preference !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1f1d1a' : '#faf8f5')
+      })()
+    </script>
     <meta name="description" content={description} />
+    <meta name="author" content="Martyna, Unloops" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:site_name" content="Unloops" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {landingLanguages.map(item => <link rel="alternate" hreflang={item.language} href={Astro.site ? new URL(item.path, Astro.site) : item.path} />)}
+    <link rel="alternate" hreflang="x-default" href={Astro.site ? new URL('/', Astro.site) : '/'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-[#101b22] font-sans text-[#f7f4ed] antialiased selection:bg-[#f4b56a] selection:text-[#17232a]">
-    <slot />
-  </body>
+  <body class="min-h-screen font-sans antialiased"><a class="skip-link" href="#top">{skipToContent}</a><slot /></body>
 </html>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+  function readPreference() {
+    try {
+      const saved = localStorage.getItem('unloops-theme')
+      return saved === 'light' || saved === 'dark' ? saved : null
+    } catch {
+      return null
+    }
+  }
+  let preference = readPreference()
+  function applyTheme(dark: boolean) {
+    document.documentElement.classList.toggle('dark', dark)
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1f1d1a' : '#faf8f5')
+    const label = dark ? document.documentElement.dataset.themeLightLabel! : document.documentElement.dataset.themeDarkLabel!
+    toggle?.setAttribute('aria-label', label)
+    toggle?.setAttribute('title', label)
+    toggle?.setAttribute('aria-pressed', String(dark))
+    window.dispatchEvent(new CustomEvent('unloops:theme-change', { detail: { theme: dark ? 'dark' : 'light' } }))
+  }
+  applyTheme(preference ? preference === 'dark' : systemTheme.matches)
+  if (toggle) {
+    toggle.hidden = false
+    toggle.addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark')
+      preference = dark ? 'dark' : 'light'
+      applyTheme(dark)
+      try {
+        localStorage.setItem('unloops-theme', preference)
+      } catch {}
+    })
+  }
+  systemTheme.addEventListener('change', event => {
+    if (!preference) applyTheme(event.matches)
+  })
+  window.addEventListener('storage', event => {
+    if (event.key === 'unloops-theme' || event.key === null) {
+      preference = readPreference()
+      applyTheme(preference ? preference === 'dark' : systemTheme.matches)
+    }
+  })
+</script>
+
+<style is:global>
+  :root {
+    --font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+    --paper: #faf8f5;
+    --surface: #ffffff;
+    --ink: #171512;
+    --muted: #554d48;
+    --line: #171512;
+    --soft-line: #af9f94;
+    --accent: var(--positive);
+    --tint: #f0eeeb;
+    --subtle: #e6f3fb;
+    --positive: #1f5237;
+    --positive-soft: #eaf7f0;
+    --positive-border: #4f8f70;
+    --info: #1f5368;
+    --info-soft: #e8f4f7;
+    --info-border: #4f8296;
+    --terracotta: var(--positive);
+    --terracotta-soft: var(--positive-soft);
+    --terracotta-border: var(--positive-border);
+    --plum: var(--positive);
+    --plum-soft: var(--positive-soft);
+    --plum-border: var(--positive-border);
+    --highlight: #0369a1;
+    --highlight-hover: #075985;
+    --highlight-ink: #ffffff;
+    --hero-highlight: #d9effa;
+    --hero-highlight-ink: #171512;
+    --offset: rgb(23 21 18 / 28%);
+    --overlay: rgb(23 21 18 / 64%);
+    color-scheme: light;
+    background: var(--paper);
+  }
+  :root.dark {
+    --paper: #1f1d1a;
+    --surface: #2b2824;
+    --ink: #f4eee5;
+    --muted: #b9afa4;
+    --line: #aaa095;
+    --soft-line: #6b635b;
+    --accent: var(--positive);
+    --tint: #36322d;
+    --subtle: #283f60;
+    --highlight: #3278b0;
+    --highlight-hover: #2c73aa;
+    --highlight-ink: #ffffff;
+    --hero-highlight: #283f60;
+    --hero-highlight-ink: #f4eee5;
+    --positive: #8ccf9c;
+    --positive-soft: #203528;
+    --positive-border: #568762;
+    --info: #38bdf8;
+    --info-soft: #173648;
+    --info-border: #38bdf8;
+    --terracotta: var(--positive);
+    --terracotta-soft: var(--positive-soft);
+    --terracotta-border: var(--positive-border);
+    --plum: var(--positive);
+    --plum-soft: var(--positive-soft);
+    --plum-border: var(--positive-border);
+    --offset: rgb(0 0 0 / 52%);
+    --overlay: rgb(0 0 0 / 64%);
+    color-scheme: dark;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 25px; }
+  body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: 'Inter', 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, blockquote { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  button[hidden], [hidden] { display: none !important; }
+  * { box-sizing: border-box; }
+  ::selection { color: var(--highlight-ink); background: var(--highlight); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .skip-link { position: fixed; z-index: 100; top: 12px; left: 12px; transform: translateY(-150%); background: var(--highlight); color: var(--highlight-ink); padding: 12px 20px; border: 2px solid var(--highlight-ink); box-shadow: 3px 3px 0 var(--offset); font-size: 14px; font-weight: 700; }
+  .skip-link:focus { transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

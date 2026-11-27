@@ -1,0 +1,45 @@
+---
+import type { LandingLanguage } from '../lib/landing-languages'
+import captures from '../../public/screenshots/loop/build-info.json'
+
+interface Props {
+  screen: string
+  language: LandingLanguage
+  alt: string
+  number: string
+}
+
+const { screen, language, alt, number } = Astro.props
+const light = `/screenshots/loop/${language}/light/${screen}.webp`
+const dark = `/screenshots/loop/${language}/dark/${screen}.webp`
+const lightCapture = captures.files.find(file => file.path === `${language}/light/${screen}.webp`)!
+const darkCapture = captures.files.find(file => file.path === `${language}/dark/${screen}.webp`)!
+---
+
+<figure class:list={['app-screen', { 'plan-screen': screen === 'plan' }]}>
+  <div class="screen-content">
+    <span class="screen-toolbar">
+      <span class="step-number" aria-hidden="true">{number}</span>
+    </span>
+    <span class="screen-frame">
+      <img class="screen-light" src={light} width={lightCapture.pixelWidth} height={lightCapture.pixelHeight} alt={alt} loading="eager" decoding="async" />
+      <img class="screen-dark" src={dark} width={darkCapture.pixelWidth} height={darkCapture.pixelHeight} alt={alt} loading="eager" decoding="async" />
+    </span>
+  </div>
+</figure>
+
+<style>
+  .app-screen { margin: 0; border-bottom: 2px solid var(--story-border); background: #fff; }
+  .plan-screen { background: #e3f4fe; }
+  :global(.dark) .app-screen { background: #1f1d1a; }
+  :global(.dark) .plan-screen { background: #25344a; }
+  .screen-content { display: flex; align-items: center; justify-content: center; position: relative; height: 272px; padding: 60px 16px 20px; color: var(--story-accent); }
+  .screen-toolbar { position: absolute; inset: 14px 16px auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .step-number { display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 4px 8px; border: 2px solid var(--story-border); color: var(--story-accent); background: var(--story-soft); box-shadow: 2px 2px 0 var(--offset); font-family: var(--font-mono); font-size: 13px; font-weight: 750; }
+  .screen-frame { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .screen-dark { display: none; }
+  :global(.dark) .screen-light { display: none; }
+  :global(.dark) .screen-dark { display: block; }
+  @media (max-width: 359px) { .screen-content { padding: 60px 12px 20px; } }
+</style>

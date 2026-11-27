@@ -1,0 +1,15 @@
+---
+import LandingPage from '../../components/LandingPage.astro'
+import { landingLanguages } from '../../lib/landing-languages'
+
+export function getStaticPaths() {
+  return landingLanguages.filter(item => item.language !== 'en').map(item => ({
+    params: { locale: item.path.split('/')[1] },
+    props: { language: item.language },
+  }))
+}
+
+const { language } = Astro.props
+---
+
+<LandingPage language={language} />

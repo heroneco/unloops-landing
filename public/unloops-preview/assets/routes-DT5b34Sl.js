@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-B-hcVAMW.js";import{t}from"./useNavigate-Bbf-vd8T.js";var n=e();function r(){return(0,n.jsx)(t,{to:`/habits`,search:{type:void 0},replace:!0})}export{r as component};

@@ -1,0 +1,1 @@
+var e=`Unloops`,t=`0.1.0`,n=`https://www.buymeacoffee.com/`,r=`https://t.me/`;export{r as i,t as n,n as r,e as t};

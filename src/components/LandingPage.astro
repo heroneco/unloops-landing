@@ -1,0 +1,432 @@
+---
+import Layout from '../layouts/Layout.astro'
+import EmbeddedAppPreview from './EmbeddedAppPreview.astro'
+import AppScreen from './AppScreen.astro'
+import LanguageSwitcher from './LanguageSwitcher.astro'
+import { landingCopy, type LandingLanguage } from '../lib/landing-copy'
+
+interface Props {
+  language?: LandingLanguage
+}
+
+const { language = 'en' } = Astro.props
+const copy = landingCopy[language]
+
+const appUrl = 'https://app.unloops.org/'
+const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--offset)]'
+const pressClasses = 'border-2 border-[var(--line)] shadow-[3px_3px_0px_0px_var(--offset)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all'
+const steps = copy.loop.steps
+const traditional = copy.comparison.traditional
+const unloops = copy.comparison.unloops
+const privacy = copy.privacy.features
+const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split('Eylem')
+---
+
+<Layout language={language} title={copy.meta.title} description={copy.meta.description} locale={copy.meta.locale} skipToContent={copy.a11y.skipToContent} themeToLight={copy.a11y.themeToLight} themeToDark={copy.a11y.themeToDark}>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" /></symbol>
+      <symbol id="icon-device" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M10 5h4m-3 14h2" /></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 4.3A11 11 0 0 1 12 4c6 0 10 8 10 8a18 18 0 0 1-3.1 4M6.2 6.2C3.5 8.5 2 12 2 12s4 8 10 8a10 10 0 0 0 5.8-2.2" /></symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" /></symbol>
+    </defs>
+  </svg>
+
+  <header class="page-divider"><div class="site-header wrap">
+    <a href="#top" class="wordmark" aria-label={copy.a11y.home}><img src="/logos/unloops-wordmark.svg" width="696" height="124" alt="Unloops" class="dark:brightness-0 dark:invert" /></a>
+    <nav class="main-nav" aria-label={copy.a11y.mainNavigation}><a href="#approach">{copy.nav.approach}</a><a href="#how-it-works">{copy.nav.how}</a><a href="#privacy">{copy.nav.privacy}</a></nav>
+    <div class="header-actions">
+      <div class="nav-preferences">
+      <LanguageSwitcher language={language} label={copy.a11y.languageSelector} />
+      <button type="button" id="theme-toggle" class:list={['theme-toggle bg-[var(--surface)]', pressClasses]} aria-label={copy.a11y.themeToDark} aria-pressed="false" hidden>
+        <svg class="hidden dark:block" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
+        <svg class="block dark:hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5a8.5 8.5 0 1 0 9.5 9.5Z" /></svg>
+      </button>
+      </div>
+      <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button button-small', pressClasses]}>{copy.nav.open}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
+    </div>
+  </div></header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker hero-kicker">{copy.hero.freePromise}</p>
+        <h1 id="hero-title">{copy.hero.headline[0]}<br />{copy.hero.headline[1]}<br /><span>{copy.hero.headline[2]}</span></h1>
+        <p class="hero-description">{copy.hero.description}</p>
+        <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button hero-button', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
+        <p class="microcopy">{copy.hero.reassurance}</p>
+        <a href="#how-it-works" class="quiet-link">{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone-preview">
+          <div class="phone-frame w-full max-w-[360px] h-[640px] mx-auto rounded-[36px] border-4 border-[var(--line)] bg-[var(--paper)] overflow-hidden shadow-[8px_8px_0px_0px_var(--offset)] relative">
+            <EmbeddedAppPreview language={language} />
+          </div>
+          <p id="live-preview-caption" class="preview-caption">{copy.hero.previewCaption}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="section-divider" aria-labelledby="approach-title"><div class="section wrap">
+      <div class="section-heading comparison-heading">
+        <div>
+          <p class="kicker">{copy.comparison.kicker}</p>
+          <h2 id="approach-title">{copy.comparison.heading[0]}{language === 'en'
+            ? <> <span class="comparison-emphasis">{copy.comparison.heading[1]}</span></>
+            : copy.comparison.heading[1] && <><br />{copy.comparison.heading[1]}</>}</h2>
+        </div>
+        {copy.comparison.intro && <p class="section-intro">{copy.comparison.intro}</p>}
+      </div>
+      <div class="comparison-grid grid md:grid-cols-2">
+        <article class:list={['comparison-card traditional-card', cardClasses]}>
+          <div class="comparison-card-heading"><span class="card-icon muted"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M8 12h8" /></svg></span><div><p class="mini-label">{copy.comparison.traditionalLabel}</p><h3>{copy.comparison.traditionalTitle}</h3></div><span class="model-tag">{copy.comparison.traditionalTag}</span></div>
+          <ul>{traditional.map((item) => <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M8 12h8" /></svg><span>{item}</span></li>)}</ul>
+          <div class="streak-example" aria-hidden="true"><div class="streak-days"><i></i><i></i><i></i><i></i><i></i><i></i><span>0</span></div><p>{copy.comparison.traditionalFootnote}</p></div>
+        </article>
+        <article class:list={['comparison-card unloops-card', cardClasses]}>
+          <div class="comparison-card-heading"><span class="card-icon"><img src="/logos/unloops-oo.svg" width="234" height="119" alt="" class="dark:brightness-0 dark:invert" /></span><div><p class="mini-label">{copy.comparison.unloopsLabel}</p><h3>{copy.comparison.unloopsTitle}</h3></div><span class="model-tag amber-tag">{copy.comparison.unloopsTag}</span></div>
+          <ul>{unloops.map((item) => <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="m8 12 3 3 5-6" /></svg><span>{item}</span></li>)}</ul>
+          <div class="progress-example" aria-hidden="true"><div class="progress-days"><i></i><i></i><i></i><span>Ⅱ</span><i></i><i></i><i></i><svg><use href="#icon-arrow" /></svg></div><p>{copy.comparison.unloopsFootnote}</p></div>
+        </article>
+      </div><p class="comparison-footnote">{copy.comparison.footnote}</p>
+    </div></section>
+
+    <section id="how-it-works" class="loop-section section-divider" aria-labelledby="loop-title"><div class="wrap section">
+      <div class="centered-heading"><p class="kicker">{copy.loop.kicker}</p><h2 id="loop-title">{copy.loop.heading}</h2><p>{copy.loop.intro}</p></div>
+      <div class="steps-grid grid md:grid-cols-3">
+        {steps.map((step) => <article class:list={['step-card', { 'pause-card': step.number === '2', 'reflection-card': step.number === '3' }, cardClasses]}>
+          <AppScreen screen={step.image} language={language} alt={step.alt} number={step.number} />
+          <div class="step-content">
+            <p class="kicker">{step.number} // {step.kicker}</p>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <div class="step-example"><span class="example-dot"></span>{step.example}</div>
+          </div>
+        </article>)}
+      </div>
+    </div></section>
+
+    <section id="who-its-for" class="section-divider" aria-labelledby="audience-title">
+      <div class="wrap section">
+        <div class="centered-heading">
+          <h2 id="audience-title">{copy.audience.heading}</h2>
+          <p>{copy.audience.intro}</p>
+        </div>
+        <div class="audience-grid">
+          <div class:list={['audience-card', cardClasses]}>
+            <h3>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />
+                <path d="m18 15 4-4" />
+                <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" />
+              </svg>
+              {copy.audience.reduceTitle}
+            </h3>
+            <p>{copy.audience.reduce}</p>
+          </div>
+          <div class:list={['audience-card', cardClasses]}>
+            <h3>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" />
+                <path d="M15 14a5 5 0 0 0-7.584 2" />
+                <path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" />
+              </svg>
+              {copy.audience.buildTitle}
+            </h3>
+            <p>{copy.audience.build}</p>
+          </div>
+        </div>
+        <p class="audience-closing">{copy.audience.closing}</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="section-divider" aria-labelledby="privacy-title"><div class="privacy-section wrap section">
+      <div class="privacy-heading"><div><p class="kicker">{copy.privacy.kicker}</p><h2 id="privacy-title">{copy.privacy.heading[0]}<br />{copy.privacy.heading[1]}</h2><p class="section-intro">{copy.privacy.intro}</p><div class="privacy-stamp"><svg aria-hidden="true"><use href="#icon-lock" /></svg><span>{copy.privacy.stamp}</span></div></div><div class="privacy-features">{privacy.map((feature) => <article class:list={['privacy-card', cardClasses]}><span class="privacy-icon"><svg aria-hidden="true"><use href={`#icon-${feature.icon}`} /></svg></span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>)}</div></div>
+    </div></section>
+
+    <section class="section-divider" aria-labelledby="closing-title"><div class="closing-section wrap"><div><h2 id="closing-title">{copy.closing.heading[0]}<br />{copy.closing.heading[1]}</h2></div><div><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button', pressClasses]}>{copy.closing.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><p>{copy.closing.reassurance}</p></div></div></section>
+  </main>
+
+  <footer class="section-divider">
+    <div class="site-footer wrap">
+    <div class="footer-brand"><a href="#top" class="wordmark" aria-label={copy.a11y.home}><img src="/logos/unloops-wordmark.svg" width="696" height="124" alt="Unloops" class="dark:brightness-0 dark:invert" /></a><span>&copy; {new Date().getFullYear()} Unloops</span></div>
+    <div class="footer-links"><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab}>{copy.footer.openApp}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><a href="#install-guide" id="install-link">{copy.footer.installGuide}</a><LanguageSwitcher language={language} label={copy.a11y.languageSelector} compact /></div>
+    </div>
+    <div class="footer-credit-row"><p class="illustration-credit wrap">{creditBeforeName}<a href="https://www.instagram.com/graphik_hekate/" target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label="Eylem: Instagram">Eylem</a>{creditAfterName}</p></div>
+  </footer>
+
+  <section id="install-guide" class:list={['install-guide wrap', cardClasses]} aria-labelledby="install-title">
+    <div class="install-heading"><div><p class="kicker">{copy.install.kicker}</p><h2 id="install-title">{copy.install.heading}</h2></div><button type="button" class:list={['close-install', pressClasses]} id="close-install" aria-label={copy.install.close} hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg></button></div>
+    <p>{copy.install.introBeforeLink}<a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab}>app.unloops.org</a>{copy.install.introAfterLink}</p>
+    <div class="install-grid grid md:grid-cols-3">{copy.install.platforms.map(platform => <article><h3>{platform.title}</h3><ol>{platform.steps.map(step => <li>{step}</li>)}</ol></article>)}</div>
+    <p class="install-note">{copy.install.note}</p>
+  </section>
+</Layout>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('#install-guide')!
+  const installLink = document.querySelector<HTMLAnchorElement>('#install-link')!
+  const closeInstall = document.querySelector<HTMLButtonElement>('#close-install')!
+  guide.hidden = true
+  closeInstall.hidden = false
+  installLink.setAttribute('aria-expanded', 'false')
+  installLink.setAttribute('aria-controls', 'install-guide')
+  installLink.addEventListener('click', () => {
+    guide.hidden = false
+    installLink.setAttribute('aria-expanded', 'true')
+    const title = document.querySelector<HTMLElement>('#install-title')!
+    title.setAttribute('tabindex', '-1')
+    requestAnimationFrame(() => title.focus({ preventScroll: true }))
+  })
+  closeInstall.addEventListener('click', () => {
+    guide.hidden = true
+    installLink.setAttribute('aria-expanded', 'false')
+    history.replaceState(null, '', `${location.pathname}${location.search}`)
+    installLink.focus()
+  })
+  if (location.hash === '#install-guide') {
+    guide.hidden = false
+    installLink.setAttribute('aria-expanded', 'true')
+  }
+</script>
+
+<style>
+  .svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+  main { overflow: clip; }
+  .wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+  svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  .page-divider { border-bottom: 1px solid var(--soft-line); }
+  .section-divider { border-top: 1px solid var(--soft-line); }
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 104px; }
+  .wordmark { display: inline-flex; flex-shrink: 0; width: 168px; }
+  .wordmark img { width: 100%; height: auto; }
+  .main-nav { display: flex; gap: 24px; font-size: 14px; font-weight: 650; white-space: nowrap; }
+  .main-nav a { text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .main-nav a:hover { text-decoration-line: underline; }
+  .header-actions { display: flex; align-items: center; gap: 14px; }
+  .header-actions > .button { flex: 0 0 224px; width: 224px; min-height: 44px; }
+  .nav-preferences { display: grid; grid-template-columns: max-content 42px; align-items: center; gap: 14px; }
+  .theme-toggle { width: 42px; height: 42px; flex-shrink: 0; padding: 7px; color: var(--ink); border-radius: 6px; }
+  .theme-toggle svg { width: 24px; height: 24px; }
+  .theme-toggle:hover { background: var(--subtle); }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 54px; padding: 14px 22px; border-radius: 5px; border-color: var(--line); background: var(--highlight); color: var(--highlight-ink); font-size: 15px; font-weight: 750; }
+  .button:hover { background: var(--highlight-hover); }
+  .button svg { width: 22px; height: 22px; stroke-width: 2; }
+  .button-small { min-height: 42px; padding: 10px 14px; font-size: 13px; gap: 10px; white-space: nowrap; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: center; gap: 64px; max-width: 1080px; padding-top: 64px; padding-bottom: 80px; }
+  .hero-copy { position: relative; z-index: 2; min-width: 0; max-width: 600px; }
+  .kicker { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: 1.3px; color: var(--accent); text-transform: uppercase; }
+  .hero-kicker { margin-top: 0; margin-bottom: 18px; color: #1f5237; font-size: 16px; font-weight: 800; letter-spacing: 1px; }
+  :global(.dark) .hero-kicker { color: #8ccf9c; }
+  h1 { font-size: clamp(56px, 5.3vw, 74px); font-weight: 800; line-height: 1.1; letter-spacing: -3.7px; }
+  h1 > span { display: inline-block; background: var(--hero-highlight); color: var(--hero-highlight-ink); padding: 0 .12em .07em; margin-top: 5px; margin-left: -.1em; box-shadow: 4px 4px 0 var(--offset); transform: rotate(-1deg); }
+  .hero-description { max-width: 60ch; margin-top: 28px; color: var(--muted); font-size: 18px; line-height: 1.8; }
+  .hero-button { margin-top: 28px; gap: 5px; font-size: 16px; }
+  .hero-button svg { margin-left: 11px; }
+  .microcopy { margin-top: 12px; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.7; }
+  .quiet-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 16px; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+  .quiet-link svg { width: 22px; height: 22px; }
+  .quiet-link:hover { color: var(--accent); }
+  .hero-visual { display: flex; justify-content: center; min-width: 0; width: 100%; }
+  .phone-preview { min-width: 0; width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone-frame { flex-shrink: 0; }
+  .preview-caption { max-width: 360px; margin: 0; padding: 0; color: var(--muted); font-family: var(--font-mono); font-size: 13px; font-weight: 400; line-height: 1.6; text-align: center; }
+  .section { padding-block: 90px 78px; scroll-margin-top: 25px; }
+  h2 { font-size: 40px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.2; }
+  .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 64px; }
+  .section-heading h2, .centered-heading h2, .privacy-heading h2 { margin-top: 16px; }
+  .section-intro { color: var(--muted); font-size: 16px; line-height: 1.9; }
+  .comparison-heading .section-intro { max-width: 405px; }
+  .comparison-emphasis { color: var(--positive); }
+  .comparison-grid { gap: 25px; margin-top: 40px; }
+  .comparison-card { --panel-padding: 27px; border-radius: 7px; padding: 28px var(--panel-padding) 0; overflow: hidden; }
+  .comparison-card-heading { display: flex; align-items: center; gap: 12px; }
+  .card-icon { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 5px; background: var(--subtle); color: var(--accent); border: 2px solid var(--line); }
+  .card-icon > img { width: 36px; height: auto; }
+  .card-icon svg { width: 28px; height: 28px; }
+  .card-icon.muted { color: var(--muted); background: var(--tint); }
+  .mini-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.1px; color: var(--muted); font-weight: 600; }
+  .comparison-card h3 { font-size: 18px; font-weight: 750; letter-spacing: -.5px; margin-top: 4px; }
+  .model-tag { margin-left: auto; padding: 5px 7px; border: 1px solid var(--soft-line); color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .amber-tag { color: var(--highlight-ink); background: var(--highlight); border-color: var(--highlight-ink); }
+  .comparison-card ul { display: grid; gap: 20px; list-style: none; margin-top: 28px; padding: 0; }
+  .comparison-card li { display: flex; gap: 11px; font-size: 16px; line-height: 1.8; color: var(--muted); }
+  .comparison-card li > svg { width: 28px; height: 28px; flex-shrink: 0; margin-top: 1px; }
+  .unloops-card .card-icon { color: var(--info); background: var(--info-soft); border-color: var(--info-border); }
+  .unloops-card li > svg { color: var(--info); }
+  .unloops-card .mini-label { color: var(--info); }
+  .streak-example, .progress-example { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--soft-line); margin-top: 27px; padding-block: 20px; }
+  .streak-example, .progress-example, .step-example, .install-note { margin-inline: calc(-1 * var(--panel-padding)); padding-inline: var(--panel-padding); }
+  .streak-days, .progress-days { display: flex; align-items: center; gap: 5px; }
+  .streak-days i { width: 12px; height: 20px; background: var(--soft-line); border: 1px solid var(--muted); }
+  .streak-days span { width: 24px; height: 26px; border: 1px dashed var(--muted); color: var(--muted); text-align: center; font-size: 14px; }
+  .streak-example p, .progress-example p { font-size: 13px; color: var(--muted); }
+  .progress-days i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .progress-days span { width: 28px; height: 28px; border: 1px solid var(--accent); background: var(--subtle); color: var(--accent); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
+  .progress-days svg { width: 20px; height: 20px; color: var(--accent); }
+  .comparison-footnote { padding-top: 25px; text-align: center; color: var(--muted); font-size: 14px; }
+  .loop-section { background: var(--tint); }
+  .loop-section .section { padding-block: 80px; }
+  .centered-heading { text-align: center; }
+  .centered-heading > p:last-child { margin-top: 16px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+  .steps-grid { gap: 25px; margin-top: 40px; }
+  .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 32px; }
+  .audience-card { border-radius: 6px; padding: 24px; }
+  .audience-card h3 { display: flex; align-items: center; gap: 10px; color: var(--info); font-size: 19px; font-weight: 800; }
+  .audience-card + .audience-card h3 { color: var(--positive); }
+  .audience-card p { margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+  .audience-closing { margin-top: 24px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+  .step-card { --story-accent: var(--info); --story-soft: var(--info-soft); --story-border: var(--info-border); display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; }
+  .pause-card { --story-accent: var(--terracotta); --story-soft: var(--terracotta-soft); --story-border: var(--terracotta-border); }
+  .reflection-card { --story-accent: var(--plum); --story-soft: var(--plum-soft); --story-border: var(--plum-border); }
+  .step-content { --panel-padding: 23px; display: flex; flex-direction: column; flex: 1; padding: 25px var(--panel-padding); }
+  .step-content .kicker { color: var(--story-accent); font-size: 12px; }
+  .step-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -.8px; margin-top: 11px; }
+  .step-content > p:not(.kicker) { font-size: 16px; line-height: 1.9; color: var(--muted); margin-block: 12px 25px; }
+  .step-example { display: flex; align-items: center; gap: 7px; border-top: 1px solid var(--story-border); padding-top: 16px; margin-top: auto; font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .example-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--story-accent); flex-shrink: 0; }
+  .privacy-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .privacy-heading .section-intro { max-width: 450px; margin-top: 23px; }
+  .privacy-stamp { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: var(--positive); }
+  .privacy-stamp svg { width: 24px; height: 24px; }
+  .privacy-stamp span { font-size: 12px; font-family: var(--font-mono); letter-spacing: .8px; font-weight: 600; }
+  .privacy-features { display: grid; gap: 16px; }
+  .privacy-card { display: flex; gap: 16px; align-items: flex-start; border-radius: 5px; padding: 20px; }
+  .privacy-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--positive-border); background: var(--positive-soft); color: var(--positive); }
+  .privacy-icon svg { width: 26px; height: 26px; }
+  .privacy-card h3 { font-size: 18px; font-weight: 750; margin-bottom: 6px; }
+  .privacy-card p { font-size: 16px; line-height: 1.9; color: var(--muted); }
+  .closing-section { display: flex; align-items: center; justify-content: space-between; gap: 35px; padding-block: 60px; }
+  .closing-section h2 { font-size: 32px; letter-spacing: -1.1px; }
+  .closing-section > div:last-child { text-align: center; }
+  .closing-section .button { min-width: 205px; }
+  .closing-section > div:last-child > p { margin-top: 15px; font-size: 14px; color: var(--muted); }
+  .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; flex-wrap: wrap; padding-block: 35px 27px; }
+  .footer-brand { display: flex; align-items: center; gap: 23px; }
+  .footer-brand .wordmark { width: 110px; }
+  .footer-brand > span { font-size: 13px; color: var(--muted); }
+  .footer-links { display: flex; align-items: center; gap: 25px; font-size: 14px; color: var(--muted); }
+  .footer-links a { display: inline-flex; align-items: center; gap: 6px; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-links svg { width: 20px; height: 20px; transform: rotate(-35deg); }
+  .footer-credit-row { border-top: 1px solid var(--soft-line); padding-block: 18px; }
+  .illustration-credit { font-size: 13px; color: var(--muted); font-family: var(--font-mono); letter-spacing: .3px; }
+  .illustration-credit a { color: var(--plum); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+  .illustration-credit a:hover { color: var(--ink); }
+  .install-guide { --panel-padding: 28px; margin-block: 20px 45px; padding: var(--panel-padding); border-radius: 6px; scroll-margin-top: 25px; }
+  .install-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .install-heading h2 { font-size: 28px; margin-top: 10px; letter-spacing: -.8px; }
+  .close-install { padding: 9px; color: var(--ink); background: var(--surface); border-radius: 4px; }
+  .install-guide > p { font-size: 16px; line-height: 1.9; color: var(--muted); margin-top: 17px; }
+  .install-guide > p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .install-grid { gap: 30px; margin-top: 28px; }
+  .install-grid h3 { font-size: 18px; font-weight: 750; margin-bottom: 10px; }
+  .install-grid ol { list-style: decimal; padding-left: 17px; color: var(--muted); font-size: 16px; line-height: 2; }
+  .install-guide .install-note { font-size: 14px; border-top: 1px solid var(--soft-line); padding-top: 17px; margin-top: 25px; }
+  @media (max-width: 1150px) {
+    .main-nav { display: none; }
+    .hero { gap: 48px; }
+    h1 { font-size: clamp(54px, 5.5vw, 62px); }
+    .model-tag { display: none; }
+    .privacy-heading { gap: 40px; }
+    .comparison-card { --panel-padding: 23px; }
+  }
+  @media (max-width: 1000px) {
+    .wrap { width: calc(100% - 64px); }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .hero-copy { max-width: 660px; }
+    .hero-visual { max-width: 360px; margin-inline: auto; }
+    h1 { font-size: clamp(62px, 9.5vw, 76px); }
+    .hero-description { max-width: 60ch; }
+    .comparison-heading { gap: 35px; }
+    .comparison-heading .section-intro { max-width: 315px; font-size: 16px; }
+    h2 { font-size: 35px; }
+    .comparison-card-heading { gap: 10px; }
+    .comparison-card h3 { font-size: 18px; }
+    .comparison-card li { font-size: 16px; }
+    .step-content { --panel-padding: 18px; }
+    .step-card h3 { font-size: 19px; }
+    .steps-grid { gap: 18px; }
+    .step-example { font-size: 13px; }
+    .closing-section h2 { font-size: 28px; }
+    .footer-links { gap: 20px; }
+  }
+  @media (max-width: 767px) {
+    .wrap { width: calc(100% - 40px); }
+    .site-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 12px; padding-block: 22px; }
+    .wordmark { width: 146px; }
+    .header-actions { display: contents; }
+    .nav-preferences { grid-column: 1 / -1; grid-row: 2; grid-template-columns: max-content 40px; justify-content: start; gap: 13px; }
+    .header-actions > .button { grid-column: 2; grid-row: 1; width: 100%; height: 44px; flex-basis: auto; }
+    .theme-toggle { width: 40px; height: 40px; padding: 6px; }
+    .button-small { font-size: 13px; padding-inline: 10px; min-height: 44px; min-width: 0; gap: 8px; white-space: normal; line-height: 1.4; text-align: center; }
+    .hero { padding-top: 42px; padding-bottom: 58px; gap: 36px; }
+    h1 { font-size: clamp(49px, 9.5vw, 72px); letter-spacing: -2.7px; }
+    .hero-description { font-size: 18px; margin-top: 25px; }
+    .hero-kicker { margin-top: 0; font-size: 15px; letter-spacing: 1px; }
+    .hero-button { padding-inline: 20px; font-size: 16px; }
+    .hero-button svg { margin-left: 6px; width: 20px; height: 20px; }
+    .microcopy { font-size: 14px; }
+    .quiet-link { font-size: 14px; }
+    .section { padding-block: 64px 60px; }
+    h2 { font-size: 34px; letter-spacing: -1.3px; }
+    .section-heading { display: block; }
+    .comparison-heading .section-intro { max-width: 500px; margin-top: 22px; font-size: 16px; }
+    .comparison-grid { gap: 23px; margin-top: 30px; }
+    .comparison-card { --panel-padding: 23px; padding-top: 25px; }
+    .comparison-card h3 { font-size: 18px; }
+    .comparison-card li { font-size: 16px; }
+    .model-tag { display: inline-block; font-size: 12px; }
+    .comparison-footnote { font-size: 14px; line-height: 1.8; }
+    .loop-section .section { padding-block: 62px; }
+    .centered-heading { text-align: left; }
+    .centered-heading > p:last-child { font-size: 16px; }
+    .steps-grid { gap: 25px; margin-top: 30px; }
+    .step-content { --panel-padding: 26px; padding-block: 26px; }
+    .step-card h3 { font-size: 24px; }
+    .step-content > p:not(.kicker) { font-size: 16px; }
+    .step-example { font-size: 13px; }
+    .privacy-heading { grid-template-columns: 1fr; gap: 32px; }
+    .privacy-heading .section-intro { max-width: 500px; }
+    .privacy-card { padding: 20px; }
+    .privacy-card p { font-size: 16px; }
+    .privacy-stamp span { font-size: 12px; }
+    .closing-section { display: block; padding-block: 45px; }
+    .closing-section h2 { font-size: 29px; }
+    .closing-section > div:last-child { text-align: left; margin-top: 27px; }
+    .site-footer { gap: 27px; align-items: flex-start; }
+    .footer-brand { width: 100%; justify-content: space-between; gap: 15px; }
+    .footer-links { flex-wrap: wrap; gap: 22px; width: 100%; font-size: 14px; }
+    .illustration-credit { font-size: 13px; }
+    .install-guide { --panel-padding: 22px; }
+    .install-heading h2 { font-size: 25px; }
+    .install-grid { gap: 24px; }
+  }
+  @media (max-width: 600px) {
+    .model-tag { display: none; }
+  }
+  @media (max-width: 479px) {
+    .header-actions > .button { height: 64px; }
+  }
+  @media (max-width: 359px) {
+    .wrap { width: calc(100% - 32px); }
+    .wordmark { width: 130px; }
+    .button-small { font-size: 13px; }
+    .header-actions > .button { height: 80px; }
+    h1 { font-size: 46px; letter-spacing: -2.4px; }
+    :global(html:lang(pl)) h1 > span { font-size: .88em; letter-spacing: -1.8px; }
+    .hero-kicker { font-size: 15px; letter-spacing: .8px; }
+    .hero-button { font-size: 16px; padding-inline: 18px; }
+    .hero-button svg { width: 20px; height: 20px; margin-left: 3px; }
+    .model-tag { display: none; }
+    .comparison-card { --panel-padding: 19px; }
+    .privacy-card { padding: 17px; gap: 12px; }
+    .footer-links { gap: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .button, .theme-toggle { transition: none; }
+  }
+</style>

@@ -1,0 +1,864 @@
+{
+  "format": 1,
+  "generatedAt": "2026-11-27T18:12:12.994Z",
+  "sourceRepository": "https://github.com/heroneco/unloop",
+  "sourceCommit": "0260ff5cbb5f6f96886a723cd63bb789e006dbae",
+  "mode": "genuine-app-element-screenshots",
+  "sourceStylesUnchanged": true,
+  "backendUsed": false,
+  "persistentUserDataUsed": false,
+  "sourceStylesSha256": "b259a339bfb5a36961e78dbba8a37da8060f85e4f50a17d1b4a24e1eebd94b9e",
+  "previewPatchSha256": "51121d7fb2f943c737c2d6f679d4bfd70f02a9c5ce7805fb732c69371046a305",
+  "captureScriptSha256": "b95e457367c4803c42690928166584c54934fecd300db054e9deca2823bc5c46",
+  "sampleHabitTemplate": "phone.doomscrolling",
+  "viewport": {
+    "width": 390,
+    "height": 780
+  },
+  "deviceScaleFactor": 2,
+  "sourceStage": ".astro/unloops-capture-0260ff5c",
+  "captureOnlyChanges": [
+    "Delegate actual domain commands to private memory",
+    "Allow actual habit detail, urge and reflection routes",
+    "Allow actual habit creation through existing controls"
+  ],
+  "screens": {
+    "plan": "Native bounds union of Your triggers and Next helpful action cards",
+    "pause": "Native ten-minute timer circle",
+    "reflect": "Native Pattern and Next move summary card after a private sample reflection"
+  },
+  "files": [
+    {
+      "path": "en/light/plan.webp",
+      "language": "en",
+      "theme": "light",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 23652,
+      "sha256": "bcab6c14b7dd3c1a25485f911759cf5de058895f2c001ab1d655c3867fe2d518",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 433.90625,
+          "width": 350,
+          "height": 70
+        },
+        {
+          "x": 20,
+          "y": 511.90625,
+          "width": 350,
+          "height": 70
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 433,
+        "width": 362,
+        "height": 155
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 310
+    },
+    {
+      "path": "en/light/pause.webp",
+      "language": "en",
+      "theme": "light",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 16064,
+      "sha256": "a96fa7cb2bc8d36e96b001af465cc4ecc22c5c8c1e27384abfe5336ebcb2ba82",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 118,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 112,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "en/light/reflect.webp",
+      "language": "en",
+      "theme": "light",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 15234,
+      "sha256": "d0769980b2c1aa0103ad3defa38ca93814e0219d5b1781b2be3ac57bf02859ae",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 392,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 380,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    },
+    {
+      "path": "en/dark/plan.webp",
+      "language": "en",
+      "theme": "dark",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 22490,
+      "sha256": "3ff802afcc45a248a0557578b49bb19ff793184aaf11ca8118e2d9f2e499f24a",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 433.90625,
+          "width": 350,
+          "height": 70
+        },
+        {
+          "x": 20,
+          "y": 511.90625,
+          "width": 350,
+          "height": 70
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 433,
+        "width": 362,
+        "height": 155
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 310
+    },
+    {
+      "path": "en/dark/pause.webp",
+      "language": "en",
+      "theme": "dark",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 14536,
+      "sha256": "8a1bbb705e33d4a80b7c1879c45ad591ca03a447f5d2c0dcbe36245a0d62ca15",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 118,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 112,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "en/dark/reflect.webp",
+      "language": "en",
+      "theme": "dark",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 14520,
+      "sha256": "1539ed601c10623cde9ac7367664c7623c0a66cfec912886f2702b05a79a8b55",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 392,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 380,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    },
+    {
+      "path": "pl/light/plan.webp",
+      "language": "pl",
+      "theme": "light",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 28622,
+      "sha256": "0182f0ca3947188f7b77b42e36c506a524580f1acbd57e0cb2370e454bb714a3",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 590.90625,
+          "width": 350,
+          "height": 70
+        },
+        {
+          "x": 20,
+          "y": 668.90625,
+          "width": 350,
+          "height": 90
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 590,
+        "width": 362,
+        "height": 175
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 350
+    },
+    {
+      "path": "pl/light/pause.webp",
+      "language": "pl",
+      "theme": "light",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 16164,
+      "sha256": "2dba21b2e5dff35b8c41d82bc5fc3a04f0f0a5d77ec3b0d2bebf5cad6427f95a",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 134,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 128,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "pl/light/reflect.webp",
+      "language": "pl",
+      "theme": "light",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 17742,
+      "sha256": "a117e4b88d106451cff4ecc68475cbbf1dbe1a0a70805b52472392e1ab69b7e6",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 392,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 380,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    },
+    {
+      "path": "pl/dark/plan.webp",
+      "language": "pl",
+      "theme": "dark",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 27130,
+      "sha256": "ad1e0e687d0e6682664685748c8ebda741f0b72192f44dc556db0403eb215ffb",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 590.90625,
+          "width": 350,
+          "height": 70
+        },
+        {
+          "x": 20,
+          "y": 668.90625,
+          "width": 350,
+          "height": 90
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 590,
+        "width": 362,
+        "height": 175
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 350
+    },
+    {
+      "path": "pl/dark/pause.webp",
+      "language": "pl",
+      "theme": "dark",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 14580,
+      "sha256": "f95f9f37ceaf9468507a1603961afba4c78fc91a3c9011aaeb28ef077f4fa001",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 134,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 128,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "pl/dark/reflect.webp",
+      "language": "pl",
+      "theme": "dark",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 16670,
+      "sha256": "718077e537a6e0f82870ada52bb24a649b7bab8a8f0cafb1743868285925442f",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 392,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 380,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    },
+    {
+      "path": "pt-PT/light/plan.webp",
+      "language": "pt-PT",
+      "theme": "light",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 27976,
+      "sha256": "4d45f47729773a9655bb61d63b91553e35872288fa8615f743625efc317fa89e",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 393.90625,
+          "width": 350,
+          "height": 70
+        },
+        {
+          "x": 20,
+          "y": 471.90625,
+          "width": 350,
+          "height": 90
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 393,
+        "width": 362,
+        "height": 175
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 350
+    },
+    {
+      "path": "pt-PT/light/pause.webp",
+      "language": "pt-PT",
+      "theme": "light",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 17220,
+      "sha256": "b48a646c78db3f25407849d7c67401bbf9c17b1ad70262c98af115a60c9c9c6f",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 118,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 112,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "pt-PT/light/reflect.webp",
+      "language": "pt-PT",
+      "theme": "light",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 18170,
+      "sha256": "df39a1bc083c82f8de05bf7cb5b87e0b8e90ce7f96b87e913e4239696c8c1656",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 392,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 380,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    },
+    {
+      "path": "pt-PT/dark/plan.webp",
+      "language": "pt-PT",
+      "theme": "dark",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 26502,
+      "sha256": "d176961859d8fff17dc06d4bb94df724796b9d330363efec89ae2c07522ec583",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 393.90625,
+          "width": 350,
+          "height": 70
+        },
+        {
+          "x": 20,
+          "y": 471.90625,
+          "width": 350,
+          "height": 90
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 393,
+        "width": 362,
+        "height": 175
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 350
+    },
+    {
+      "path": "pt-PT/dark/pause.webp",
+      "language": "pt-PT",
+      "theme": "dark",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 15480,
+      "sha256": "5138f0510af92100b420ee441fb4d7b8bf77d7993cf94b0a24bc7e5258c5491b",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 118,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 112,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "pt-PT/dark/reflect.webp",
+      "language": "pt-PT",
+      "theme": "dark",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 16976,
+      "sha256": "2b986d6aa3e2ad4472f277aed6d30b0f9965639cf150c184b922a66b1fb6623b",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 392,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 380,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    },
+    {
+      "path": "tr/light/plan.webp",
+      "language": "tr",
+      "theme": "light",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 29002,
+      "sha256": "2b6eb9f36df13a599a4b5a08f712b4f31daf8574db5db932b9856e22a8f89bad",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 590.90625,
+          "width": 350,
+          "height": 90
+        },
+        {
+          "x": 20,
+          "y": 688.90625,
+          "width": 350,
+          "height": 90
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 590,
+        "width": 362,
+        "height": 190
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 380
+    },
+    {
+      "path": "tr/light/pause.webp",
+      "language": "tr",
+      "theme": "light",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 17064,
+      "sha256": "eca2a936a644d2bb8b63e545baa9565d952b0f2ee0078541eb773a0a7032fc4e",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 118,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 112,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "tr/light/reflect.webp",
+      "language": "tr",
+      "theme": "light",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 18010,
+      "sha256": "ba984e6e981739ed96b5530bce2c56344cca5cd48689d7bb324cc492cb39e983",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 368,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 356,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    },
+    {
+      "path": "tr/dark/plan.webp",
+      "language": "tr",
+      "theme": "dark",
+      "screen": "plan",
+      "description": "Actual Your triggers and Next helpful action cards",
+      "bytes": 27486,
+      "sha256": "ed08a53498872acbf6c8de4430708d7e4043988231e2c656589a99a1c3e3d600",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 373.90625,
+          "width": 350,
+          "height": 90
+        },
+        {
+          "x": 20,
+          "y": 471.90625,
+          "width": 350,
+          "height": 90
+        }
+      ],
+      "shadowPadding": {
+        "top": 0,
+        "right": 6,
+        "bottom": 6,
+        "left": 6
+      },
+      "clip": {
+        "x": 14,
+        "y": 373,
+        "width": 362,
+        "height": 195
+      },
+      "pixelWidth": 724,
+      "pixelHeight": 390
+    },
+    {
+      "path": "tr/dark/pause.webp",
+      "language": "tr",
+      "theme": "dark",
+      "screen": "pause",
+      "description": "Actual ten-minute pause timer circle and breathing status",
+      "bytes": 14890,
+      "sha256": "f73829509f93c0aac3d98429b8931c7a48779930e368c7b9c0482e3a39ecd7a2",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 109.203125,
+          "y": 118,
+          "width": 171.59375,
+          "height": 171.59375
+        }
+      ],
+      "shadowPadding": 6,
+      "clip": {
+        "x": 103,
+        "y": 112,
+        "width": 184,
+        "height": 184
+      },
+      "pixelWidth": 368,
+      "pixelHeight": 368
+    },
+    {
+      "path": "tr/dark/reflect.webp",
+      "language": "tr",
+      "theme": "dark",
+      "screen": "reflect",
+      "description": "Actual saved reflection Pattern and Next move summary card",
+      "bytes": 16750,
+      "sha256": "fcd0578a934d370a9e5c93193e6f1561263b595c884942bb727a16e774a8e912",
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "capture": "native-element-bounds",
+      "elementBounds": [
+        {
+          "x": 20,
+          "y": 368,
+          "width": 350,
+          "height": 115
+        }
+      ],
+      "shadowPadding": 12,
+      "clip": {
+        "x": 8,
+        "y": 356,
+        "width": 374,
+        "height": 139
+      },
+      "pixelWidth": 748,
+      "pixelHeight": 278
+    }
+  ]
+}

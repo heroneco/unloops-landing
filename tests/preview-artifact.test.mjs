@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import fs from 'node:fs/promises'
+import path from 'node:path'
+import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../public/unloops-preview/', import.meta.url))
+
+test('real app artifact includes every hashed client asset and no backend or service worker', async () => {
+  const metadata = JSON.parse(await fs.readFile(path.join(root, 'build-info.json'), 'utf8'))
+  assert.equal(metadata.sourceCommit, '299ad0da27e927bdd640739dcf39706cd86f2276')
+  assert.equal(metadata.mode, 'isolated-landing-preview')
+  assert.equal(metadata.backendIncluded, false)
+  assert.equal(metadata.sourceStylesUnchanged, true)
+  assert(metadata.files.length > 20)
+  const forbidden = /(^|\/)(sw\.js|manifest\.webmanifest|server|\.env[^/]*)(\/|$)/
+  await Promise.all(metadata.files.map(async file => {
+    const target = path.resolve(root, file.path)
+    const relative = path.relative(root, target)
+    assert(relative && !relative.startsWith('..') && !path.isAbsolute(relative))
+    assert(!forbidden.test(file.path), file.path)
+    const bytes = await fs.readFile(target)
+    assert.equal(bytes.length, file.bytes, file.path)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), file.sha256, file.path)
+  }))
+  const html = await fs.readFile(path.join(root, 'index.html'), 'utf8')
+  assert(html.includes('const previewBuild = true'))
+  assert(html.includes("connect-src 'none'"))
+  assert(html.includes("worker-src 'none'"))
+  assert(!html.includes('rel="manifest"'))
+  assert(!/(?:src|href)="\/(?:assets|images|icons)\//.test(html))
+  const firstScript = html.indexOf('<script')
+  const bootstrap = html.indexOf('const previewBuild = true')
+  const secondScript = html.indexOf('<script', firstScript + 7)
+  assert(firstScript < bootstrap && bootstrap < secondScript, 'Isolation runs before app hydration')
+})

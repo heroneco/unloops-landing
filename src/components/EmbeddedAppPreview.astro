@@ -1,0 +1,184 @@
+---
+import { previewCopy } from '../lib/preview-copy'
+import type { PreviewLanguage } from '../lib/preview-protocol'
+
+interface Props {
+  language?: PreviewLanguage
+}
+
+const appPreviewUrl = import.meta.env.PUBLIC_UNLOOPS_PREVIEW_URL || '/unloops-preview/index.html?type=bad'
+const { language = 'en' } = Astro.props
+const copy = previewCopy[language]
+---
+
+<div id="unloops-app-preview" class="embedded-preview" data-preview-url={appPreviewUrl} data-language={language} data-state="loading">
+  <iframe src="about:blank" class="app-iframe block w-full h-full border-0 bg-[var(--paper)]" title={copy.frameTitle} aria-describedby="live-preview-caption" loading="eager" referrerpolicy="strict-origin" sandbox="allow-scripts allow-same-origin allow-forms" inert aria-hidden="true" tabindex="-1"></iframe>
+  <div class="preview-loading" aria-hidden="true">
+    <div class="loading-content">
+      <img src="/logos/unloops-oo.svg" width="96" height="49" alt="" class="loading-logo dark:brightness-0 dark:invert" />
+      <div class="loading-lines"><span></span><span></span><span></span></div>
+      <div class="loading-panels"><span></span><span></span></div>
+      <p>{copy.loading}</p>
+    </div>
+  </div>
+  <section class="preview-lock" data-preview-lock role="dialog" aria-labelledby="preview-lock-title" aria-describedby="preview-lock-description" hidden>
+    <div class="preview-lock-card">
+      <span class="lock-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" /></svg></span>
+      <h3 id="preview-lock-title" tabindex="-1">{copy.title}</h3>
+      <p id="preview-lock-description">{copy.description}</p>
+      <a href="https://app.unloops.org/" class="preview-open" target="_blank" rel="noopener noreferrer" title={copy.newTab}>{copy.open}</a>
+      <button type="button" class="preview-restart" data-preview-restart>{copy.restart}</button>
+    </div>
+  </section>
+  <p class="sr-only" role="status" aria-live="polite" data-preview-status>{copy.loading}</p>
+  <noscript><div class="preview-nojs"><a href="https://app.unloops.org/" target="_blank" rel="noopener noreferrer" title={copy.newTab}>{copy.open}</a></div></noscript>
+</div>
+
+<script>
+  import { acceptsPreviewMessage, isPreviewLanguage, isPreviewTheme, PREVIEW_CHANNEL, PREVIEW_VERSION, previewUrl, type PreviewLanguage, type PreviewTheme } from '../lib/preview-protocol'
+  import { previewCopy } from '../lib/preview-copy'
+
+  const preview = document.querySelector<HTMLElement>('#unloops-app-preview')!
+  const frame = preview.querySelector<HTMLIFrameElement>('iframe')!
+  const overlay = preview.querySelector<HTMLElement>('[data-preview-lock]')!
+  const heading = preview.querySelector<HTMLElement>('#preview-lock-title')!
+  const description = preview.querySelector<HTMLElement>('#preview-lock-description')!
+  const open = preview.querySelector<HTMLAnchorElement>('.preview-open')!
+  const restart = preview.querySelector<HTMLButtonElement>('[data-preview-restart]')!
+  const status = preview.querySelector<HTMLElement>('[data-preview-status]')!
+  let session = ''
+  let appOrigin = ''
+  const landingLanguage = isPreviewLanguage(preview.dataset.language) ? preview.dataset.language : 'en'
+  let language: PreviewLanguage = landingLanguage
+  let timeout: ReturnType<typeof setTimeout>
+  let restarting = false
+
+  function currentTheme(): PreviewTheme {
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+  }
+
+  function sendTheme(theme: PreviewTheme = currentTheme()) {
+    if (!session || !appOrigin || frame.src === 'about:blank') return
+    frame.contentWindow?.postMessage({ channel: PREVIEW_CHANNEL, version: PREVIEW_VERSION, session, type: 'set-theme', theme }, appOrigin)
+  }
+
+  function lock(unavailable = false) {
+    if (preview.dataset.state === 'locked') return
+    const focusInPreview = preview.contains(document.activeElement)
+    clearTimeout(timeout)
+    const copy = previewCopy[language]
+    overlay.lang = language
+    heading.textContent = unavailable ? copy.unavailable : copy.title
+    description.textContent = unavailable ? copy.unavailableBody : copy.description
+    open.textContent = copy.open
+    open.title = copy.newTab
+    restart.textContent = copy.restart
+    preview.dataset.state = unavailable ? 'unavailable' : 'locked'
+    overlay.hidden = false
+    if (focusInPreview) heading.focus({ preventScroll: true })
+    frame.inert = true
+    frame.setAttribute('aria-hidden', 'true')
+    frame.setAttribute('tabindex', '-1')
+    status.textContent = ''
+  }
+
+  function connect() {
+    if (!session || !appOrigin || frame.src === 'about:blank') return
+    frame.contentWindow?.postMessage({ channel: PREVIEW_CHANNEL, version: PREVIEW_VERSION, session, type: 'connect' }, appOrigin)
+    sendTheme()
+  }
+
+  function awaitReady() {
+    clearTimeout(timeout)
+    preview.dataset.state = 'loading'
+    frame.inert = true
+    frame.setAttribute('aria-hidden', 'true')
+    frame.setAttribute('tabindex', '-1')
+    status.textContent = previewCopy[language].loading
+    timeout = setTimeout(() => lock(true), 15000)
+  }
+
+  function loadPreview() {
+    clearTimeout(timeout)
+    language = landingLanguage
+    session = crypto.randomUUID()
+    const base = new URL(preview.dataset.previewUrl!, window.location.origin).href
+    const url = previewUrl(base, window.location.origin, session, landingLanguage, currentTheme())
+    appOrigin = url.origin
+    overlay.hidden = true
+    awaitReady()
+    frame.name = ''
+    frame.src = url.href
+  }
+
+  window.addEventListener('message', event => {
+    if (!acceptsPreviewMessage(event, { origin: appOrigin, source: frame.contentWindow, session })) return
+    if (event.data.language) language = event.data.language
+    if (event.data.type === 'limit-reached') {
+      lock()
+      return
+    }
+    sendTheme()
+    if (preview.dataset.state === 'locked') return
+    clearTimeout(timeout)
+    preview.dataset.state = 'ready'
+    overlay.hidden = true
+    frame.inert = false
+    frame.removeAttribute('aria-hidden')
+    frame.removeAttribute('tabindex')
+    status.textContent = restarting ? previewCopy[language].restarted : ''
+    if (restarting && document.activeElement === preview) frame.focus({ preventScroll: true })
+    restarting = false
+  })
+  frame.addEventListener('load', () => {
+    if (frame.src === 'about:blank' || preview.dataset.state === 'locked') return
+    awaitReady()
+    connect()
+  })
+  restart.addEventListener('click', () => {
+    restarting = true
+    preview.setAttribute('tabindex', '-1')
+    preview.focus({ preventScroll: true })
+    loadPreview()
+  })
+  window.addEventListener('unloops:theme-change', event => {
+    const theme = (event as CustomEvent<{ theme?: unknown }>).detail?.theme
+    if (isPreviewTheme(theme)) sendTheme(theme)
+  })
+  loadPreview()
+</script>
+
+<style>
+  .embedded-preview { position: relative; width: 100%; height: 100%; overflow: clip; }
+  .app-iframe { transition: filter 160ms ease; }
+  [data-state="loading"] .app-iframe { visibility: hidden; pointer-events: none; }
+  .preview-loading { position: absolute; z-index: 1; inset: 0; display: none; place-items: center; padding: 30px; background: var(--paper); pointer-events: none; }
+  [data-state="loading"] .preview-loading { display: grid; }
+  .loading-content { width: 100%; max-width: 240px; }
+  .loading-logo { display: block; width: 72px; height: auto; margin: 0 auto 34px; opacity: .7; }
+  .loading-lines { display: grid; gap: 10px; }
+  .loading-lines span { display: block; height: 12px; border-radius: 4px; background: var(--soft-line); opacity: .5; }
+  .loading-lines span:first-child { width: 68%; height: 18px; background: var(--info-border); }
+  .loading-lines span:last-child { width: 82%; }
+  .loading-panels { display: grid; gap: 12px; margin-top: 26px; }
+  .loading-panels span { display: block; height: 74px; border: 1px solid var(--soft-line); border-radius: 7px; background: var(--surface); }
+  .loading-panels span:last-child { height: 48px; opacity: .6; }
+  .preview-loading p { margin-top: 26px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
+  [data-state="locked"] .app-iframe, [data-state="unavailable"] .app-iframe { filter: blur(3px); pointer-events: none; }
+  .preview-lock { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 17px; background: var(--overlay); animation: preview-reveal 160ms ease-out; }
+  .preview-lock-card { width: 100%; padding: 24px 18px; color: var(--ink); background: var(--surface); border: 2px solid var(--accent); border-radius: 7px; box-shadow: 4px 4px 0 var(--offset); text-align: center; }
+  .lock-icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 17px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); background: var(--subtle); }
+  .lock-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .preview-lock h3 { font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -.7px; overflow-wrap: anywhere; }
+  .preview-lock p { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .preview-open, .preview-restart { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 10px 12px; border: 2px solid var(--accent); border-radius: 4px; box-shadow: 3px 3px 0 var(--offset); font-size: 13px; font-weight: 750; line-height: 1.5; text-align: center; }
+  .preview-open { margin-top: 22px; color: var(--highlight-ink); background: var(--highlight); border-color: var(--highlight-ink); }
+  .preview-open:hover { background: var(--highlight-hover); }
+  .preview-restart { margin-top: 12px; color: var(--ink); background: var(--surface); }
+  .preview-restart:hover { background: var(--subtle); }
+  .preview-open:active, .preview-restart:active { translate: 2px 2px; box-shadow: none; }
+  .preview-nojs { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 28px; color: var(--ink); background: var(--paper); text-align: center; }
+  .preview-nojs a { padding: 14px; border: 2px solid var(--highlight-ink); color: var(--highlight-ink); background: var(--highlight); font-weight: 750; }
+  @keyframes preview-reveal { from { opacity: 0; translate: 0 3px; } to { opacity: 1; translate: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .app-iframe { transition: none; } .preview-lock { animation: none; } }
+</style>
