@@ -90,7 +90,7 @@ const en = {
     features: [
       { icon: 'device', title: 'Stored on your device', text: 'Your habit data stays in your browser by default. For an encrypted backup, set up a passkey in Settings and save your 12 recovery words.' },
       { icon: 'eye', title: 'No tracking', text: 'Unloops uses no ad trackers or analytics to follow how you use the app.' },
-      { icon: 'code', title: 'Open source', text: 'Anyone can read the code and see how Unloops works.' },
+      { icon: 'code', title: 'Open source', text: 'Coming soon' },
     ],
     author: {
       kicker: 'A NOTE FROM THE MAKER',
@@ -220,8 +220,8 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       stamp: 'PRYWATNOŚĆ OD POCZĄTKU',
       features: [
         { icon: 'device', title: 'Wszystko zostaje u Ciebie', text: 'Dane o nawykach domyślnie zostają w przeglądarce. Jeśli chcesz mieć zaszyfrowaną kopię -> ustaw klucz dostępu w ustawieniach aplikacji i zapisz 12 słów odzyskania w razie w.' },
-        { icon: 'eye', title: 'Twój cyrk, twoje małpy', text: 'Nie używamy żadnych reklamowo-analitycznych narzędzi, które śledzą, co robisz.' },
-        { icon: 'code', title: 'Open source', text: 'Każdy może zajrzeć do kodu i dorzucić cegiełkę od siebie.' },
+        { icon: 'eye', title: 'Bez śledzenia', text: 'Nie używamy żadnych reklamowo-analitycznych narzędzi, które śledzą, co robisz.' },
+        { icon: 'code', title: 'Open source', text: 'Już wkrótce' },
       ],
       author: {
         kicker: 'KILKA SŁÓW OD AUTORKI',
