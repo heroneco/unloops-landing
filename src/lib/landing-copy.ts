@@ -105,7 +105,7 @@ const en = {
     kicker: 'A DIFFERENT NEXT STEP STARTS HERE',
     heading: ['Free for everyone,', 'now and always'],
     cta: 'Open the app',
-    reassurance: 'Open it in your browser. No account needed.',
+    reassurance: 'Open it in your browser. No\u00a0account\u00a0needed.',
   },
   footer: {
     openApp: 'Open the app',

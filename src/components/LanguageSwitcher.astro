@@ -5,21 +5,67 @@ interface Props {
   language: LandingLanguage
   label: string
   compact?: boolean
+  dropdownOnMobile?: boolean
 }
 
-const { language, label, compact = false } = Astro.props
+const { language, label, compact = false, dropdownOnMobile = false } = Astro.props
+const currentLanguage = landingLanguages.find(item => item.language === language) ?? landingLanguages[0]
 ---
 
-<nav aria-label={label} class:list={['language-selector', { compact }]}>
-  {landingLanguages.map(item => <a href={item.path} lang={item.language} hreflang={item.language} aria-label={item.name} title={item.name} aria-current={language === item.language ? 'page' : undefined} data-astro-prefetch={language === item.language ? 'false' : 'load'}>{item.label}</a>)}
+<nav aria-label={label} class:list={['language-selector', { compact, 'mobile-dropdown': dropdownOnMobile }]}>
+  <div class="language-links">
+    {landingLanguages.map(item => <a href={item.path} lang={item.language} hreflang={item.language} aria-label={item.name} title={item.name} aria-current={language === item.language ? 'page' : undefined} data-astro-prefetch={language === item.language ? 'false' : 'load'}>{item.label}</a>)}
+  </div>
+  {dropdownOnMobile && <details class="language-dropdown" data-language-dropdown>
+    <summary aria-label={`${label}: ${currentLanguage.name}`}>
+      <span>{currentLanguage.label}</span>
+      <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg>
+    </summary>
+    <div class="language-options">
+      {landingLanguages.map(item => <a class="language-option" href={item.path} lang={item.language} hreflang={item.language} aria-current={language === item.language ? 'page' : undefined} data-astro-prefetch={language === item.language ? 'false' : 'load'}>{item.name}</a>)}
+    </div>
+  </details>}
 </nav>
+
+<script>
+  const dropdowns = document.querySelectorAll<HTMLDetailsElement>('[data-language-dropdown]')
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Node)) return
+    for (const dropdown of dropdowns) {
+      if (!dropdown.contains(event.target)) dropdown.open = false
+    }
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    for (const dropdown of dropdowns) {
+      if (!dropdown.open) continue
+      dropdown.open = false
+      if (dropdown.contains(document.activeElement)) dropdown.querySelector('summary')?.focus()
+    }
+  })
+</script>
 
 <style>
   .language-selector { display: inline-flex; align-items: center; flex-shrink: 0; padding: 2px; border: 2px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--font-mono); }
+  .language-links { display: inline-flex; }
   a { display: grid; place-items: center; min-width: 34px; min-height: 38px; padding-inline: 5px; border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 650; text-decoration: none; }
   a:hover { color: var(--ink); background: var(--tint); }
   a[aria-current="page"] { color: var(--ink); background: var(--subtle); font-weight: 800; }
   a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .compact { border: 0; padding: 0; background: transparent; }
   .compact a { min-width: 32px; font-size: 13px; }
+  .language-dropdown { display: none; position: relative; }
+  summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding-inline: 10px; border: 2px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--surface); font-size: 13px; font-weight: 750; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  summary:hover { background: var(--subtle); }
+  summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  details[open] summary svg { transform: rotate(180deg); }
+  .language-options { position: absolute; z-index: 10; inset: calc(100% + 8px) 0 auto auto; width: 168px; padding: 4px; border: 2px solid var(--line); border-radius: 6px; background: var(--surface); box-shadow: 3px 3px 0 var(--offset); }
+  .language-option { justify-content: start; min-height: 44px; padding-inline: 12px; border-radius: 3px; }
+  @media (max-width: 767px) {
+    .mobile-dropdown { padding: 0; border: 0; border-radius: 0; background: transparent; }
+    .mobile-dropdown .language-links { display: none; }
+    .mobile-dropdown .language-dropdown { display: block; }
+  }
 </style>

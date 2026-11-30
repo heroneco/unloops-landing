@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import EmbeddedAppPreview from './EmbeddedAppPreview.astro'
 import AppScreen from './AppScreen.astro'
+import MobileIllustration from './MobileIllustration.astro'
 import LanguageSwitcher from './LanguageSwitcher.astro'
 import { landingCopy, type LandingLanguage } from '../lib/landing-copy'
 
@@ -38,7 +39,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     <nav class="main-nav" aria-label={copy.a11y.mainNavigation}><a href="#approach">{copy.nav.approach}</a><a href="#how-it-works">{copy.nav.how}</a><a href="#privacy">{copy.nav.privacy}</a></nav>
     <div class="header-actions">
       <div class="nav-preferences">
-      <LanguageSwitcher language={language} label={copy.a11y.languageSelector} />
+      <LanguageSwitcher language={language} label={copy.a11y.languageSelector} dropdownOnMobile />
       <button type="button" id="theme-toggle" class:list={['theme-toggle bg-[var(--surface)]', pressClasses]} aria-label={copy.a11y.themeToDark} aria-pressed="false" hidden>
         <svg class="hidden dark:block" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
         <svg class="block dark:hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5a8.5 8.5 0 1 0 9.5 9.5Z" /></svg>
@@ -56,7 +57,10 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
         <p class="hero-description">{copy.hero.description}</p>
         <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button hero-button', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
         <p class="microcopy">{copy.hero.reassurance}</p>
-        <a href="#how-it-works" class="quiet-link">{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
+        <div class="hero-follow-up">
+          <a href="#how-it-works" class="quiet-link">{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
+          <MobileIllustration artwork="orangutan" />
+        </div>
       </div>
 
       <div class="hero-visual">
@@ -146,7 +150,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
       <div class="privacy-heading"><div><p class="kicker">{copy.privacy.kicker}</p><h2 id="privacy-title">{copy.privacy.heading[0]}<br />{copy.privacy.heading[1]}</h2><p class="section-intro">{copy.privacy.intro}</p><div class="privacy-stamp"><svg aria-hidden="true"><use href="#icon-lock" /></svg><span>{copy.privacy.stamp}</span></div></div><div class="privacy-features">{privacy.map((feature) => <article class:list={['privacy-card', cardClasses]}><span class="privacy-icon"><svg aria-hidden="true"><use href={`#icon-${feature.icon}`} /></svg></span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>)}</div></div>
     </div></section>
 
-    <section class="section-divider" aria-labelledby="closing-title"><div class="closing-section wrap"><div><h2 id="closing-title">{copy.closing.heading[0]}<br />{copy.closing.heading[1]}</h2></div><div><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button', pressClasses]}>{copy.closing.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><p>{copy.closing.reassurance}</p></div></div></section>
+    <section class="section-divider" aria-labelledby="closing-title"><div class="closing-section wrap"><div><h2 id="closing-title">{copy.closing.heading[0]}<br />{copy.closing.heading[1]}</h2></div><div><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button', pressClasses]}>{copy.closing.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><p>{copy.closing.reassurance}</p><MobileIllustration artwork="bird-post" /></div></div></section>
   </main>
 
   <footer class="section-divider">
@@ -154,7 +158,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     <div class="footer-brand"><a href="#top" class="wordmark" aria-label={copy.a11y.home}><img src="/logos/unloops-wordmark.svg" width="696" height="124" alt="Unloops" class="dark:brightness-0 dark:invert" /></a><span>&copy; {new Date().getFullYear()} Unloops</span></div>
     <div class="footer-links"><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab}>{copy.footer.openApp}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><a href="#install-guide" id="install-link">{copy.footer.installGuide}</a><LanguageSwitcher language={language} label={copy.a11y.languageSelector} compact /></div>
     </div>
-    <div class="footer-credit-row"><p class="illustration-credit wrap">{creditBeforeName}<a href="https://www.instagram.com/graphik_hekate/" target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label="Eylem: Instagram">Eylem</a>{creditAfterName}</p></div>
+    <div class="footer-credit-row"><p class="illustration-credit wrap">{creditBeforeName}<a href="https://www.instagram.com/graphik_hekate/" target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label="Eylem: Instagram">Eylem</a> 🥰{creditAfterName}</p></div>
   </footer>
 
   <section id="install-guide" class:list={['install-guide wrap', cardClasses]} aria-labelledby="install-title">
@@ -356,21 +360,22 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   }
   @media (max-width: 767px) {
     .wrap { width: calc(100% - 40px); }
-    .site-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 12px; padding-block: 22px; }
+    .site-header { gap: 12px; min-height: 88px; padding-block: 20px; }
     .wordmark { width: 146px; }
-    .header-actions { display: contents; }
-    .nav-preferences { grid-column: 1 / -1; grid-row: 2; grid-template-columns: max-content 40px; justify-content: start; gap: 13px; }
-    .header-actions > .button { grid-column: 2; grid-row: 1; width: 100%; height: 44px; flex-basis: auto; }
-    .theme-toggle { width: 40px; height: 40px; padding: 6px; }
+    .nav-preferences { grid-template-columns: max-content 44px; gap: 10px; }
+    .header-actions > .button { display: none; }
+    .theme-toggle { width: 44px; height: 44px; padding: 8px; }
+    .hero-visual { display: none; }
     .button-small { font-size: 13px; padding-inline: 10px; min-height: 44px; min-width: 0; gap: 8px; white-space: normal; line-height: 1.4; text-align: center; }
-    .hero { padding-top: 42px; padding-bottom: 58px; gap: 36px; }
+    .hero { --hero-bottom-padding: 58px; padding-top: 42px; padding-bottom: var(--hero-bottom-padding); gap: 36px; }
     h1 { font-size: clamp(49px, 9.5vw, 72px); letter-spacing: -2.7px; }
     .hero-description { font-size: 18px; margin-top: 25px; }
     .hero-kicker { margin-top: 0; font-size: 15px; letter-spacing: 1px; }
     .hero-button { padding-inline: 20px; font-size: 16px; }
     .hero-button svg { margin-left: 6px; width: 20px; height: 20px; }
     .microcopy { font-size: 14px; }
-    .quiet-link { font-size: 14px; }
+    .hero-follow-up { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: clamp(-60px, -13vw, -42px); }
+    .quiet-link { gap: 8px; margin-top: 0; font-size: 16px; transform: translateY(-14px); }
     .section { padding-block: 64px 60px; }
     h2 { font-size: 34px; letter-spacing: -1.3px; }
     .section-heading { display: block; }
@@ -396,7 +401,9 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .privacy-stamp span { font-size: 12px; }
     .closing-section { display: block; padding-block: 45px; }
     .closing-section h2 { font-size: 29px; }
-    .closing-section > div:last-child { text-align: left; margin-top: 27px; }
+    .closing-section > div:last-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; text-align: left; margin-top: 27px; }
+    .closing-section .button { grid-column: 1; justify-self: start; min-width: min(205px, 100%); padding-inline: 14px; gap: 8px; }
+    .closing-section > div:last-child > p { grid-column: 1; text-wrap: pretty; }
     .site-footer { gap: 27px; align-items: flex-start; }
     .footer-brand { width: 100%; justify-content: space-between; gap: 15px; }
     .footer-links { flex-wrap: wrap; gap: 22px; width: 100%; font-size: 14px; }
@@ -415,7 +422,6 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .wrap { width: calc(100% - 32px); }
     .wordmark { width: 130px; }
     .button-small { font-size: 13px; }
-    .header-actions > .button { height: 80px; }
     h1 { font-size: 46px; letter-spacing: -2.4px; }
     :global(html:lang(pl)) h1 > span { font-size: .88em; letter-spacing: -1.8px; }
     .hero-kicker { font-size: 15px; letter-spacing: .8px; }

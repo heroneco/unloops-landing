@@ -46,6 +46,7 @@ const copy = previewCopy[language]
   const open = preview.querySelector<HTMLAnchorElement>('.preview-open')!
   const restart = preview.querySelector<HTMLButtonElement>('[data-preview-restart]')!
   const status = preview.querySelector<HTMLElement>('[data-preview-status]')!
+  const desktopViewport = window.matchMedia('(min-width: 768px)')
   let session = ''
   let appOrigin = ''
   const landingLanguage = isPreviewLanguage(preview.dataset.language) ? preview.dataset.language : 'en'
@@ -145,7 +146,22 @@ const copy = previewCopy[language]
     const theme = (event as CustomEvent<{ theme?: unknown }>).detail?.theme
     if (isPreviewTheme(theme)) sendTheme(theme)
   })
-  loadPreview()
+  function syncPreviewViewport() {
+    if (desktopViewport.matches) {
+      if (frame.getAttribute('src') === 'about:blank') loadPreview()
+      return
+    }
+    clearTimeout(timeout)
+    session = ''
+    appOrigin = ''
+    frame.inert = true
+    frame.setAttribute('aria-hidden', 'true')
+    frame.setAttribute('tabindex', '-1')
+    frame.src = 'about:blank'
+    status.textContent = ''
+  }
+  desktopViewport.addEventListener('change', syncPreviewViewport)
+  syncPreviewViewport()
 </script>
 
 <style>
