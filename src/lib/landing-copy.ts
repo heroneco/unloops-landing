@@ -70,7 +70,7 @@ const en = {
     steps: [
       { number: '1', kicker: 'PLAN AHEAD', title: 'Spot your patterns', text: "When you're feeling calm, notice what sets off the urge and plan what you could do instead.", image: 'plan', alt: 'Unloops planning screen showing triggers and replacement actions', example: 'When I feel stressed → Take a walk' },
       { number: '2', kicker: 'THE PAUSE', title: 'Give yourself 10', text: 'When an urge hits, start the 10-minute timer. Cravings can rise and fall within minutes, giving you space to choose how to respond.', image: 'pause', alt: 'The Unloops 10-minute timer with a reminder to pause and breathe', example: 'Breathe. Pause. Choose.' },
-      { number: '3', kicker: 'REFLECT', title: 'Learn and keep going', text: 'Look back at what happened and what helped. A slip can show you what to try next time.', image: 'reflect', alt: 'Unloops reflection summary showing a trigger and the next helpful action', example: 'What helped me this time?' },
+      { number: '3', kicker: 'REFLECT', title: 'Learn and keep going', text: 'Look back at what happened and what helped. A slip can show you what to try next time.', image: 'reflect', alt: 'Guided reflection in Unloops showing two ways to respond to an urge', example: 'What helped me this time?' },
     ],
   },
   audience: {
@@ -201,7 +201,7 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       steps: [
         { number: '1', kicker: 'Zaplanuj', title: 'Zobacz co Cię triggeruje', text: 'W wolnej chwili zastanów się kiedy najczęściej wracasz do złego nawyku. Zapisz co pomogłoby Ci z nim zerwać.', image: 'plan', alt: 'Plan w Unloops z listą sytuacji, które uruchamiają nawyk, i pomysłami na inną reakcję', example: 'Kiedy mam ochotę zapalić -> idę na spacerniak' },
         { number: '2', kicker: 'Stop', title: 'Daj sobie 10 minut', text: 'Gdy wróci pokusa, daj sobie 10 minutek na przerwę. Weź oddech, zastanów się 10 razy zanim znowu się potkniesz.', image: 'pause', alt: 'Odliczanie 10 minut z przypomnieniem, żeby spokojnie oddychać', example: 'Daj sobie chwilkę na oddech' },
-        { number: '3', kicker: 'Refleksja', title: 'Sprawdź co pomogło', text: 'Zapisz co Ci pomogło  (jeśli dałeś radę się oprzeć). Jeśli nie - no problemo - pomyśl co mogłoby pomóc następnym razem. No harm done.', image: 'reflect', alt: 'Podsumowanie w Unloops pokazujące, co uruchomiło nawyk i co można zrobić następnym razem', example: 'Co pomogło mi tym razem?' },
+        { number: '3', kicker: 'Refleksja', title: 'Sprawdź, co pomogło', text: 'Zastanów się, czego wtedy potrzebujesz i co może Ci pomóc następnym razem. Zapisz to, do czego chcesz później wrócić.', image: 'reflect', alt: 'Ekran refleksji w Unloops z dwiema możliwościami reakcji na impuls', example: 'Co pomogło mi tym razem?' },
       ],
     },
     audience: {
@@ -325,7 +325,7 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       steps: [
         { number: '1', kicker: 'PLANO', title: 'Percebe o que te leva ao hábito', text: 'Num momento de calma, pensa em quando costumas voltar ao hábito. Aponta o que podes fazer em vez disso.', image: 'plan', alt: 'Plano com situações que levam ao hábito e ideias para fazer algo diferente', example: 'Quando sinto stress, vou dar uma volta' },
         { number: '2', kicker: 'PAUSA', title: 'Faz uma pausa de 10 minutos', text: 'Quando a vontade voltar, põe o temporizador a contar. Respira com calma e decide o que queres fazer depois da pausa.', image: 'pause', alt: 'Temporizador de 10 minutos com um lembrete para respirar', example: 'Respira com calma' },
-        { number: '3', kicker: 'REFLEXÃO', title: 'Vê o que te ajudou', text: 'Aponta o que aconteceu, sem te culpares. Pensa no que podes experimentar da próxima vez.', image: 'reflect', alt: 'Resumo do que desencadeou o hábito e do que podes experimentar a seguir', example: 'O que é que me ajudou desta vez?' },
+        { number: '3', kicker: 'REFLEXÃO', title: 'Vê o que te ajudou', text: 'Aponta o que aconteceu, sem te culpares. Pensa no que podes experimentar da próxima vez.', image: 'reflect', alt: 'Ecrã de reflexão do Unloops com duas formas de reagir a um impulso', example: 'O que é que me ajudou desta vez?' },
       ],
     },
     audience: {
@@ -449,7 +449,7 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       steps: [
         { number: '1', kicker: 'PLAN', title: 'Alışkanlık ne zaman devreye giriyor?', text: 'Sakin bir anda, alışkanlığına en çok ne zaman döndüğünü düşün. O an başka ne yapabileceğini not et.', image: 'plan', alt: 'Alışkanlığı başlatan durumları ve bunların yerine yapılabilecekleri gösteren plan', example: 'Strese girince yürüyüşe çıkarım' },
         { number: '2', kicker: 'MOLA', title: '10 dakika ara ver', text: 'İstek geri geldiğinde 10 dakikalık sayacı başlat. Sakin sakin nefes al. Moladan sonra ne yapmak istediğine karar ver.', image: 'pause', alt: 'Nefes almayı hatırlatan 10 dakikalık sayaç', example: 'Biraz dur, nefes al' },
-        { number: '3', kicker: 'SONRASINDA', title: 'Neyin işe yaradığına bak', text: 'Kendini suçlamadan olanları not et. Bir dahaki sefere neyi farklı yapabileceğini düşün.', image: 'reflect', alt: 'Alışkanlığı başlatan durumu ve bir dahaki sefere ne denenebileceğini gösteren özet', example: 'Bu sefer bana ne iyi geldi?' },
+        { number: '3', kicker: 'SONRASINDA', title: 'Neyin işe yaradığına bak', text: 'Kendini suçlamadan olanları not et. Bir dahaki sefere neyi farklı yapabileceğini düşün.', image: 'reflect', alt: 'Dürtüye nasıl karşılık verebileceğini gösteren Unloops değerlendirme ekranı', example: 'Bu sefer bana ne iyi geldi?' },
       ],
     },
     audience: {

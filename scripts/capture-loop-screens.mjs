@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const sourceCommit = '0260ff5cbb5f6f96886a723cd63bb789e006dbae'
+const sourceCommit = 'df5b0b4973e01aaa9cbf4c536ed6504a1c3c0794'
 const stage = path.join(workspace, `.astro/unloops-capture-${sourceCommit.slice(0, 8)}`)
 const destination = path.resolve(process.env.UNLOOPS_CAPTURE_DESTINATION || path.join(workspace, 'public/screenshots/loop'))
 const patch = path.join(workspace, 'integrations/unloops-preview/preview-mode.patch')
@@ -101,7 +101,7 @@ async function prepare(config) {
   let bootstrap = (await fs.readFile(bootstrapPath, 'utf8')).replaceAll('\r\n', '\n')
   bootstrap = replaceOnce(bootstrap,
     'return ["/", "/onboarding", "/habits", "/habits/new", "/habits/new/choose", "/habits/new/manual"].includes(pathname);',
-    'return ["/", "/onboarding", "/habits", "/habits/new", "/habits/new/choose", "/habits/new/manual"].includes(pathname) || /^\\/habits\\/[^/]+(?:\\/(?:settings|urge|slip|start))?$/.test(pathname);')
+    'return ["/", "/onboarding", "/habits", "/habits/new", "/habits/new/choose", "/habits/new/manual"].includes(pathname) || /^\\/habits\\/[^/]+(?:\\/(?:settings|urge|reflect|start))?$/.test(pathname);')
   const guardStart = bootstrap.indexOf('export function guardPreviewHabitSave')
   if (guardStart < 0) throw new Error('Capture save guard not found')
   bootstrap = bootstrap.slice(0, guardStart) + 'export function guardPreviewHabitSave<Args extends unknown[]>(action: (...args: Args) => Promise<boolean>) {\n  return (...args: Args): Promise<boolean> => action(...args)\n}\n'
@@ -279,13 +279,16 @@ async function captureCombination(browser, sharp, origin, language, theme) {
     await frame.getByRole('heading', { name: l('Wait before deciding.'), exact: true }).waitFor()
     await save('pause', 'Actual ten-minute pause timer circle and breathing status', [frame.locator('[data-urge-timer]')])
     await frame.getByRole('link', { name: l('Back'), exact: true }).first().click()
-    await frame.locator('a[href$="/slip"]:visible').first().click()
-    await frame.getByRole('radiogroup').nth(0).getByRole('radio').first().click()
-    await frame.getByRole('radiogroup').nth(1).getByRole('radio').first().click()
-    await frame.locator('form button[type="submit"]').click()
-    await frame.getByRole('heading', { name: l('Reset saved'), exact: true }).waitFor()
-    const reflection = frame.getByText(l('Pattern'), { exact: true }).locator('xpath=ancestor::section[1]')
-    await save('reflect', 'Actual saved reflection Pattern and Next move summary card', [reflection], 12)
+    await frame.locator('a[href$="/reflect"]:visible').first().click()
+    await frame.getByRole('radiogroup', { name: t('habits.guided.step1') }).getByRole('radio').first().check()
+    await frame.getByRole('button', { name: t('habits.guided.next'), exact: true }).click()
+    const perspectives = frame.getByRole('radiogroup', { name: t('habits.guided.step2') })
+    await perspectives.getByText(t('habits.reflect.alternative'), { exact: true }).click()
+    await save('reflect', 'Actual guided reflection prompt and choice of how to respond', [
+      frame.getByRole('heading', { name: t('habits.guided.step2'), exact: true }),
+      perspectives,
+    ], 10)
+
     if (errors.length) throw new Error(`Application console errors: ${errors.join(' | ')}`)
     return captured
   } catch (error) {
@@ -318,7 +321,7 @@ async function main() {
       sampleHabitTemplate: 'phone.doomscrolling', viewport, deviceScaleFactor: 2,
       sourceStage: path.relative(workspace, stage).split(path.sep).join('/'),
       captureOnlyChanges: ['Delegate actual domain commands to private memory', 'Allow actual habit detail, urge and reflection routes', 'Allow actual habit creation through existing controls'],
-      screens: { plan: 'Native bounds union of Your triggers and Next helpful action cards', pause: 'Native ten-minute timer circle', reflect: 'Native Pattern and Next move summary card after a private sample reflection' },
+      screens: { plan: 'Native bounds union of Your triggers and Next helpful action cards', pause: 'Native ten-minute timer circle', reflect: 'Native guided reflection prompt and response choices' },
       files,
     }
     await fs.writeFile(path.join(destination, 'build-info.json'), JSON.stringify(metadata, null, 2) + '\n')

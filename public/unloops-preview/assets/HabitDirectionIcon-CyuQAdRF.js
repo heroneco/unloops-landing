@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-B-hcVAMW.js";import{n as t}from"./AppShell-COksT1gz.js";var n=e();function r({type:e,...r}){let i=t[e];return(0,n.jsx)(i,{...r})}export{r as t};

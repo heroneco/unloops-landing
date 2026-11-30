@@ -1,18 +1,18 @@
 # Genuine application screenshots
 
-The three loop cards use screenshots of the actual Unloops React application at repository commit `0260ff5cbb5f6f96886a723cd63bb789e006dbae` from [heroneco/unloop](https://github.com/heroneco/unloop). They are not generated illustrations, reconstructed HTML, or replacement app screens.
+The loop cards use screenshots of the actual Unloops React application at repository commit `df5b0b4973e01aaa9cbf4c536ed6504a1c3c0794` from [heroneco/unloop](https://github.com/heroneco/unloop). They are not generated illustrations, reconstructed HTML, or replacement app screens.
 
 The files live at `public/screenshots/loop/{en,pl,pt-PT,tr}/{light,dark}/{plan,pause,reflect}.webp`. The actual app runs in a 390 by 780 CSS pixel viewport at device scale 2. Each image captures only the relevant native DOM elements, with its original text, colors, spacing, border, and shadow. Sizes vary with the real translated content and are recorded in the manifest. WebP conversion uses quality 94 without resizing or reconstructing the UI.
 
 - Plan captures the bounding-box union of the actual Your triggers and Next helpful action cards, retaining their native gap
 - Pause captures only the actual timer circle, including 10:00 and its breathing status
-- Reflect captures the actual Pattern and Next move summary card after a sample reset is saved
+- Reflect captures the guided reflection prompt with both response choices
 
-Plan cards are located through the existing localized `habits.quick.review.triggers` and `habits.form.actions.title` labels and their nearest button ancestors. The timer uses the application's `[data-urge-timer]` attribute. The reflection card uses the localized Pattern label and its nearest section ancestor. Only small native background margins are retained to include the elements' shadows. Setup dates, page headers, navigation, unrelated plan rows, and full-screen app layouts are excluded.
+Plan cards are located through the existing localized `habits.quick.review.triggers` and `habits.form.actions.title` labels and their nearest button ancestors. The timer uses the application's `[data-urge-timer]` attribute. Reflection uses the localized question heading and its radio group. Only small native background margins are retained to include the elements' shadows. Setup dates, page headers, navigation, unrelated plan rows, and full-screen app layouts are excluded.
 
-The capture script archives the exact committed source into a separate ignored `.astro/unloops-capture-<commit>` directory and applies the tracked preview isolation patch. Three capture-only changes then allow actual domain commands to write to private memory, allow the real habit detail and urge/reflection routes, and allow habit creation through the original controls. The app's React UI, CSS, fonts, and translations are retained. The script checks the original stylesheet before building.
+The capture script archives the exact committed source into a separate ignored `.astro/unloops-capture-<commit>` directory and applies the tracked preview isolation patch. Three capture-only changes then allow actual domain commands to write to private memory, allow the real habit detail, urge and reflection routes, and allow habit creation through the original controls. The app's React UI, CSS, fonts, and translations are retained. The script checks the original stylesheet before building.
 
-Every locale and theme starts in a new browser context. Existing application bootstrap keys select its actual translations and theme. The automation creates a Doomscrolling sample with the real setup controls, starts the real timer, and submits a sample reflection using Bad news cycle and Close the app. Native persistent Storage reads/writes and IndexedDB opening are blocked during capture. The local proxy rejects API paths and non-read requests, and the browser rejects external origins. No user data or deployed application is involved.
+Every locale and theme starts in a new browser context. Existing application bootstrap keys select its actual translations and theme. The automation creates a Doomscrolling sample with the real setup controls, starts the real timer, and opens the guided reflection. Native persistent Storage reads/writes and IndexedDB opening are blocked during capture. The local proxy rejects API paths and non-read requests, and the browser rejects external origins. No user data or deployed application is involved.
 
 From the landing repository, run:
 

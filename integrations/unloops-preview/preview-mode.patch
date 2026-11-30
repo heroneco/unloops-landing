@@ -1,5 +1,5 @@
 diff --git a/src/components/habit/HabitForm.tsx b/src/components/habit/HabitForm.tsx
-index 8fbf370..f2c6507 100644
+index cefd129..0e5f450 100644
 --- a/src/components/habit/HabitForm.tsx
 +++ b/src/components/habit/HabitForm.tsx
 @@ -1,3 +1,4 @@
@@ -7,7 +7,7 @@ index 8fbf370..f2c6507 100644
  import { stripSubtitlePeriod } from "@/lib/utils";
  import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
  import { Link, useNavigate } from "@tanstack/react-router";
-@@ -341,7 +342,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+@@ -342,7 +343,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
    const safetyRisk = getSafetyRiskLevel(name, identityLabel);
    const suggestedIcon = getSuggestedHabitIconValue({ type, name, identityLabel });
    const displayedIcon = iconSource === "system" ? suggestedIcon : icon;
@@ -16,7 +16,7 @@ index 8fbf370..f2c6507 100644
      e.preventDefault();
      if (!name.trim()) return;
      const startDateIso = localDateValueToIso(startDate);
-@@ -383,7 +384,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+@@ -384,7 +385,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
@@ -25,7 +25,7 @@ index 8fbf370..f2c6507 100644
    function cancel() {
      if (onCancel) {
        onCancel();
-@@ -539,7 +540,7 @@ function HabitEditForm({
+@@ -540,7 +541,7 @@ function HabitEditForm({
      trackingMethod === "occurrence" &&
      frequencyGoalEnabled &&
      (!Number.isFinite(numericFrequencyGoalTarget) || numericFrequencyGoalTarget < 1);
@@ -34,7 +34,7 @@ index 8fbf370..f2c6507 100644
      e.preventDefault();
      if (!name.trim()) return;
      const startDateIso = localDateValueToIso(startDate);
-@@ -608,7 +609,7 @@ function HabitEditForm({
+@@ -609,7 +610,7 @@ function HabitEditForm({
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
@@ -44,15 +44,18 @@ index 8fbf370..f2c6507 100644
      if (onCancel) {
        onCancel();
 diff --git a/src/components/habit/QuickSetup.tsx b/src/components/habit/QuickSetup.tsx
-index e38887f..4cc0aca 100644
+index a768c08..1f0e221 100644
 --- a/src/components/habit/QuickSetup.tsx
 +++ b/src/components/habit/QuickSetup.tsx
-@@ -1,3 +1,4 @@
+@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
+ import { repositoryReads } from "@/lib/repositoryReads";
+ import { repository } from "@/lib/appRepository";
+ import { withRepositoryAction } from "@/lib/repositoryActions";
 +import { guardPreviewHabitSave } from "@/lib/landingPreview";
- import { stripSubtitlePeriod } from "@/lib/utils";
- import { useMemo, useState } from "react";
- import { Link, useNavigate } from "@tanstack/react-router";
-@@ -140,7 +141,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+ import { flags } from "@/lib/flags";
+ import { findActiveHabitByName } from "@/lib/habitMatching";
+ import { getSuggestedHabitIconValue } from "@/lib/habitIconSuggestion";
+@@ -148,7 +149,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
      }
      setStep("template");
    }
@@ -61,7 +64,7 @@ index e38887f..4cc0aca 100644
      if (!area) return;
      const d = templateToDraft(t, defaultType, area);
      const existing = findActiveHabitByName(repositoryReads.habits.list(), d.name);
-@@ -157,7 +158,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+@@ -165,7 +166,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
        flags.celebrate.set(saved.id);
        navigate({ to: "/habits", search: { type: saved.type ?? defaultType } });
      }
@@ -70,7 +73,7 @@ index e38887f..4cc0aca 100644
    function customize(t: HabitTemplate) {
      if (!area) return;
      setDuplicate(null);
-@@ -165,7 +166,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+@@ -173,7 +174,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
      setDraft(templateToDraft(t, defaultType, area));
      setStep("review");
    }
@@ -79,7 +82,7 @@ index e38887f..4cc0aca 100644
      if (!draft || !draft.name.trim()) return;
      const startDateIso = localDateValueToIso(draft.startDate);
      if (!startDateIso || isFutureLocalDateValue(draft.startDate)) return;
-@@ -196,7 +197,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
+@@ -204,7 +205,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
        flags.celebrate.set(saved.id);
        navigate({ to: "/habits", search: { type: saved.type ?? draft.type } });
      }
@@ -137,152 +140,7 @@ index 4ac277a..4714736 100644
 +export const repository: Repository = isLandingPreview() ? new MemoryPreviewRuntime() : cutoverRuntime;
  
  if (import.meta.hot) import.meta.hot.dispose(() => repository.dispose());
-diff --git a/src/router.tsx b/src/router.tsx
-index f500b3b..2198f96 100644
---- a/src/router.tsx
-+++ b/src/router.tsx
-@@ -1,18 +1,32 @@
- import { RoutePendingSkeleton } from "@/components/ui-x/RouteLoadingSkeleton";
--import { createRouter } from "@tanstack/react-router";
-+import { createMemoryHistory, createRouter } from "@tanstack/react-router";
-+import { getPreviewEnvironment, isAllowedPreviewPath, isLandingPreview, limitLandingPreview } from "./lib/landingPreview";
- import { routeTree } from "./routeTree.gen";
- 
- export const getRouter = () => {
-   const router = createRouter({
-     routeTree,
-+    ...(isLandingPreview() ? { history: createMemoryHistory({ initialEntries: ["/habits?type=bad"] }) } : {}),
-     scrollRestoration: true,
-     defaultPendingComponent: RoutePendingSkeleton,
-     defaultPendingMs: 150,
-     defaultPendingMinMs: 0,
-     scrollToTopSelectors: ["#app-scroll"],
--    defaultPreload: "intent",
-+    defaultPreload: isLandingPreview() ? false : "intent",
-     defaultPreloadStaleTime: 30_000,
-   });
- 
-+  if (isLandingPreview()) {
-+    router.history.block({
-+      enableBeforeUnload: false,
-+      blockerFn: ({ nextLocation }) => {
-+        if (getPreviewEnvironment()?.locked) return true;
-+        if (isAllowedPreviewPath(nextLocation.pathname)) return false;
-+        limitLandingPreview("navigation");
-+        return true;
-+      },
-+    });
-+  }
-+
-   return router;
- };
-diff --git a/src/routes/__root.tsx b/src/routes/__root.tsx
-index 28af528..a083d3a 100644
---- a/src/routes/__root.tsx
-+++ b/src/routes/__root.tsx
-@@ -8,7 +8,7 @@ import {
-   HeadContent,
-   Scripts,
- } from "@tanstack/react-router";
--import { useEffect, type ReactNode } from "react";
-+import { useEffect, useState, type ReactNode } from "react";
- import appCss from "../styles.css?url";
- import { reportLovableError } from "../lib/lovable-error-reporting";
- import { LanguageProvider } from "@/components/layout/LanguageProvider";
-@@ -17,6 +17,7 @@ import { useLanguage } from "@/lib/i18n";
- import { repository, cutoverRuntime } from "@/lib/appRepository";
- import { CutoverBoundary } from "@/components/layout/CutoverBoundary";
- import { RepositoryBoundary } from "@/components/layout/RepositoryBoundary";
-+import { PREVIEW_INIT_SCRIPT, getPreviewEnvironment, isAllowedPreviewPath, isLandingPreview, limitLandingPreview, startPreviewBridgeWhenRendered } from "@/lib/landingPreview";
- const THEME_INIT_SCRIPT = `(() => {  const key = "unloop:v1:theme";  const themeColor = { light: "#ffffff", dark: "#1f1d1a" };  const isValid = (value) => value === "light" || value === "dark" || value === "system";  let preference = "system";  try {    const stored = localStorage.getItem(key);    if (isValid(stored)) preference = stored;  } catch {}  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;  const resolved = preference === "system" ? (systemDark ? "dark" : "light") : preference;  document.documentElement.classList.toggle("dark", resolved === "dark");  document.documentElement.dataset.theme = preference;  document.documentElement.style.colorScheme = resolved;  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor[resolved]);})();`;
- const FAVICON_INIT_SCRIPT = `(() => {  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;  const icon = document.getElementById("theme-favicon");  const href = systemDark    ? "/official-logo-short-dark.svg?v=7"    : "/official-logo-short-light.svg?v=7";  icon?.setAttribute("href", href);})();`;
- const LANGUAGE_INIT_SCRIPT = `(() => {  const supported = new Set(["en", "pl", "tr", "pt-PT"]);  let language = "en";  try {    const stored = localStorage.getItem("unloop:v1:language");    if (stored && supported.has(stored)) language = stored;  } catch {}  document.documentElement.lang = language;  if (language !== "en") {    document.documentElement.classList.add("unloop-language-loading");    window.setTimeout(() => document.documentElement.classList.remove("unloop-language-loading"), 3000);  }})();`;
-@@ -146,6 +147,7 @@ function RootShell({ children }: { children: ReactNode }) {
-   return (
-     <html lang="en" suppressHydrationWarning>
-       <head>
-+        <script dangerouslySetInnerHTML={{ __html: PREVIEW_INIT_SCRIPT }} />
-         <style>{`.unloop-language-loading body { visibility: hidden; }`}</style>
-         <script dangerouslySetInnerHTML={{ __html: LANGUAGE_INIT_SCRIPT }} />
-         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-@@ -210,8 +212,23 @@ async function clearDevelopmentServiceWorkers() {
-   }
- }
- 
-+function PreviewReadiness() {
-+  const { language } = useLanguage();
-+  const [translated, setTranslated] = useState(false);
-+  useEffect(() => {
-+    if (language === getPreviewEnvironment()?.language) setTranslated(true);
-+  }, [language]);
-+  useEffect(() => {
-+    if (!translated) return;
-+    return startPreviewBridgeWhenRendered(repository.initialize());
-+  }, [translated]);
-+  return null;
-+}
-+
- function RootComponent() {
-   const pathname = useRouterState({ select: (state) => state.location.pathname });
-+  const [preview, setPreview] = useState(import.meta.env.VITE_LANDING_PREVIEW_BUILD === "1");
-+  useEffect(() => setPreview(isLandingPreview()), []);
-   const requiresData =
-     pathname.startsWith("/habits") || pathname === "/urge" || pathname === "/settings";
-   useEffect(() => {
-@@ -240,7 +257,7 @@ function RootComponent() {
-     };
-   }, []);
-   useEffect(() => {
--    if (!import.meta.env.PROD) void clearDevelopmentServiceWorkers();
-+    if (!isLandingPreview() && !import.meta.env.PROD) void clearDevelopmentServiceWorkers();
-   }, []);
- 
-   useEffect(() => {
-@@ -248,12 +265,18 @@ function RootComponent() {
-     void repository.initialize();
-   }, []);
- 
-+  useEffect(() => {
-+    if (preview && !isAllowedPreviewPath(pathname)) limitLandingPreview("navigation");
-+  }, [preview, pathname]);
-+
-   useEffect(() => {
-     let active = true;
-     let loading = false;
-     let retryTimer: number | undefined;
-     let stopNotificationLoop: (() => void) | undefined;
- 
-+    if (isLandingPreview()) return;
-+
-     function startNotificationLoop() {
-       if (!active || loading || stopNotificationLoop || !shouldStartNotificationLoop()) return;
- 
-@@ -322,12 +345,19 @@ function RootComponent() {
- 
-   return (
-     <LanguageProvider>
-+      {preview && <PreviewReadiness />}
-       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
--      <CutoverBoundary runtime={cutoverRuntime} requiresData={requiresData}>
--        <RepositoryBoundary requiresData={requiresData}>
--          <Outlet />
--        </RepositoryBoundary>
--      </CutoverBoundary>
-+      {preview ? (
-+        isAllowedPreviewPath(pathname) ? (
-+          <RepositoryBoundary requiresData={requiresData}><Outlet /></RepositoryBoundary>
-+        ) : null
-+      ) : (
-+        <CutoverBoundary runtime={cutoverRuntime} requiresData={requiresData}>
-+          <RepositoryBoundary requiresData={requiresData}>
-+            <Outlet />
-+          </RepositoryBoundary>
-+        </CutoverBoundary>
-+      )}
-     </LanguageProvider>
-   );
- }
-diff --git b/src/lib/landingPreview.test.ts b/src/lib/landingPreview.test.ts
+diff --git a/src/lib/landingPreview.test.ts b/src/lib/landingPreview.test.ts
 new file mode 100644
 index 0000000..f4fef06
 --- /dev/null
@@ -655,7 +513,7 @@ index 0000000..f4fef06
 +    runtime.dispose();
 +  });
 +});
-diff --git b/src/lib/landingPreview.ts b/src/lib/landingPreview.ts
+diff --git a/src/lib/landingPreview.ts b/src/lib/landingPreview.ts
 new file mode 100644
 index 0000000..73a5669
 --- /dev/null
@@ -859,9 +717,9 @@ index 0000000..73a5669
 +    return Promise.resolve(false);
 +  };
 +}
-diff --git b/src/lib/memoryPreviewRuntime.ts b/src/lib/memoryPreviewRuntime.ts
+diff --git a/src/lib/memoryPreviewRuntime.ts b/src/lib/memoryPreviewRuntime.ts
 new file mode 100644
-index 0000000..dfce26e
+index 0000000..f5e1747
 --- /dev/null
 +++ b/src/lib/memoryPreviewRuntime.ts
 @@ -0,0 +1,47 @@
@@ -871,7 +729,7 @@ index 0000000..dfce26e
 +
 +const EMPTY: RepositorySnapshot = Object.freeze({
 +  status: "ready",
-+  data: Object.freeze({ habits: [], slips: [], urges: [], buildEvents: [], checkIns: [], activeUrge: null }),
++  data: Object.freeze({ habits: [], slips: [], urges: [], buildEvents: [], checkIns: [], diary: [], activeUrge: null }),
 +});
 +const RUNTIME = Object.freeze({ status: "legacy-ready" as const, monitoring: "clean" as const });
 +
@@ -912,3 +770,148 @@ index 0000000..dfce26e
 +  };
 +  dispose = () => this.source.dispose();
 +}
+diff --git a/src/router.tsx b/src/router.tsx
+index f500b3b..2198f96 100644
+--- a/src/router.tsx
++++ b/src/router.tsx
+@@ -1,18 +1,32 @@
+ import { RoutePendingSkeleton } from "@/components/ui-x/RouteLoadingSkeleton";
+-import { createRouter } from "@tanstack/react-router";
++import { createMemoryHistory, createRouter } from "@tanstack/react-router";
++import { getPreviewEnvironment, isAllowedPreviewPath, isLandingPreview, limitLandingPreview } from "./lib/landingPreview";
+ import { routeTree } from "./routeTree.gen";
+ 
+ export const getRouter = () => {
+   const router = createRouter({
+     routeTree,
++    ...(isLandingPreview() ? { history: createMemoryHistory({ initialEntries: ["/habits?type=bad"] }) } : {}),
+     scrollRestoration: true,
+     defaultPendingComponent: RoutePendingSkeleton,
+     defaultPendingMs: 150,
+     defaultPendingMinMs: 0,
+     scrollToTopSelectors: ["#app-scroll"],
+-    defaultPreload: "intent",
++    defaultPreload: isLandingPreview() ? false : "intent",
+     defaultPreloadStaleTime: 30_000,
+   });
+ 
++  if (isLandingPreview()) {
++    router.history.block({
++      enableBeforeUnload: false,
++      blockerFn: ({ nextLocation }) => {
++        if (getPreviewEnvironment()?.locked) return true;
++        if (isAllowedPreviewPath(nextLocation.pathname)) return false;
++        limitLandingPreview("navigation");
++        return true;
++      },
++    });
++  }
++
+   return router;
+ };
+diff --git a/src/routes/__root.tsx b/src/routes/__root.tsx
+index 4339c31..098be15 100644
+--- a/src/routes/__root.tsx
++++ b/src/routes/__root.tsx
+@@ -8,7 +8,7 @@ import {
+   HeadContent,
+   Scripts,
+ } from "@tanstack/react-router";
+-import { useEffect, type ReactNode } from "react";
++import { useEffect, useState, type ReactNode } from "react";
+ import appCss from "../styles.css?url";
+ import { reportLovableError } from "../lib/lovable-error-reporting";
+ import { LanguageProvider } from "@/components/layout/LanguageProvider";
+@@ -17,6 +17,7 @@ import { useLanguage } from "@/lib/i18n";
+ import { repository, cutoverRuntime } from "@/lib/appRepository";
+ import { CutoverBoundary } from "@/components/layout/CutoverBoundary";
+ import { RepositoryBoundary } from "@/components/layout/RepositoryBoundary";
++import { PREVIEW_INIT_SCRIPT, getPreviewEnvironment, isAllowedPreviewPath, isLandingPreview, limitLandingPreview, startPreviewBridgeWhenRendered } from "@/lib/landingPreview";
+ const THEME_INIT_SCRIPT = `(() => {  const key = "unloop:v1:theme";  const themeColor = { light: "#ffffff", dark: "#1f1d1a" };  const isValid = (value) => value === "light" || value === "dark" || value === "system";  let preference = "system";  try {    const stored = localStorage.getItem(key);    if (isValid(stored)) preference = stored;  } catch {}  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;  const resolved = preference === "system" ? (systemDark ? "dark" : "light") : preference;  document.documentElement.classList.toggle("dark", resolved === "dark");  document.documentElement.dataset.theme = preference;  document.documentElement.style.colorScheme = resolved;  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor[resolved]);})();`;
+ const FAVICON_INIT_SCRIPT = `(() => {  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;  const icon = document.getElementById("theme-favicon");  const href = systemDark    ? "/official-logo-short-dark.svg?v=7"    : "/official-logo-short-light.svg?v=7";  icon?.setAttribute("href", href);})();`;
+ const LANGUAGE_INIT_SCRIPT = `(() => {  const supported = new Set(["en", "pl", "tr", "pt-PT"]);  let language = "en";  try {    const stored = localStorage.getItem("unloop:v1:language");    if (stored && supported.has(stored)) language = stored;  } catch {}  document.documentElement.lang = language;  if (language !== "en") {    document.documentElement.classList.add("unloop-language-loading");    window.setTimeout(() => document.documentElement.classList.remove("unloop-language-loading"), 3000);  }})();`;
+@@ -146,6 +147,7 @@ function RootShell({ children }: { children: ReactNode }) {
+   return (
+     <html lang="en" suppressHydrationWarning>
+       <head>
++        <script dangerouslySetInnerHTML={{ __html: PREVIEW_INIT_SCRIPT }} />
+         <style>{`.unloop-language-loading body { visibility: hidden; }`}</style>
+         <script dangerouslySetInnerHTML={{ __html: LANGUAGE_INIT_SCRIPT }} />
+         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+@@ -210,8 +212,23 @@ async function clearDevelopmentServiceWorkers() {
+   }
+ }
+ 
++function PreviewReadiness() {
++  const { language } = useLanguage();
++  const [translated, setTranslated] = useState(false);
++  useEffect(() => {
++    if (language === getPreviewEnvironment()?.language) setTranslated(true);
++  }, [language]);
++  useEffect(() => {
++    if (!translated) return;
++    return startPreviewBridgeWhenRendered(repository.initialize());
++  }, [translated]);
++  return null;
++}
++
+ function RootComponent() {
+   const pathname = useRouterState({ select: (state) => state.location.pathname });
++  const [preview, setPreview] = useState(import.meta.env.VITE_LANDING_PREVIEW_BUILD === "1");
++  useEffect(() => setPreview(isLandingPreview()), []);
+   const requiresData =
+     pathname.startsWith("/habits") ||
+     pathname === "/urge" ||
+@@ -243,7 +260,7 @@ function RootComponent() {
+     };
+   }, []);
+   useEffect(() => {
+-    if (!import.meta.env.PROD) void clearDevelopmentServiceWorkers();
++    if (!isLandingPreview() && !import.meta.env.PROD) void clearDevelopmentServiceWorkers();
+   }, []);
+ 
+   useEffect(() => {
+@@ -251,12 +268,18 @@ function RootComponent() {
+     void repository.initialize();
+   }, []);
+ 
++  useEffect(() => {
++    if (preview && !isAllowedPreviewPath(pathname)) limitLandingPreview("navigation");
++  }, [preview, pathname]);
++
+   useEffect(() => {
+     let active = true;
+     let loading = false;
+     let retryTimer: number | undefined;
+     let stopNotificationLoop: (() => void) | undefined;
+ 
++    if (isLandingPreview()) return;
++
+     function startNotificationLoop() {
+       if (!active || loading || stopNotificationLoop || !shouldStartNotificationLoop()) return;
+ 
+@@ -325,12 +348,19 @@ function RootComponent() {
+ 
+   return (
+     <LanguageProvider>
++      {preview && <PreviewReadiness />}
+       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+-      <CutoverBoundary runtime={cutoverRuntime} requiresData={requiresData}>
+-        <RepositoryBoundary requiresData={requiresData}>
+-          <Outlet />
+-        </RepositoryBoundary>
+-      </CutoverBoundary>
++      {preview ? (
++        isAllowedPreviewPath(pathname) ? (
++          <RepositoryBoundary requiresData={requiresData}><Outlet /></RepositoryBoundary>
++        ) : null
++      ) : (
++        <CutoverBoundary runtime={cutoverRuntime} requiresData={requiresData}>
++          <RepositoryBoundary requiresData={requiresData}>
++            <Outlet />
++          </RepositoryBoundary>
++        </CutoverBoundary>
++      )}
+     </LanguageProvider>
+   );
+ }
