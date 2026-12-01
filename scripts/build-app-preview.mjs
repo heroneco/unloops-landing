@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const sourceCommit = 'df5b0b4973e01aaa9cbf4c536ed6504a1c3c0794'
+const sourceCommit = 'ed4c9c677ab440d8a49e67222bcaba2dc9a7bb1d'
 const patch = path.join(workspace, 'integrations/unloops-preview/preview-mode.patch')
 const packageScript = path.join(workspace, 'scripts/package-app-preview.mjs')
 
@@ -136,7 +136,11 @@ async function main() {
   console.log(`Preview source commit: ${sourceCommit}`)
   console.log(`Retained build staging: ${staging}`)
   try {
-    await run('git', [...gitSource, 'archive', '--format=tar', `--output=${archive}`, sourceCommit])
+    await run('git', [...gitSource, 'archive', '--format=tar', `--output=${archive}`, sourceCommit, '--', '.',
+      ':(exclude)public/assets',
+      ':(exclude)public/images/orangutan.png',
+      ':(exclude)public/images/orangutan.webp',
+    ])
     await run('tar', ['-xf', archive, '-C', staging])
     await fs.unlink(archive)
     await checkArchiveTree(staging)

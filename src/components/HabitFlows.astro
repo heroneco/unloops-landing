@@ -1,0 +1,293 @@
+---
+import type { LandingCopy, LandingLanguage } from '../lib/landing-copy'
+import HabitFlowDiagram from './HabitFlowDiagram.astro'
+import HabitFlowConnection from './HabitFlowConnection.astro'
+import HabitRecording from './HabitRecording.astro'
+
+interface Props {
+  copy: LandingCopy['loop']
+  language: LandingLanguage
+}
+
+const { copy, language } = Astro.props
+const breakDemos = [
+  { id: 'decide', file: 'choose-next-step' },
+  { id: 'pause', file: 'take-a-pause' },
+  { id: 'log-a-slip', file: 'log-a-slip' },
+] as const
+const recordings = {
+  en: {
+    lightFolder: '/videos/light',
+    darkFolder: '/videos',
+    playLabel: 'Play demo',
+    pauseLabel: 'Pause demo',
+    descriptions: {
+      'choose-next-step': 'Open Decide, name what you need, and choose a different next step.',
+      'take-a-pause': 'Start the 10-minute pause, tap I resisted, and save how the urge feels now.',
+      'log-a-slip': 'Log a slip, pick a trigger and next step, add a note, then save and return to Habits.',
+      'build-a-habit': 'Add a reading habit, mark the first day as done, and see it in your calendar.',
+    },
+  },
+  pl: {
+    lightFolder: '/videos/pl/light',
+    darkFolder: '/videos/pl/dark',
+    playLabel: 'Odtwórz demo',
+    pauseLabel: 'Wstrzymaj demo',
+    descriptions: {
+      'choose-next-step': 'Wybierz, czego potrzebujesz, i zdecyduj, co może Ci teraz pomóc.',
+      'take-a-pause': 'Daj sobie 10 minut. Gdy pokusa osłabnie, kliknij „Jestem sztos” i zapisz, jak się czujesz.',
+      'log-a-slip': 'Wybierz przyczynę i następny krok, dodaj notatkę, zapisz potknięcie i wróć do nawyków.',
+      'build-a-habit': 'Dodaj czytanie jako nawyk, odhacz pierwszy dzień i zobacz wpis w kalendarzu.',
+    },
+  },
+}
+const recording = language === 'en' || language === 'pl' ? recordings[language] : undefined
+---
+
+<div class:list={['flow-colors', { 'has-recordings': Boolean(recording) }]} data-connected-habit-flow>
+  <HabitFlowConnection />
+  <section id="break-a-habit" aria-labelledby="break-flow-title">
+    {breakDemos.map(({ id, file }, index) => {
+      const { title, steps } = copy.flows[index]!
+      return (
+        <section id={id} class="flow-panel" data-habit-flow-section aria-labelledby={`${id}-title`}>
+          {id === 'decide' && (
+            <header class="flow-intro">
+              <p class="flow-kicker"><span aria-hidden="true">// </span>{copy.breakTitle}</p>
+              <h2 id="break-flow-title">{copy.breakHeading}</h2>
+            </header>
+          )}
+          {id === 'decide' && (
+            <header class="flow-endpoint">
+              <h3 id="decide-title" class="flow-title"><span class="flow-index">1</span> {title}</h3>
+            </header>
+          )}
+          <div class:list={['flow-content', { 'with-demo': Boolean(recording), 'demo-left': index % 2 === 0 }]}>
+            <div class="flow-details">
+              {id !== 'decide' && (
+                <div class="flow-copy">
+                  <h3 id={`${id}-title`} class="flow-title"><span class="flow-index">{index + 1}</span> {title}</h3>
+                </div>
+              )}
+              <div class="flow-diagram"><HabitFlowDiagram steps={steps} phaseShift={index % 2 === 1} /></div>
+            </div>
+            {recording && <div class="flow-demo"><HabitRecording file={file} {...recording} description={recording.descriptions[file]} /></div>}
+          </div>
+        </section>
+      )
+    })}
+  </section>
+
+  <section id="build-a-habit" class="flow-panel flow-finale" data-habit-flow-section aria-labelledby="build-flow-title">
+    <header class="flow-endpoint" data-helix-end>
+      <h2 id="build-flow-title" class="flow-title"><span class="flow-index">{breakDemos.length + 1}</span> {copy.build.title}</h2>
+    </header>
+    <div class:list={['flow-content', { 'with-demo': Boolean(recording) }]}>
+      <div class="flow-details">
+        <div class="flow-diagram"><HabitFlowDiagram steps={copy.build.steps} phaseShift /></div>
+      </div>
+      {recording && <div class="flow-demo"><HabitRecording file="build-a-habit" {...recording} description={recording.descriptions["build-a-habit"]} /></div>}
+    </div>
+  </section>
+</div>
+
+<style>
+  .flow-colors {
+    --flow-content-max: 1040px;
+    --title-clearance: 72px;
+    /* Source values are the Unloops app's periwinkle, sky-action, warning and build tokens. */
+    --decide-base: #9dafed;
+    --decide-main: color-mix(in srgb, var(--decide-base) 55%, var(--ink));
+    --decide-alt: #7283bd;
+    --decide-background: color-mix(in srgb, var(--surface) 72%, var(--decide-base));
+    --pause-main: #0369a1;
+    --pause-alt: #247ba8;
+    --pause-soft: #d6efff;
+    --slip-main: #985710;
+    --slip-alt: #ad6b18;
+    --slip-background: #fff0bf;
+    --build-main: #2f7d5c;
+    --build-alt: #4f8f70;
+    --build-soft: #e3faeb;
+  }
+  :global(.dark) .flow-colors {
+    --decide-main: var(--decide-base);
+    --decide-alt: color-mix(in srgb, var(--decide-base) 56%, var(--surface));
+    --pause-main: #86acde;
+    --pause-alt: #3278b0;
+    --slip-main: #e2b45f;
+    --slip-alt: color-mix(in srgb, #98793f 55%, #ffa90a);
+    --build-main: #8ccf9c;
+    --build-alt: #568762;
+  }
+  :global(html:not(.dark)) .flow-colors:is(:lang(en), :lang(pl)) {
+    --decide-main: #301471;
+    --decide-alt: #806be8;
+    --pause-main: #002e5a;
+    --pause-alt: #1286c4;
+    --slip-main: #542301;
+    --slip-alt: #c36f13;
+    --build-main: #073921;
+    --build-alt: #37965e;
+  }
+  :global(.dark) .flow-colors:is(:lang(en), :lang(pl)) {
+    --decide-main: #edf0ff;
+    --decide-alt: #777bd1;
+    --pause-main: #e4f4ff;
+    --pause-alt: #3a84c2;
+    --slip-main: #fff1d2;
+    --slip-alt: #b87f24;
+    --build-main: #e4ffeb;
+    --build-alt: #41935e;
+  }
+  #decide {
+    --flow-main: var(--decide-main);
+    --flow-alt: var(--decide-alt);
+    --flow-base: var(--decide-background);
+  }
+  #pause {
+    --flow-main: var(--pause-main);
+    --flow-alt: var(--pause-alt);
+    --flow-base: var(--pause-soft);
+  }
+  #log-a-slip {
+    --flow-main: var(--slip-main);
+    --flow-alt: var(--slip-alt);
+    --flow-base: var(--slip-background);
+  }
+  :global(.dark) #decide, :global(.dark) #log-a-slip { --muted: color-mix(in srgb, var(--ink) 70%, #b9afa4); }
+  #build-a-habit {
+    --flow-main: var(--build-main);
+    --flow-alt: var(--build-alt);
+    --flow-base: var(--build-soft);
+  }
+  #break-a-habit, .flow-panel { scroll-margin-block-start: 28px; }
+  h2 { font-size: clamp(29px, 4vw, 48px); line-height: 1.15; letter-spacing: -.04em; font-weight: 800; }
+  .flow-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(23px, 2.8vw, 30px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+  }
+  .flow-title:lang(pl) { white-space: nowrap; }
+  .flow-index {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    color: var(--flow-main);
+    font: 800 14px var(--font-mono);
+  }
+  .flow-intro, .flow-content, .flow-endpoint { width: min(var(--flow-content-max), calc(100% - var(--wrap-gutters))); margin-inline: auto; }
+  [data-connected-habit-flow] { position: relative; }
+  .flow-intro { margin-bottom: clamp(24px, 4vw, 42px); }
+  .flow-kicker { color: var(--flow-main); font: 700 13px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+  .flow-panel {
+    --flow-background: color-mix(in srgb, var(--flow-base) 90%, var(--paper));
+    --bubble-main-core: color-mix(in srgb, var(--flow-main) 42%, transparent);
+    --bubble-main-halo: color-mix(in srgb, var(--flow-main) 13%, transparent);
+    --bubble-alt-color: color-mix(in srgb, var(--flow-alt) 70%, var(--flow-main));
+    --bubble-alt-core: color-mix(in srgb, var(--bubble-alt-color) 42%, transparent);
+    --bubble-alt-halo: color-mix(in srgb, var(--bubble-alt-color) 13%, transparent);
+    --bubble-start-offset: 0%;
+    --bubble-near: 6%;
+    --bubble-far: 17%;
+    background-color: var(--flow-background);
+    /* Match the app's small colored centers and translucent halos. */
+    background-image:
+      radial-gradient(circle 15px at calc(var(--bubble-near) + var(--bubble-start-offset)) 33%, var(--bubble-main-core) 32%, var(--bubble-main-halo) 36% 94%, transparent),
+      radial-gradient(circle 10px at calc(var(--bubble-far) + var(--bubble-start-offset)) 23%, var(--bubble-alt-core) 34%, var(--bubble-alt-halo) 40% 92%, transparent),
+      radial-gradient(circle 8px at calc(100% - var(--bubble-far)) 14%, var(--bubble-main-core) 30%, var(--bubble-main-halo) 38% 90%, transparent),
+      radial-gradient(circle 16px at calc(100% - var(--bubble-near)) 43%, var(--bubble-alt-core) 29%, var(--bubble-alt-halo) 34% 94%, transparent),
+      radial-gradient(circle 8px at calc(100% - var(--bubble-near) - 5%) 62%, var(--bubble-main-core) 29%, var(--bubble-main-halo) 38% 91%, transparent),
+      radial-gradient(circle 11px at calc(var(--bubble-far) + var(--bubble-start-offset)) 72%, var(--bubble-alt-core) 33%, var(--bubble-alt-halo) 40% 93%, transparent),
+      radial-gradient(circle 7px at calc(var(--bubble-near) + var(--bubble-start-offset) + 2%) 85%, var(--bubble-main-core) 30%, var(--bubble-main-halo) 39% 90%, transparent),
+      radial-gradient(circle 12px at calc(100% - var(--bubble-far)) 82%, var(--bubble-alt-core) 31%, var(--bubble-alt-halo) 37% 93%, transparent);
+    border-top: 1px solid var(--soft-line);
+    padding-block: clamp(26px, 4vw, 50px);
+  }
+  :global(.dark) .flow-panel {
+    --flow-background: color-mix(in srgb, var(--paper) 88%, var(--flow-alt));
+  }
+  .flow-endpoint { display: grid; justify-items: center; margin-bottom: 20px; }
+  .flow-endpoint .flow-title { text-align: center; }
+  .flow-finale { display: flex; flex-direction: column; }
+  .flow-finale .flow-endpoint { order: 1; margin-block: 36px 0; }
+  .flow-content { display: grid; align-items: center; gap: clamp(22px, 5vw, 64px); }
+
+  @media (min-width: 1001px) {
+    #decide { --step-label-bleed: 38px; }
+    #log-a-slip:lang(pl) { --step-label-end-bleed: 26px; }
+    .flow-content.with-demo .flow-copy { max-width: calc(min(100%, 42rem) / 2 - 68px); }
+    .flow-content:not(.with-demo) .flow-diagram :global(.diagram) { margin-inline: auto; }
+    .flow-content:not(.with-demo) .flow-copy { width: calc(50% - var(--title-clearance)); }
+    .flow-content:not(.with-demo) .flow-copy .flow-title { justify-content: flex-end; text-align: end; }
+    .flow-content.demo-left:not(.with-demo) .flow-copy { margin-inline-start: auto; }
+    .flow-content.demo-left:not(.with-demo) .flow-copy .flow-title { justify-content: flex-start; text-align: start; }
+  }
+  @media (min-width: 1001px) {
+    .flow-content.with-demo { grid-template-columns: minmax(0, 1fr) minmax(232px, 302px); align-items: start; }
+  }
+  @media (min-width: 1001px) and (max-width: 1099px) {
+    .has-recordings .flow-endpoint { grid-template-columns: minmax(0, 1fr) minmax(232px, 302px); gap: clamp(22px, 5vw, 64px); }
+  }
+  @media (min-width: 1100px) {
+    .flow-colors.has-recordings { --flow-content-max: 1120px; }
+    #log-a-slip:lang(pl) { --step-label-end-bleed: 94px; }
+    .flow-content.with-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; }
+    .with-demo .flow-details { display: contents; }
+    .with-demo .flow-copy {
+      grid-area: 1 / 2;
+      justify-self: start;
+      width: calc(50% - var(--title-clearance));
+      max-width: none;
+    }
+    .with-demo .flow-copy .flow-title { justify-content: flex-end; text-align: end; }
+    .with-demo .flow-diagram { grid-area: 1 / 2; min-width: 0; align-self: center; }
+    #decide .with-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); }
+    #decide .with-demo .flow-diagram { align-self: start; }
+    .flow-finale .with-demo .flow-diagram { align-self: end; }
+    .with-demo .flow-demo { grid-area: 1 / 3; }
+    .demo-left.with-demo .flow-copy { justify-self: end; }
+    .demo-left.with-demo .flow-copy .flow-title { justify-content: flex-start; text-align: start; }
+    .demo-left.with-demo .flow-demo { grid-column: 1; }
+  }
+  @media (max-width: 1000px) {
+    .flow-colors {
+      --flow-content-max: 560px;
+      --mobile-rail-width: clamp(62px, 17vw, 72px);
+      --mobile-label-gap: 14px;
+    }
+    .flow-panel {
+      padding-block: 22px;
+      background-image: none;
+    }
+    .flow-intro { margin-bottom: 22px; }
+    .flow-intro h2 { font-size: clamp(26px, 5vw, 36px); }
+    .flow-content { display: block; }
+    .flow-demo { display: none; }
+    .flow-endpoint {
+      justify-items: start;
+      margin-bottom: 0;
+    }
+    .flow-finale .flow-endpoint {
+      order: 0;
+      margin-block: 0;
+    }
+    .flow-title {
+      font-size: clamp(20px, 5vw, 24px);
+      text-align: start;
+    }
+    .flow-endpoint .flow-title { text-align: start; }
+    .flow-title:lang(pl) { white-space: normal; }
+    .flow-copy, .flow-finale .flow-endpoint {
+      padding-inline-start: calc(var(--mobile-rail-width) + var(--mobile-label-gap));
+    }
+  }
+</style>

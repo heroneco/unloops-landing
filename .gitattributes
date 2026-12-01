@@ -1,0 +1,2 @@
+# The embedded preview manifest hashes the packaged file bytes.
+public/unloops-preview/** -text

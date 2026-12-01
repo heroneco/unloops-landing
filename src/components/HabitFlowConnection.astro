@@ -1,0 +1,135 @@
+---
+const palettes = ['decide', 'pause', 'slip', 'build'] as const
+const strands = ['main', 'alt'] as const
+---
+
+<svg class="flow-connection" data-flow-connection aria-hidden="true" focusable="false">
+  <defs>
+    {strands.map(strand => (
+      <linearGradient id={`break-flow-${strand}`} data-strand-gradient gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100%">
+        {palettes.map(palette => (
+          <>
+            <stop style={`stop-color: var(--${palette}-${strand})`} />
+            <stop style={`stop-color: var(--${palette}-${strand})`} />
+          </>
+        ))}
+      </linearGradient>
+    ))}
+  </defs>
+  <path class="rungs" data-strand="rungs" />
+  <path class="secondary" data-strand="secondary" />
+  <path class="primary" data-strand="primary" />
+</svg>
+
+<script>
+  const flow = document.querySelector<HTMLElement>('[data-connected-habit-flow]')
+  const connection = flow?.querySelector<SVGSVGElement>('[data-flow-connection]')
+
+  if (flow && connection) {
+    const diagrams = [...flow.querySelectorAll<HTMLElement>('[data-dna-diagram]')]
+    const tracks = [...flow.querySelectorAll<HTMLElement>('[data-dna-track]')]
+    const endHeading = flow.querySelector<HTMLElement>('[data-helix-end]')
+    const sections = [...flow.querySelectorAll<HTMLElement>('[data-habit-flow-section]')]
+    const gradients = connection.querySelectorAll<SVGLinearGradientElement>('[data-strand-gradient]')
+    const primary = connection.querySelector<SVGPathElement>('[data-strand="primary"]')!
+    const secondary = connection.querySelector<SVGPathElement>('[data-strand="secondary"]')!
+    const rungs = connection.querySelector<SVGPathElement>('[data-strand="rungs"]')!
+
+    const draw = () => {
+      const area = connection.getBoundingClientRect()
+      if (!area.width || !area.height) return
+      const dividers = sections.slice(1).map(section => section.getBoundingClientRect().top - area.top + 0.5)
+      const offsets = [0, ...dividers.flatMap(y => [y / area.height, y / area.height]), 1]
+
+      for (const gradient of gradients) {
+        gradient.querySelectorAll('stop').forEach((stop, index) => {
+          stop.setAttribute('offset', String(offsets[index]))
+        })
+      }
+      const rail = tracks[0]?.getBoundingClientRect()
+      const secondRail = tracks[1]?.getBoundingClientRect()
+      const firstDiagram = diagrams[0]?.getBoundingClientRect()
+      const lastDiagram = diagrams.at(-1)?.getBoundingClientRect()
+      if (!rail || !secondRail || !firstDiagram || !lastDiagram) return
+
+      const start = firstDiagram.top - area.top
+      const end = endHeading
+        ? Math.max(lastDiagram.bottom, endHeading.getBoundingClientRect().top - 16) - area.top
+        : lastDiagram.bottom - area.top
+      const height = end - start
+      const turns = Math.max(2, Math.round(height / (secondRail.top - rail.top)))
+      const pitch = height / turns
+      const center = rail.left + rail.width / 2 - area.left
+      const amplitude = rail.width * 0.35
+      const frequency = Math.PI / pitch
+      const displacement = (y: number) => amplitude * Math.sin((y - start) * frequency)
+
+      // Sample a single waveform at quarter turns, using its tangent for each curve control.
+      const strandPath = (direction: 1 | -1) => {
+        let path = `M ${center} ${start}`
+        const step = pitch / 2
+        for (let index = 0; index < turns * 2; index++) {
+          const y = start + index * step
+          const next = y + step
+          const x = center + direction * displacement(y)
+          const nextX = center + direction * displacement(next)
+          const slope = direction * amplitude * frequency * Math.cos((y - start) * frequency)
+          const nextSlope = direction * amplitude * frequency * Math.cos((next - start) * frequency)
+          const third = step / 3
+
+          path += ` C ${x + slope * third} ${y + third}, ${nextX - nextSlope * third} ${next - third}, ${nextX} ${next}`
+        }
+        return path
+      }
+
+      const rungSpacing = Number(getComputedStyle(connection).getPropertyValue('--rung-spacing'))
+      const rungCount = Math.round(height / rungSpacing)
+      const ladder = Array.from({ length: rungCount }, (_, index) => {
+        const y = start + height * (index + 0.5) / rungCount
+        const reach = Math.abs(displacement(y))
+        return reach > 5 ? `M ${center - reach} ${y} H ${center + reach}` : ''
+      })
+      rungs.setAttribute('d', ladder.join(' '))
+      primary.setAttribute('d', strandPath(-1))
+      secondary.setAttribute('d', strandPath(1))
+
+      tracks.forEach(track => {
+        const label = track.parentElement?.querySelector<HTMLElement>('[data-dna-label]')
+        const marker = track.querySelector<HTMLElement>('.step-marker')
+        if (!label || !marker) return
+
+        const { top, left, width } = track.getBoundingClientRect()
+        const lineHeight = parseFloat(getComputedStyle(label).lineHeight)
+        const labelBounds = label.getBoundingClientRect()
+        const labelCenter = labelBounds.top + lineHeight / 2
+        const distance = Math.abs(displacement(labelCenter - area.top))
+        const labelIsLeftOfTrack = labelBounds.left + labelBounds.width / 2 < left + width / 2
+        const x = center + (labelIsLeftOfTrack ? -distance : distance)
+        marker.style.setProperty('--marker-top', `${labelCenter - top}px`)
+        marker.style.setProperty('--marker-position', `${100 * (x + area.left - left) / width}%`)
+      })
+    }
+
+    const layout = new ResizeObserver(draw)
+    layout.observe(flow)
+    for (const element of [...diagrams, ...tracks, ...sections]) layout.observe(element)
+    draw()
+  }
+</script>
+
+<style>
+  .flow-connection { --rung-spacing: 20; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  path { fill: none; stroke-width: 5; stroke-linecap: round; }
+  .rungs { stroke: var(--line); stroke-opacity: .35; stroke-width: 2.5; }
+  .primary { stroke: url(#break-flow-main); }
+  .secondary { stroke: url(#break-flow-alt); }
+  :global(.dark) .primary:is(:lang(en), :lang(pl)),
+  :global(html:not(.dark)) .secondary:is(:lang(en), :lang(pl)) { stroke-width: 4.5; }
+  :global(.dark) .secondary:is(:lang(en), :lang(pl)),
+  :global(html:not(.dark)) .primary:is(:lang(en), :lang(pl)) { stroke-width: 6.5; }
+  @media (max-width: 1000px) {
+    .flow-connection { --rung-spacing: 14; }
+    path { stroke-width: 3.5; }
+    .rungs { stroke-width: 2; }
+  }
+</style>

@@ -1,1 +1,0 @@
-var e=`unloop:v1:onboardingComplete`;function t(){if(typeof window>`u`)return!0;try{return window.localStorage.getItem(e)===`true`}catch{return!0}}function n(){if(!(typeof window>`u`))try{window.localStorage.setItem(e,`true`)}catch{return}}export{n,t};
