@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import EmbeddedAppPreview from './EmbeddedAppPreview.astro'
-import AppScreen from './AppScreen.astro'
+import HabitFlows from './HabitFlows.astro'
 import MobileIllustration from './MobileIllustration.astro'
 import LanguageSwitcher from './LanguageSwitcher.astro'
 import { landingCopy, type LandingLanguage } from '../lib/landing-copy'
@@ -16,7 +16,6 @@ const copy = landingCopy[language]
 const appUrl = 'https://app.unloops.org/'
 const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--offset)]'
 const pressClasses = 'border-2 border-[var(--line)] shadow-[3px_3px_0px_0px_var(--offset)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all'
-const steps = copy.loop.steps
 const traditional = copy.comparison.traditional
 const unloops = copy.comparison.unloops
 const privacy = copy.privacy.features
@@ -58,8 +57,10 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
         <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button hero-button', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
         <p class="microcopy">{copy.hero.reassurance}</p>
         <div class="hero-follow-up">
-          <a href="#how-it-works" class="quiet-link">{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
-          <MobileIllustration artwork="orangutan" />
+          {['#how-it-works', '#approach'].map(href => (
+            <a href={href} class="quiet-link">{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
+          ))}
+          <MobileIllustration artwork="squirrel" />
         </div>
       </div>
 
@@ -97,20 +98,9 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
       </div><p class="comparison-footnote">{copy.comparison.footnote}</p>
     </div></section>
 
-    <section id="how-it-works" class="loop-section section-divider" aria-labelledby="loop-title"><div class="wrap section">
-      <div class="centered-heading"><p class="kicker">{copy.loop.kicker}</p><h2 id="loop-title">{copy.loop.heading}</h2><p>{copy.loop.intro}</p></div>
-      <div class="steps-grid grid md:grid-cols-3">
-        {steps.map((step) => <article class:list={['step-card', { 'pause-card': step.number === '2', 'reflection-card': step.number === '3' }, cardClasses]}>
-          <AppScreen screen={step.image} language={language} alt={step.alt} number={step.number} />
-          <div class="step-content">
-            <p class="kicker">{step.number} // {step.kicker}</p>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-            <div class="step-example"><span class="example-dot"></span>{step.example}</div>
-          </div>
-        </article>)}
-      </div>
-    </div></section>
+    <div id="how-it-works" class="loop-section">
+      <HabitFlows copy={copy.loop} language={language} />
+    </div>
 
     <section id="who-its-for" class="section-divider" aria-labelledby="audience-title">
       <div class="wrap section">
@@ -199,7 +189,8 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
 <style>
   .svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
   main { overflow: clip; }
-  .wrap { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+  .wrap, .loop-section { --wrap-gutters: 96px; }
+  .wrap { width: min(1200px, calc(100% - var(--wrap-gutters))); margin-inline: auto; }
   svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   a, button { -webkit-tap-highlight-color: transparent; }
   .page-divider { border-bottom: 1px solid var(--soft-line); }
@@ -263,7 +254,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .unloops-card li > svg { color: var(--info); }
   .unloops-card .mini-label { color: var(--info); }
   .streak-example, .progress-example { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--soft-line); margin-top: 27px; padding-block: 20px; }
-  .streak-example, .progress-example, .step-example, .install-note { margin-inline: calc(-1 * var(--panel-padding)); padding-inline: var(--panel-padding); }
+  .streak-example, .progress-example, .install-note { margin-inline: calc(-1 * var(--panel-padding)); padding-inline: var(--panel-padding); }
   .streak-days, .progress-days { display: flex; align-items: center; gap: 5px; }
   .streak-days i { width: 12px; height: 20px; background: var(--soft-line); border: 1px solid var(--muted); }
   .streak-days span { width: 24px; height: 26px; border: 1px dashed var(--muted); color: var(--muted); text-align: center; font-size: 14px; }
@@ -272,26 +263,14 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .progress-days span { width: 28px; height: 28px; border: 1px solid var(--accent); background: var(--subtle); color: var(--accent); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
   .progress-days svg { width: 20px; height: 20px; color: var(--accent); }
   .comparison-footnote { padding-top: 25px; text-align: center; color: var(--muted); font-size: 14px; }
-  .loop-section { background: var(--tint); }
-  .loop-section .section { padding-block: 80px; }
   .centered-heading { text-align: center; }
   .centered-heading > p:last-child { margin-top: 16px; color: var(--muted); font-size: 16px; line-height: 1.8; }
-  .steps-grid { gap: 25px; margin-top: 40px; }
   .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 32px; }
   .audience-card { border-radius: 6px; padding: 24px; }
   .audience-card h3 { display: flex; align-items: center; gap: 10px; color: var(--info); font-size: 19px; font-weight: 800; }
   .audience-card + .audience-card h3 { color: var(--positive); }
   .audience-card p { margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.8; }
   .audience-closing { margin-top: 24px; color: var(--muted); font-size: 16px; line-height: 1.8; }
-  .step-card { --story-accent: var(--info); --story-soft: var(--info-soft); --story-border: var(--info-border); display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; }
-  .pause-card { --story-accent: var(--terracotta); --story-soft: var(--terracotta-soft); --story-border: var(--terracotta-border); }
-  .reflection-card { --story-accent: var(--plum); --story-soft: var(--plum-soft); --story-border: var(--plum-border); }
-  .step-content { --panel-padding: 23px; display: flex; flex-direction: column; flex: 1; padding: 25px var(--panel-padding); }
-  .step-content .kicker { color: var(--story-accent); font-size: 12px; }
-  .step-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -.8px; margin-top: 11px; }
-  .step-content > p:not(.kicker) { font-size: 16px; line-height: 1.9; color: var(--muted); margin-block: 12px 25px; }
-  .step-example { display: flex; align-items: center; gap: 7px; border-top: 1px solid var(--story-border); padding-top: 16px; margin-top: auto; font-size: 13px; line-height: 1.7; color: var(--muted); }
-  .example-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--story-accent); flex-shrink: 0; }
   .privacy-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
   .privacy-heading .section-intro { max-width: 450px; margin-top: 23px; }
   .privacy-stamp { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: var(--positive); }
@@ -338,8 +317,11 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .privacy-heading { gap: 40px; }
     .comparison-card { --panel-padding: 23px; }
   }
+  .hero-follow-up .quiet-link[href="#approach"] { display: none; }
   @media (max-width: 1000px) {
-    .wrap { width: calc(100% - 64px); }
+    .loop-section, .hero-follow-up .quiet-link[href="#how-it-works"] { display: none; }
+    .hero-follow-up .quiet-link[href="#approach"] { display: inline-flex; }
+    .wrap, .loop-section { --wrap-gutters: 64px; }
     .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; }
     .hero-copy { max-width: 660px; }
     .hero-visual { max-width: 360px; margin-inline: auto; }
@@ -351,15 +333,11 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .comparison-card-heading { gap: 10px; }
     .comparison-card h3 { font-size: 18px; }
     .comparison-card li { font-size: 16px; }
-    .step-content { --panel-padding: 18px; }
-    .step-card h3 { font-size: 19px; }
-    .steps-grid { gap: 18px; }
-    .step-example { font-size: 13px; }
     .closing-section h2 { font-size: 28px; }
     .footer-links { gap: 20px; }
   }
   @media (max-width: 767px) {
-    .wrap { width: calc(100% - 40px); }
+    .wrap, .loop-section { --wrap-gutters: 40px; }
     .site-header { gap: 12px; min-height: 88px; padding-block: 20px; }
     .wordmark { width: 146px; }
     .nav-preferences { grid-template-columns: max-content 44px; gap: 10px; }
@@ -367,7 +345,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .theme-toggle { width: 44px; height: 44px; padding: 8px; }
     .hero-visual { display: none; }
     .button-small { font-size: 13px; padding-inline: 10px; min-height: 44px; min-width: 0; gap: 8px; white-space: normal; line-height: 1.4; text-align: center; }
-    .hero { --hero-bottom-padding: 58px; padding-top: 42px; padding-bottom: var(--hero-bottom-padding); gap: 36px; }
+    .hero { --hero-bottom-padding: 58px; overflow: clip; padding-top: 42px; padding-bottom: var(--hero-bottom-padding); gap: 36px; }
     h1 { font-size: clamp(49px, 9.5vw, 72px); letter-spacing: -2.7px; }
     .hero-description { font-size: 18px; margin-top: 25px; }
     .hero-kicker { margin-top: 0; font-size: 15px; letter-spacing: 1px; }
@@ -386,14 +364,8 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .comparison-card li { font-size: 16px; }
     .model-tag { display: inline-block; font-size: 12px; }
     .comparison-footnote { font-size: 14px; line-height: 1.8; }
-    .loop-section .section { padding-block: 62px; }
     .centered-heading { text-align: left; }
     .centered-heading > p:last-child { font-size: 16px; }
-    .steps-grid { gap: 25px; margin-top: 30px; }
-    .step-content { --panel-padding: 26px; padding-block: 26px; }
-    .step-card h3 { font-size: 24px; }
-    .step-content > p:not(.kicker) { font-size: 16px; }
-    .step-example { font-size: 13px; }
     .privacy-heading { grid-template-columns: 1fr; gap: 32px; }
     .privacy-heading .section-intro { max-width: 500px; }
     .privacy-card { padding: 20px; }
@@ -419,7 +391,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .header-actions > .button { height: 64px; }
   }
   @media (max-width: 359px) {
-    .wrap { width: calc(100% - 32px); }
+    .wrap, .loop-section { --wrap-gutters: 32px; }
     .wordmark { width: 130px; }
     .button-small { font-size: 13px; }
     h1 { font-size: 46px; letter-spacing: -2.4px; }

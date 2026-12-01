@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-0vZSBttN.js";import{t}from"./habitDirectionIcons-CTe0YjcX.js";var n=e();function r({type:e,...r}){let i=t[e];return(0,n.jsx)(i,{...r})}export{r as t};

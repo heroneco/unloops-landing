@@ -29,7 +29,7 @@ const en = {
   hero: {
     eyebrow: 'Build a system, not just a streak',
     headline: ['Break the habit,', 'not your', 'confidence'],
-    description: 'Spot what triggers a habit, take 10 minutes when an urge hits, and reflect on what helped. Go at your own pace.',
+    description: 'When an urge hits, pause for 10 minutes, weigh your options, or log a slip and plan what to try next. Build a new habit one small step at a time.',
     cta: 'Try Unloops',
     freePromise: '100% free forever',
     reassurance: 'No account needed. Your habit data stays on your device by default.',
@@ -64,14 +64,41 @@ const en = {
     footnote: 'You are more than the number of days since your last slip.',
   },
   loop: {
-    kicker: '2 // THE LOOP',
-    heading: 'Three moments, zero guilt',
-    intro: 'Make a plan, take a pause, and see what you learn.',
-    steps: [
-      { number: '1', kicker: 'PLAN AHEAD', title: 'Spot your patterns', text: "When you're feeling calm, notice what sets off the urge and plan what you could do instead.", image: 'plan', alt: 'Unloops planning screen showing triggers and replacement actions', example: 'When I feel stressed → Take a walk' },
-      { number: '2', kicker: 'THE PAUSE', title: 'Give yourself 10', text: 'When an urge hits, start the 10-minute timer. Cravings can rise and fall within minutes, giving you space to choose how to respond.', image: 'pause', alt: 'The Unloops 10-minute timer with a reminder to pause and breathe', example: 'Breathe. Pause. Choose.' },
-      { number: '3', kicker: 'REFLECT', title: 'Learn and keep going', text: 'Look back at what happened and what helped. A slip can show you what to try next time.', image: 'reflect', alt: 'Guided reflection in Unloops showing two ways to respond to an urge', example: 'What helped me this time?' },
+    breakTitle: 'Break a habit',
+    breakHeading: 'Pick the action for the right moment',
+    flows: [
+      {
+        title: 'Decide',
+        steps: [
+          { title: 'What do I need?', text: 'A break from the headlines' },
+          { title: 'What options do I have?', text: 'Keep scrolling or open a book' },
+          { title: 'What would help?', text: 'A few pages sound better' },
+        ],
+      },
+      {
+        title: 'Pause',
+        steps: [
+          { title: 'Starting timer', text: 'I give myself 10 minutes' },
+          { title: 'Breathing through pause', text: 'I take a few slow breaths' },
+          { title: 'Deciding what\'s next for me', text: 'I tap “I resisted” and save how I feel' },
+        ],
+      },
+      {
+        title: 'Log a slip',
+        steps: [
+          { title: 'Choosing my trigger', text: 'Bad news pulled me back in' },
+          { title: 'Picking next step', text: 'Next time, I’ll open a book' },
+          { title: 'Saving reset', text: 'I save my plan for next time' },
+        ],
+      },
     ],
+    build: {
+      title: 'Build a habit',
+      steps: [
+        { title: 'Starting small', text: 'I read two pages' },
+        { title: 'Logging when done', text: 'I mark it done and see it in my calendar' },
+      ],
+    },
   },
   audience: {
     heading: 'Who is Unloops for?',
@@ -160,7 +187,7 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
     hero: {
       eyebrow: 'Zbuduj system, nie tylko serię',
       headline: ['Zmiana nawyku', 'zaczyna się', 'od przerwy'],
-      description: 'Sprawdź, co powoduje, że wracasz do złych nawyków. Gdy znowu Cię pokusi, daj sobie chwilkę na zastanowienie i sprawdź co Ci pomogło - bez żadnych wyrzutów sumienia.',
+      description: 'Gdy wróci pokusa, daj sobie chwilkę. Możesz zrobić przerwę, zastanowić się, czego Ci trzeba, albo zapisać potknięcie. A jeśli chcesz zacząć coś nowego, wystarczy mały krok.',
       cta: 'Wypróbuj apkę',
       freePromise: 'Za darmo, na zawsze, na zdrowie 👀',
       reassurance: 'Bez konta. Dane o nawykach domyślnie zostają na twoim urządzeniu.',
@@ -188,25 +215,51 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       unloops: [
         'Pomaga wychwycić, co nas uruchamia i dlaczego uciekamy się do złych nawyków',
         'To Ty wybierasz, jak chcesz przerwać pętlę',
-        'Każde potknięcie jest zapisane w Twoich notatkach',
+        'Po potknięciu możesz zapisać, co się stało i co pomoże następnym razem',
         'Masz czas, żeby zdecydować, co dalej',
       ],
       unloopsFootnote: 'Po przerwie możesz spróbować innego rozwiązania',
       footnote: 'Jedno potknięcie nie przekreśla tego, co już udało ci się zmienić.',
     },
     loop: {
-      kicker: '2 // JAK TO DZIAŁA',
-      heading: 'Trzy kroki bez presji',
-      intro: 'Zaplanuj, co zrobisz. Zrób przerwę. Sprawdź, co pomogło.',
-      steps: [
-        { number: '1', kicker: 'Zaplanuj', title: 'Zobacz co Cię triggeruje', text: 'W wolnej chwili zastanów się kiedy najczęściej wracasz do złego nawyku. Zapisz co pomogłoby Ci z nim zerwać.', image: 'plan', alt: 'Plan w Unloops z listą sytuacji, które uruchamiają nawyk, i pomysłami na inną reakcję', example: 'Kiedy mam ochotę zapalić -> idę na spacerniak' },
-        { number: '2', kicker: 'Stop', title: 'Daj sobie 10 minut', text: 'Gdy wróci pokusa, daj sobie 10 minutek na przerwę. Weź oddech, zastanów się 10 razy zanim znowu się potkniesz.', image: 'pause', alt: 'Odliczanie 10 minut z przypomnieniem, żeby spokojnie oddychać', example: 'Daj sobie chwilkę na oddech' },
-        { number: '3', kicker: 'Refleksja', title: 'Sprawdź, co pomogło', text: 'Zastanów się, czego wtedy potrzebujesz i co może Ci pomóc następnym razem. Zapisz to, do czego chcesz później wrócić.', image: 'reflect', alt: 'Ekran refleksji w Unloops z dwiema możliwościami reakcji na impuls', example: 'Co pomogło mi tym razem?' },
+      breakTitle: 'Zmień nawyk',
+      breakHeading: 'Zrób miejsce na zdrowszy nawyk',
+      flows: [
+        {
+          title: 'Decyzja',
+          steps: [
+            { title: 'Czego teraz szukam?', text: 'Przerwy od stresu' },
+            { title: 'Co robię dalej?', text: 'Wybieram rozsądek' },
+            { title: 'Co może mi teraz pomóc?', text: 'Sięgnę po książkę' },
+          ],
+        },
+        {
+          title: 'Przerwa',
+          steps: [
+            { title: 'Daję sobie 10 minut', text: 'Odpalam odliczanie' },
+            { title: 'Wyciszam się', text: 'Czekam, aż pokusa osłabnie' },
+          ],
+        },
+        {
+          title: 'Zapisz potknięcie',
+          steps: [
+            { title: 'Co wpłynęło na moje potknięcie?', text: 'Wciągnęły mnie media społecznościowe' },
+            { title: 'Co mogłoby mi pomóc następnym razem?', text: 'Sięgam po książkę' },
+            { title: 'Zapisuję potknięcie', text: 'Dodaję dla siebie przypominajkę' },
+          ],
+        },
       ],
+      build: {
+        title: 'Zbuduj nowy, zdrowy nawyk',
+        steps: [
+          { title: 'Zaczynam od małego kroczku', text: 'Czytam dwie strony' },
+          { title: 'Odhaczam dzień', text: 'Mały krok dla ludzkości -> Duży krok dla mnie' },
+        ],
+      },
     },
     audience: {
       heading: 'Dla kogo jest Unloops?',
-      intro: 'Dla każdej osoby, która chce zerwać ze złym nawykiem, lub stworzyć coś zdrowego w zamian.',
+      intro: 'Dla każdej osoby, która chce zerwać ze złym nawykiem lub stworzyć coś zdrowego w zamian.',
       reduceTitle: 'Z czym chcesz zerwać?',
       reduce: 'Palenie? Pić mniej %? Mniej podjadać? Doomscrolling?',
       buildTitle: 'Co chcesz zbudować?',
@@ -319,14 +372,41 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       footnote: 'Um deslize não apaga o que já conseguiste mudar.',
     },
     loop: {
-      kicker: '2 // COMO FUNCIONA',
-      heading: 'Três passos, sem pressão',
-      intro: 'Faz um plano, faz uma pausa e vê o que resultou.',
-      steps: [
-        { number: '1', kicker: 'PLANO', title: 'Percebe o que te leva ao hábito', text: 'Num momento de calma, pensa em quando costumas voltar ao hábito. Aponta o que podes fazer em vez disso.', image: 'plan', alt: 'Plano com situações que levam ao hábito e ideias para fazer algo diferente', example: 'Quando sinto stress, vou dar uma volta' },
-        { number: '2', kicker: 'PAUSA', title: 'Faz uma pausa de 10 minutos', text: 'Quando a vontade voltar, põe o temporizador a contar. Respira com calma e decide o que queres fazer depois da pausa.', image: 'pause', alt: 'Temporizador de 10 minutos com um lembrete para respirar', example: 'Respira com calma' },
-        { number: '3', kicker: 'REFLEXÃO', title: 'Vê o que te ajudou', text: 'Aponta o que aconteceu, sem te culpares. Pensa no que podes experimentar da próxima vez.', image: 'reflect', alt: 'Ecrã de reflexão do Unloops com duas formas de reagir a um impulso', example: 'O que é que me ajudou desta vez?' },
+      breakTitle: 'Muda um hábito',
+      breakHeading: 'Escolhe o que faz sentido agora',
+      flows: [
+        {
+          title: 'Decidir',
+          steps: [
+            { title: 'Percebe o que precisas', text: 'Uma pausa das notícias' },
+            { title: 'Pondera as opções', text: 'Continuar a fazer scroll ou abrir um livro' },
+            { title: 'Escolhe o que te pode ajudar', text: 'Prefiro ler umas páginas' },
+          ],
+        },
+        {
+          title: 'Pausa',
+          steps: [
+            { title: 'Liga o temporizador', text: 'Dou-me 10 minutos' },
+            { title: 'Respira com calma', text: 'Respiro devagar, algumas vezes' },
+            { title: 'Decide o que fazer a seguir', text: 'Deixo o telemóvel de lado' },
+          ],
+        },
+        {
+          title: 'Registar um deslize',
+          steps: [
+            { title: 'Identifica o que te levou ao hábito', text: 'Voltei a fazer scroll pelas notícias' },
+            { title: 'Escolhe um próximo passo', text: 'Da próxima vez, abro um livro' },
+            { title: 'Guarda o registo', text: 'Guardo o plano para a próxima' },
+          ],
+        },
       ],
+      build: {
+        title: 'Cria um hábito',
+        steps: [
+          { title: 'Começa com pouco', text: 'Leio duas páginas' },
+          { title: 'Regista quando terminares', text: 'Marco o dia como feito' },
+        ],
+      },
     },
     audience: {
       heading: 'Para quem é o Unloops?',
@@ -443,14 +523,41 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       footnote: 'Alışkanlığına bir kez dönmen, şimdiye kadar kaydettiğin ilerlemeyi silmez.',
     },
     loop: {
-      kicker: '2 // NASIL ÇALIŞIYOR',
-      heading: 'Kendine yüklenmeden üç adım',
-      intro: 'Önceden plan yap, mola ver, sonra neyin işe yaradığına bak.',
-      steps: [
-        { number: '1', kicker: 'PLAN', title: 'Alışkanlık ne zaman devreye giriyor?', text: 'Sakin bir anda, alışkanlığına en çok ne zaman döndüğünü düşün. O an başka ne yapabileceğini not et.', image: 'plan', alt: 'Alışkanlığı başlatan durumları ve bunların yerine yapılabilecekleri gösteren plan', example: 'Strese girince yürüyüşe çıkarım' },
-        { number: '2', kicker: 'MOLA', title: '10 dakika ara ver', text: 'İstek geri geldiğinde 10 dakikalık sayacı başlat. Sakin sakin nefes al. Moladan sonra ne yapmak istediğine karar ver.', image: 'pause', alt: 'Nefes almayı hatırlatan 10 dakikalık sayaç', example: 'Biraz dur, nefes al' },
-        { number: '3', kicker: 'SONRASINDA', title: 'Neyin işe yaradığına bak', text: 'Kendini suçlamadan olanları not et. Bir dahaki sefere neyi farklı yapabileceğini düşün.', image: 'reflect', alt: 'Dürtüye nasıl karşılık verebileceğini gösteren Unloops değerlendirme ekranı', example: 'Bu sefer bana ne iyi geldi?' },
+      breakTitle: 'Bir alışkanlığı değiştir',
+      breakHeading: 'O ana uygun adımı seç',
+      flows: [
+        {
+          title: 'Karar ver',
+          steps: [
+            { title: 'Neye ihtiyacın olduğunu fark et', text: 'Haberlerden biraz uzaklaşmak' },
+            { title: 'Seçeneklerini düşün', text: 'Haberleri okumak ya da kitap açmak' },
+            { title: 'Neyin iyi geleceğini seç', text: 'Birkaç sayfa okumak daha iyi gelir' },
+          ],
+        },
+        {
+          title: 'Mola',
+          steps: [
+            { title: 'Sayacı başlat', text: 'Kendime 10 dakika veriyorum' },
+            { title: 'Sakin sakin nefes al', text: 'Birkaç kez yavaşça nefes alıyorum' },
+            { title: 'Ne yapacağına karar ver', text: 'Telefonu kenara koyuyorum' },
+          ],
+        },
+        {
+          title: 'Tökezleme kaydı',
+          steps: [
+            { title: 'Tetikleyiciyi seç', text: 'Kötü haberlere yine takıldım' },
+            { title: 'Sonraki adımı belirle', text: 'Bir dahaki sefere kitap açacağım' },
+            { title: 'Kaydı tamamla', text: 'Bir sonraki adımımı kaydediyorum' },
+          ],
+        },
       ],
+      build: {
+        title: 'Yeni bir alışkanlık kazan',
+        steps: [
+          { title: 'Küçükten başla', text: 'İki sayfa okuyorum' },
+          { title: 'Yapınca kaydet', text: 'Bugün okuduğumu işaretliyorum' },
+        ],
+      },
     },
     audience: {
       heading: 'Unloops kimler için?',

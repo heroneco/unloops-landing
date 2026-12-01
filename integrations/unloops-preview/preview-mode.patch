@@ -5,7 +5,7 @@ index cefd129..0e5f450 100644
 @@ -1,3 +1,4 @@
 +import { guardPreviewHabitSave } from "@/lib/landingPreview";
  import { stripSubtitlePeriod } from "@/lib/utils";
- import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+ import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
  import { Link, useNavigate } from "@tanstack/react-router";
 @@ -342,7 +343,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
    const safetyRisk = getSafetyRiskLevel(name, identityLabel);

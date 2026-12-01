@@ -1,6 +1,6 @@
 ---
 interface Props {
-  artwork: 'orangutan' | 'bird-post'
+  artwork: 'squirrel' | 'bird-post'
 }
 
 const { artwork } = Astro.props
@@ -9,7 +9,7 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
 ---
 
 <picture class:list={['mobile-illustration', artwork]} aria-hidden="true">
-  <source media="(width < 768px)" srcset={`/illustrations/${artwork}.png`} />
+  <source media="(width < 768px)" srcset={isBird ? "/illustrations/bird-post.png" : "/illustrations/squirrel.webp"} />
   <img
     src={blank}
     alt=""
@@ -28,14 +28,14 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
     img { position: absolute; max-width: none; height: auto; }
 
     /* Frame the artwork within the transparent margins of the original canvases. */
-    .orangutan {
-      --divider-overlap: 10.6%;
+    .squirrel {
       flex-shrink: 0;
       width: clamp(136.8px, 40.8vw, 196.8px);
       aspect-ratio: 462 / 560;
-      transform: translateY(calc(var(--hero-bottom-padding) + var(--divider-overlap)));
+      /* Extend past the edge so the hero clips through visible artwork. */
+      transform: translateY(calc(var(--hero-bottom-padding) + 4px));
     }
-    .orangutan img { width: 270%; inset: -36% auto auto -81%; }
+    .squirrel img { width: 270%; inset: -36% auto auto -81%; }
 
     .bird-post { width: clamp(100px, 29vw, 140px); aspect-ratio: 460 / 806; grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: 0 8px -45px 0; }
     .bird-post img { width: 181%; inset: auto auto 0 -2%; }
