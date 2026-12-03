@@ -1,1 +1,0 @@
-var e={porn:`r-rated content`,"sexual content":`r-rated content`,"late-night sexual content":`late-night r-rated content`,"sexual content on social media":`r-rated content on social media`};function t(t){let n=t.trim().replace(/\s+/g,` `).toLowerCase();return e[n]??n}function n(e,n,r){let i=t(n);if(i)return e.find(e=>!e.archived&&e.id!==r&&t(e.name)===i)}export{n as t};

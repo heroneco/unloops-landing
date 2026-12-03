@@ -1,0 +1,99 @@
+---
+import type { CollaborationCopy } from '../lib/landing-copy'
+
+interface Props {
+  copy: CollaborationCopy
+  newTab: string
+}
+
+const { copy, newTab } = Astro.props
+const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
+---
+
+<div class="collaboration-layout">
+  <header class="collaboration-intro">
+    <h2 id="collaboration-title">{copy.title}</h2>
+    <p>{copy.intro} <a class="collaboration-link" href={linkedInProfile} target="_blank" rel="noopener noreferrer" title={newTab}>{copy.contactName}</a>{copy.introSuffix && ' ' + copy.introSuffix}</p>
+  </header>
+
+  <div class="collaboration-roles">
+    <h3 id="collaboration-roles-title">{copy.rolesTitle}</h3>
+    <ul aria-labelledby="collaboration-roles-title" role="list">
+      {copy.roles.map(role => (
+        <li>
+          <h4>{role.title}</h4>
+          <p>{role.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .collaboration-layout {
+    display: grid;
+    gap: clamp(32px, 5vw, 58px);
+  }
+
+  .collaboration-intro {
+    max-width: 52ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+  }
+
+  p { color: var(--muted); line-height: 1.7; }
+  .collaboration-intro p { margin-top: 16px; font-size: 17px; }
+  .collaboration-intro:lang(en) {
+    width: min(100%, 70ch);
+    max-width: none;
+    container-type: inline-size;
+  }
+  .collaboration-intro:lang(en) p {
+    font-size: clamp(10px, 3.55cqw, 17px);
+    white-space: nowrap;
+  }
+  h3 { margin-bottom: 14px; font-size: 16px; font-weight: 750; }
+
+  .collaboration-roles ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .collaboration-roles ul { gap: clamp(14px, 2vw, 24px); }
+  .collaboration-roles li {
+    padding: clamp(16px, 2.4vw, 24px);
+    border: 2px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--offset);
+  }
+  .collaboration-roles li:nth-child(1) { background: var(--walkthrough-violet-bg); }
+  .collaboration-roles li:nth-child(2) { background: var(--walkthrough-blue-bg); }
+  .collaboration-roles li:nth-child(3) { background: var(--walkthrough-green-bg); }
+  .collaboration-roles h4 { color: var(--positive); font-size: 19px; font-weight: 800; line-height: 1.4; }
+  .collaboration-roles li p { margin-top: 8px; font-size: 15px; }
+
+  .collaboration-link {
+    color: var(--info);
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .collaboration-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  @media (max-width: 699px) {
+    .collaboration-intro { margin-inline: 0; text-align: left; }
+    .collaboration-roles ul { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

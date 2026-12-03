@@ -1,1 +1,0 @@
-import{t as e}from"./confetti.module-Uxh4CK4s.js";function t(){typeof CanvasRenderingContext2D>`u`||e({particleCount:45,spread:60,origin:{y:.72},disableForReducedMotion:!0,zIndex:60})}export{t};

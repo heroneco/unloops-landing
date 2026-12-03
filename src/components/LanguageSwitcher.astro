@@ -14,7 +14,7 @@ const currentLanguage = landingLanguages.find(item => item.language === language
 
 <nav aria-label={label} class:list={['language-selector', { compact, 'mobile-dropdown': dropdownOnMobile }]}>
   <div class="language-links">
-    {landingLanguages.map(item => <a href={item.path} lang={item.language} hreflang={item.language} aria-label={item.name} title={item.name} aria-current={language === item.language ? 'page' : undefined} data-astro-prefetch={language === item.language ? 'false' : 'load'}>{item.label}</a>)}
+    {landingLanguages.map(item => <a href={item.path} lang={item.htmlLang} hreflang={item.htmlLang} aria-label={item.name} title={item.name} aria-current={language === item.language ? 'page' : undefined} data-astro-prefetch={language === item.language ? 'false' : 'load'}>{item.label}</a>)}
   </div>
   {dropdownOnMobile && <details class="language-dropdown" data-language-dropdown>
     <summary aria-label={`${label}: ${currentLanguage.name}`}>
@@ -22,7 +22,7 @@ const currentLanguage = landingLanguages.find(item => item.language === language
       <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg>
     </summary>
     <div class="language-options">
-      {landingLanguages.map(item => <a class="language-option" href={item.path} lang={item.language} hreflang={item.language} aria-current={language === item.language ? 'page' : undefined} data-astro-prefetch={language === item.language ? 'false' : 'load'}>{item.name}</a>)}
+      {landingLanguages.map(item => <a class="language-option" href={item.path} lang={item.htmlLang} hreflang={item.htmlLang} aria-current={language === item.language ? 'page' : undefined} data-astro-prefetch={language === item.language ? 'false' : 'load'}>{item.name}</a>)}
     </div>
   </details>}
 </nav>

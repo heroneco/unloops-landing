@@ -1,3 +1,49 @@
 @import "tailwindcss";
 @config "../../tailwind.config.mjs";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@layer components {
+  :root {
+    --walkthrough-violet: #6951bf;
+    --walkthrough-blue: #187dad;
+    --walkthrough-amber: #a36316;
+    --walkthrough-green: #31875a;
+    --walkthrough-tint: 10%;
+    --walkthrough-violet-bg: #eee7f8;
+    --walkthrough-blue-bg: color-mix(in srgb, var(--paper), var(--walkthrough-blue) var(--walkthrough-tint));
+    --walkthrough-amber-bg: color-mix(in srgb, var(--paper), var(--walkthrough-amber) var(--walkthrough-tint));
+    --walkthrough-green-bg: color-mix(in srgb, var(--paper), var(--walkthrough-green) var(--walkthrough-tint));
+  }
+
+  :root.dark {
+    --walkthrough-tint: 22%;
+    --walkthrough-violet-bg: #392e4e;
+  }
+
+  .device-shell {
+    position: relative;
+    padding: 10px 5px 5px;
+    border: 1px solid #817789;
+    border-radius: 34px;
+    background: #211d27;
+    box-shadow: 0 12px 26px rgb(15 10 22 / 20%);
+  }
+
+  .device-shell::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 30px;
+    height: 2px;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background: #796f82;
+  }
+
+  .device-screen {
+    overflow: hidden;
+    border-radius: 27px;
+    background: var(--paper);
+  }
+}

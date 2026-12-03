@@ -4,9 +4,9 @@ export type { LandingLanguage } from './landing-languages'
 
 const en = {
   meta: {
-    title: 'Unloops | Break the habit, not your confidence',
+    title: 'Unloops | Change habits in small steps',
     description: 'Unloops is a free app for changing habits without guilt. Spot your triggers, take a 10-minute pause, and keep your habit notes private by default.',
-    locale: 'en_GB',
+    locale: 'en_US',
   },
   a11y: {
     home: 'Unloops home',
@@ -21,19 +21,17 @@ const en = {
     themeToDark: 'Switch to dark mode',
   },
   nav: {
-    approach: 'Why a pause',
     how: 'How it works',
     privacy: 'Privacy',
     open: 'Open the app',
   },
   hero: {
-    eyebrow: 'Build a system, not just a streak',
-    headline: ['Break the habit,', 'not your', 'confidence'],
-    description: 'When an urge hits, pause for 10 minutes, weigh your options, or log a slip and plan what to try next. Build a new habit one small step at a time.',
+    headline: ["Change habits in","small steps"],
+    description: "Take a pause when an urge hits, learn from a slip, or start a new habit with one small step",
     cta: 'Try Unloops',
-    freePromise: '100% free forever',
+    freePromise: "100% free",
     reassurance: 'No account needed. Your habit data stays on your device by default.',
-    secondary: 'See how it works',
+    secondary: "See how it works",
     previewCaption: 'Interactive preview · Tap + to try it',
   },
   trust: ['Your data stays with you', 'Made for real life', 'Independent & open source'],
@@ -51,7 +49,7 @@ const en = {
       'Treats changing a habit as a pass-or-fail test',
     ],
     traditionalFootnote: 'One slip. Back to zero.',
-    unloopsLabel: 'A DIFFERENT WAY',
+    unloopsLabel: 'OUR WAY',
     unloopsTitle: 'The Unloops approach',
     unloopsTag: 'Reflect = progress',
     unloops: [
@@ -64,41 +62,13 @@ const en = {
     footnote: 'You are more than the number of days since your last slip.',
   },
   loop: {
-    breakTitle: 'Break a habit',
-    breakHeading: 'Pick the action for the right moment',
+    heading: "How Unloops works",
     flows: [
-      {
-        title: 'Decide',
-        steps: [
-          { title: 'What do I need?', text: 'A break from the headlines' },
-          { title: 'What options do I have?', text: 'Keep scrolling or open a book' },
-          { title: 'What would help?', text: 'A few pages sound better' },
-        ],
-      },
-      {
-        title: 'Pause',
-        steps: [
-          { title: 'Starting timer', text: 'I give myself 10 minutes' },
-          { title: 'Breathing through pause', text: 'I take a few slow breaths' },
-          { title: 'Deciding what\'s next for me', text: 'I tap “I resisted” and save how I feel' },
-        ],
-      },
-      {
-        title: 'Log a slip',
-        steps: [
-          { title: 'Choosing my trigger', text: 'Bad news pulled me back in' },
-          { title: 'Picking next step', text: 'Next time, I’ll open a book' },
-          { title: 'Saving reset', text: 'I save my plan for next time' },
-        ],
-      },
+      { title: "Break a habit", summary: "Choose a habit to change and make a plan for what to try instead" },
+      { title: "Take a pause", summary: "Set a 10-minute timer, breathe, or pick one small step" },
+      { title: "Log a slip", summary: "Notice what led up to it and what might help next time" },
+      { title: "Build a habit", summary: "Start with something small and mark it done when you do it" },
     ],
-    build: {
-      title: 'Build a habit',
-      steps: [
-        { title: 'Starting small', text: 'I read two pages' },
-        { title: 'Logging when done', text: 'I mark it done and see it in my calendar' },
-      ],
-    },
   },
   audience: {
     heading: 'Who is Unloops for?',
@@ -106,7 +76,7 @@ const en = {
     reduceTitle: 'Habits you want to change',
     reduce: 'You might want to quit smoking, drink less, watch less porn, or change patterns like binge eating or endless scrolling.',
     buildTitle: 'Habits you want to build',
-    build: 'Maybe you want to walk more, read before bed, or make time to practise something you enjoy.',
+    build: 'Maybe you want to walk more, read before bed, or make time to practice something you enjoy.',
     closing: 'You decide what to stop and what to start.',
   },
   privacy: {
@@ -117,7 +87,7 @@ const en = {
     features: [
       { icon: 'device', title: 'Stored on your device', text: 'Your habit data stays in your browser by default. For an encrypted backup, set up a passkey in Settings and save your 12 recovery words.' },
       { icon: 'eye', title: 'No tracking', text: 'Unloops uses no ad trackers or analytics to follow how you use the app.' },
-      { icon: 'code', title: 'Open source', text: 'Coming soon' },
+      { icon: 'code', title: 'Open source', text: 'I’ll open-source Unloops once more contributors join the project.' },
     ],
     author: {
       kicker: 'A NOTE FROM THE MAKER',
@@ -179,19 +149,17 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       themeToDark: 'Włącz ciemny motyw',
     },
     nav: {
-      approach: 'Po co robić przerwę?',
       how: 'Jak to działa',
       privacy: 'Prywatność',
       open: 'Otwórz aplikację',
     },
     hero: {
-      eyebrow: 'Zbuduj system, nie tylko serię',
-      headline: ['Zmiana nawyku', 'zaczyna się', 'od przerwy'],
-      description: 'Gdy wróci pokusa, daj sobie chwilkę. Możesz zrobić przerwę, zastanowić się, czego Ci trzeba, albo zapisać potknięcie. A jeśli chcesz zacząć coś nowego, wystarczy mały krok.',
+      headline: ["Zmieniaj nawyki","małymi krokami"],
+      description: 'Gdy pojawi się pokusa, daj sobie chwilkę. Możesz zrobić przerwę, przemyśleć czego Ci trzeba, albo zapisać potknięcie.',
       cta: 'Wypróbuj apkę',
-      freePromise: 'Za darmo, na zawsze, na zdrowie 👀',
+      freePromise: "100% ZA DARMO",
       reassurance: 'Bez konta. Dane o nawykach domyślnie zostają na twoim urządzeniu.',
-      secondary: 'Zobacz o co cho',
+      secondary: "Zobacz, jak działa",
       previewCaption: 'Naciśnij +, żeby wypróbować aplikację',
     },
     trust: ['Twoje dane zostają z Tobą', 'Z myślą o prawdziwych ludzkich zachowaniach', 'Niezależna aplikacja z otwartym kodem'],
@@ -222,40 +190,13 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       footnote: 'Jedno potknięcie nie przekreśla tego, co już udało ci się zmienić.',
     },
     loop: {
-      breakTitle: 'Zmień nawyk',
-      breakHeading: 'Zrób miejsce na zdrowszy nawyk',
+      heading: "Jak działa Unloops?",
       flows: [
-        {
-          title: 'Decyzja',
-          steps: [
-            { title: 'Czego teraz szukam?', text: 'Przerwy od stresu' },
-            { title: 'Co robię dalej?', text: 'Wybieram rozsądek' },
-            { title: 'Co może mi teraz pomóc?', text: 'Sięgnę po książkę' },
-          ],
-        },
-        {
-          title: 'Przerwa',
-          steps: [
-            { title: 'Daję sobie 10 minut', text: 'Odpalam odliczanie' },
-            { title: 'Wyciszam się', text: 'Czekam, aż pokusa osłabnie' },
-          ],
-        },
-        {
-          title: 'Zapisz potknięcie',
-          steps: [
-            { title: 'Co wpłynęło na moje potknięcie?', text: 'Wciągnęły mnie media społecznościowe' },
-            { title: 'Co mogłoby mi pomóc następnym razem?', text: 'Sięgam po książkę' },
-            { title: 'Zapisuję potknięcie', text: 'Dodaję dla siebie przypominajkę' },
-          ],
-        },
+        { title: "Rzuć nawyk", summary: "Wybierz nawyk, którego chcesz się pozbyć & zaplanuj jak możesz go zastąpić" },
+        { title: "Zrób przerwę", summary: "Włącz odliczanie, weź głęboki wdech i zdecyduj co dalej" },
+        { title: "Zapisz potknięcie", summary: "Zastanów się co na nie wpłynęło i co mogłoby pomóc następnym razem" },
+        { title: "Zbuduj nawyk", summary: "Zacznij od czegoś małego, nie ciśnij na maxa od początku" },
       ],
-      build: {
-        title: 'Zbuduj nowy, zdrowy nawyk',
-        steps: [
-          { title: 'Zaczynam od małego kroczku', text: 'Czytam dwie strony' },
-          { title: 'Odhaczam dzień', text: 'Mały krok dla ludzkości -> Duży krok dla mnie' },
-        ],
-      },
     },
     audience: {
       heading: 'Dla kogo jest Unloops?',
@@ -267,14 +208,14 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       closing: 'To ty decydujesz z czym chcesz skończyć i co chcesz zacząć.',
     },
     privacy: {
-      kicker: '3 // PRYWATNOŚĆ',
-      heading: ['Twoje nawyki =', 'Twoja sprawa'],
+      kicker: '// Zapisuj dla siebie',
+      heading: ['Wszystko zostaje', 'u Ciebie'],
       intro: 'Możesz korzystać z apki bez tworzenia konta. Domyślnie dane o twoich nawykach nie trafiają na moje serwery.',
       stamp: 'PRYWATNOŚĆ OD POCZĄTKU',
       features: [
-        { icon: 'device', title: 'Wszystko zostaje u Ciebie', text: 'Dane o nawykach domyślnie zostają w przeglądarce. Jeśli chcesz mieć zaszyfrowaną kopię -> ustaw klucz dostępu w ustawieniach aplikacji i zapisz 12 słów odzyskania w razie w.' },
+        { icon: 'device', title: 'Prywatność na 1 miejscu', text: 'Dane o nawykach domyślnie zostają w przeglądarce. Jeśli chcesz mieć zaszyfrowaną kopię -> ustaw klucz dostępu w ustawieniach aplikacji i zapisz 12 słów odzyskania w razie w.' },
         { icon: 'eye', title: 'Bez śledzenia', text: 'Nie używamy żadnych reklamowo-analitycznych narzędzi, które śledzą, co robisz.' },
-        { icon: 'code', title: 'Open source', text: 'Już wkrótce' },
+        { icon: 'code', title: 'Open source', text: 'Udostępnię kod źródłowy Unloops, gdy do projektu dołączy więcej osób.' },
       ],
       author: {
         kicker: 'KILKA SŁÓW OD AUTORKI',
@@ -287,7 +228,7 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
     },
     closing: {
       kicker: 'KOLEJNY KROK MOŻE BYĆ INNY',
-      heading: ['Za darmo, bez żadnego pricingu.', 'Na zdrowie 🫡'],
+      heading: ['Za darmo na zawsze 💪', ''],
       cta: 'Otwórz aplikację',
       reassurance: '(PS. To projekt stworzony dla mnie)',
     },
@@ -329,15 +270,13 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       themeToDark: 'Mudar para o modo escuro',
     },
     nav: {
-      approach: 'Para quê fazer uma pausa?',
       how: 'Como funciona',
       privacy: 'Privacidade',
       open: 'Abrir a app',
     },
     hero: {
-      eyebrow: 'Cria um sistema, não apenas uma sequência',
-      headline: ['Mudar um hábito', 'começa com', 'uma pausa'],
-      description: 'Repara nas situações em que voltas ao hábito. Quando te apetecer repeti-lo, faz uma pausa de 10 minutos. Depois, vê o que te ajudou, sem te culpares.',
+      headline: ["Muda hábitos com","pequenos passos"],
+      description: "Faz uma pausa quando surgir um impulso, aprende com um deslize ou começa um hábito com um pequeno passo",
       cta: 'Experimenta a app',
       freePromise: 'Grátis para todos. Para sempre.',
       reassurance: 'Não precisas de conta. Por defeito, os registos ficam no teu dispositivo.',
@@ -372,41 +311,13 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       footnote: 'Um deslize não apaga o que já conseguiste mudar.',
     },
     loop: {
-      breakTitle: 'Muda um hábito',
-      breakHeading: 'Escolhe o que faz sentido agora',
+      heading: "Como funciona a Unloops?",
       flows: [
-        {
-          title: 'Decidir',
-          steps: [
-            { title: 'Percebe o que precisas', text: 'Uma pausa das notícias' },
-            { title: 'Pondera as opções', text: 'Continuar a fazer scroll ou abrir um livro' },
-            { title: 'Escolhe o que te pode ajudar', text: 'Prefiro ler umas páginas' },
-          ],
-        },
-        {
-          title: 'Pausa',
-          steps: [
-            { title: 'Liga o temporizador', text: 'Dou-me 10 minutos' },
-            { title: 'Respira com calma', text: 'Respiro devagar, algumas vezes' },
-            { title: 'Decide o que fazer a seguir', text: 'Deixo o telemóvel de lado' },
-          ],
-        },
-        {
-          title: 'Registar um deslize',
-          steps: [
-            { title: 'Identifica o que te levou ao hábito', text: 'Voltei a fazer scroll pelas notícias' },
-            { title: 'Escolhe um próximo passo', text: 'Da próxima vez, abro um livro' },
-            { title: 'Guarda o registo', text: 'Guardo o plano para a próxima' },
-          ],
-        },
+        { title: "Muda um hábito", summary: "Escolhe um hábito que queres mudar e planeia o que podes fazer em vez disso" },
+        { title: "Faz uma pausa", summary: "Põe o temporizador para 10 minutos, respira ou escolhe um pequeno passo" },
+        { title: "Regista um deslize", summary: "Repara no que aconteceu antes e no que pode ajudar da próxima vez" },
+        { title: "Cria um hábito", summary: "Começa com algo pequeno e assinala quando estiver feito" },
       ],
-      build: {
-        title: 'Cria um hábito',
-        steps: [
-          { title: 'Começa com pouco', text: 'Leio duas páginas' },
-          { title: 'Regista quando terminares', text: 'Marco o dia como feito' },
-        ],
-      },
     },
     audience: {
       heading: 'Para quem é o Unloops?',
@@ -480,15 +391,13 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       themeToDark: 'Koyu moda geç',
     },
     nav: {
-      approach: 'Neden mola?',
       how: 'Nasıl çalışıyor?',
       privacy: 'Gizlilik',
       open: 'Uygulamayı aç',
     },
     hero: {
-      eyebrow: 'Yalnızca bir seri değil, bir sistem kur',
-      headline: ['Bir alışkanlığı', 'değiştirmek', 'molayla başlar'],
-      description: 'Hangi durumlarda alışkanlığına döndüğünü fark et. Canın yine aynı şeyi yapmak isterse 10 dakika ara ver. Sonra kendini suçlamadan neyin işe yaradığına bak.',
+      headline: ["Alışkanlıklarını","küçük adımlarla değiştir"],
+      description: "Bir dürtü geldiğinde mola ver, bir tökezlemeden ne öğrendiğini düşün ya da yeni bir alışkanlığa küçük bir adımla başla",
       cta: 'Uygulamayı dene',
       freePromise: 'Herkese ücretsiz. Hep öyle kalacak.',
       reassurance: 'Hesap açman gerekmez. Alışkanlık kayıtların varsayılan olarak cihazında kalır.',
@@ -523,41 +432,13 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       footnote: 'Alışkanlığına bir kez dönmen, şimdiye kadar kaydettiğin ilerlemeyi silmez.',
     },
     loop: {
-      breakTitle: 'Bir alışkanlığı değiştir',
-      breakHeading: 'O ana uygun adımı seç',
+      heading: "Unloops nasıl çalışır?",
       flows: [
-        {
-          title: 'Karar ver',
-          steps: [
-            { title: 'Neye ihtiyacın olduğunu fark et', text: 'Haberlerden biraz uzaklaşmak' },
-            { title: 'Seçeneklerini düşün', text: 'Haberleri okumak ya da kitap açmak' },
-            { title: 'Neyin iyi geleceğini seç', text: 'Birkaç sayfa okumak daha iyi gelir' },
-          ],
-        },
-        {
-          title: 'Mola',
-          steps: [
-            { title: 'Sayacı başlat', text: 'Kendime 10 dakika veriyorum' },
-            { title: 'Sakin sakin nefes al', text: 'Birkaç kez yavaşça nefes alıyorum' },
-            { title: 'Ne yapacağına karar ver', text: 'Telefonu kenara koyuyorum' },
-          ],
-        },
-        {
-          title: 'Tökezleme kaydı',
-          steps: [
-            { title: 'Tetikleyiciyi seç', text: 'Kötü haberlere yine takıldım' },
-            { title: 'Sonraki adımı belirle', text: 'Bir dahaki sefere kitap açacağım' },
-            { title: 'Kaydı tamamla', text: 'Bir sonraki adımımı kaydediyorum' },
-          ],
-        },
+        { title: "Bir alışkanlığı değiştir", summary: "Değiştirmek istediğin alışkanlığı seç ve onun yerine ne yapacağını planla" },
+        { title: "Mola ver", summary: "10 dakikalık sayacı başlat, nefes al veya küçük bir adım seç" },
+        { title: "Tökezlemeyi kaydet", summary: "Öncesinde ne olduğuna ve bir dahaki sefere neyin yardımcı olacağına bak" },
+        { title: "Alışkanlık kazan", summary: "Küçük bir adımla başla ve yaptığında işaretle" },
       ],
-      build: {
-        title: 'Yeni bir alışkanlık kazan',
-        steps: [
-          { title: 'Küçükten başla', text: 'İki sayfa okuyorum' },
-          { title: 'Yapınca kaydet', text: 'Bugün okuduğumu işaretliyorum' },
-        ],
-      },
     },
     audience: {
       heading: 'Unloops kimler için?',
@@ -616,4 +497,51 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
 
 export function isLandingLanguage(value: unknown): value is LandingLanguage {
   return typeof value === 'string' && Object.hasOwn(landingCopy, value)
+}
+
+export const audienceAccessCopy: Partial<Record<LandingLanguage, { title: string; description: string }>> = {
+  en: {
+    title: 'When therapy has to wait',
+    description: 'If you’re waiting to start therapy or can’t afford it right now, you can use Unloops to work on your habits for free.',
+  },
+  pl: {
+    title: 'Gdy trudno o terapię',
+    description: 'Czekasz na terapię albo nie możesz sobie na razie na nią pozwolić?',
+  },
+}
+
+export interface CollaborationCopy {
+  title: string
+  intro: string
+  contactName: string
+  introSuffix?: string
+  rolesTitle: string
+  roles: readonly { title: string; description: string }[]
+}
+
+export const collaborationCopy: Partial<Record<LandingLanguage, CollaborationCopy>> = {
+  en: {
+    title: 'Collaborate with us',
+    intro: 'If you’re interested in a project like this, write to',
+    contactName: 'Martyna',
+    introSuffix: '🐽',
+    rolesTitle: 'Who we’d like to work with',
+    roles: [
+      { title: 'Devs', description: 'Build new features and improve the ones already existing.' },
+      { title: 'Researchers & academics', description: 'Help us study when people turn to Unloops and whether it helps them change their habits.' },
+      { title: 'Clinicians & practitioners', description: 'If you support people trying to change their habits, tell us what you’d change about Unloops to make it more useful to them.' },
+    ],
+  },
+  pl: {
+    title: 'Współpracuj z nami',
+    intro: 'Jeśli interesowałby Cię taki projekt, napisz do',
+    contactName: 'Martyny',
+    introSuffix: '🐽',
+    rolesTitle: 'Z kim chcielibyśmy współpracować?',
+    roles: [
+      { title: 'Programiści', description: 'Twórz nowe funkcje i ulepszaj te, które już są w aplikacji.' },
+      { title: 'Badacze', description: 'Pomóż nam sprawdzić, kiedy ludzie sięgają po Unloops i czy aplikacja pomaga im zmieniać nawyki.' },
+      { title: 'Specjaliści pracujący z pacjentami', description: 'Jeśli wspierasz pacjentów w zmianie nawyków, podpowiedz nam, co warto zmienić w Unloops, żeby aplikacja lepiej im służyła.' },
+    ],
+  },
 }

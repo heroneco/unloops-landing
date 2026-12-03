@@ -1,14 +1,14 @@
 # Landing walkthroughs
 
-The English and Polish landing pages pair each diagram with one independent recording. Both themes use sample habits and the Unloops language-adjustments revision at app commit `ed4c9c677ab440d8a49e67222bcaba2dc9a7bb1d`.
+The English and Polish pages pair each walkthrough with a single screenshot in light and dark mode. The screenshots show the current app interface, from the same source revision as the hero preview, with sample habits used for illustration.
 
 | Section | App entry | Demo file stem |
 | --- | --- | --- |
-| Decide | Break habit card → Decide | `choose-next-step` |
-| Pause | Break habit card → Pause → I resisted → Save and continue | `take-a-pause` |
-| Log a slip | Break habit card → Log slip → Save reset → Back to habits | `log-a-slip` |
-| Build a habit | Build tab → Add a reading habit → Mark as done → Streak calendar | `build-a-habit` |
+| Break a habit | Break tab → Add habit → Choose a category | `break-a-habit` |
+| Take a pause | Break habit card → Pause → Start the timer → Adjust the optional rating after resisting | `take-a-pause` |
+| Log a slip | Break habit card → Log slip → Select a trigger and an action → Save | `log-a-slip` |
+| Build a habit | Build tab → Add habit → Choose a category | `build-a-habit` |
 
-Recordings use the local app in fresh browser contexts seeded with sample data. Requests to external origins and app API routes are blocked during capture. The packaged hero uses the same app snapshot with the landing preview isolation enabled.
+Screenshots use fresh browser contexts and synthetic habit data. External requests and app API routes are blocked during capture. Focus outlines are suppressed in the capture browser only. The interactive hero preview starts empty.
 
-Each walkthrough uses a 428 × 780 capture of the app and has a silent looping MP4, a GIF alternate, and a still image for both themes. Dark recordings are in `public/videos/` and light recordings are in `public/videos/light/`. Polish recordings are in `public/videos/pl/dark/` and `public/videos/pl/light/`. New views stay on screen for 1.2 to 3.2 seconds according to the amount of visible text. Screen changes use a 240 ms crossfade and scrolling follows the app’s actual controls. Clip durations range from 17 to 26 seconds. The MP4 content hash versions the recording, poster, and GIF URLs. The wireframe loops the MP4 when it comes into view. Selecting the phone pauses or resumes playback. Reduced-motion mode waits for visitors to start the demo.
+Each walkthrough uses a lossless 828 × 1792 WebP screenshot of a 414 × 896 viewport. The English dark screenshots are in `public/videos/` and light screenshots are in `public/videos/light/`. Polish screenshots are in `public/videos/pl/dark/` and `public/videos/pl/light/`. The landing page theme selects the corresponding screenshot.

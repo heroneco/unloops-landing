@@ -1,0 +1,48 @@
+---
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+interface Props {
+  file: 'break-a-habit' | 'take-a-pause' | 'log-a-slip' | 'build-a-habit'
+  lightFolder: string
+  darkFolder: string
+}
+
+const { file, lightFolder, darkFolder } = Astro.props
+
+function screenshotUrl(folder: string) {
+  const pathname = folder + '/' + file + '.webp'
+  const screenshot = readFileSync(join(process.cwd(), 'public', pathname))
+  const revision = createHash('sha256').update(screenshot).digest('hex').slice(0, 12)
+  return pathname + '?v=' + revision
+}
+
+const light = screenshotUrl(lightFolder)
+const dark = screenshotUrl(darkFolder)
+---
+
+<figure class="habit-screenshot device-shell" data-habit-screenshot={file}>
+  <img class="device-screen" src={light} data-light-src={light} data-dark-src={dark}
+    width="828" height="1792" alt="" loading="lazy" decoding="async" />
+</figure>
+
+<script>
+  const screenshots = document.querySelectorAll<HTMLImageElement>('[data-habit-screenshot] img')
+
+  function updateTheme() {
+    const dark = document.documentElement.classList.contains('dark')
+    for (const image of screenshots) {
+      const url = dark ? image.dataset.darkSrc : image.dataset.lightSrc
+      if (url && image.getAttribute('src') !== url) image.src = url
+    }
+  }
+
+  updateTheme()
+  window.addEventListener('unloops:theme-change', updateTheme)
+</script>
+
+<style>
+  .habit-screenshot { width: min(100%, 320px); margin-inline: auto; align-self: start; }
+  img { display: block; width: 100%; height: auto; }
+</style>

@@ -1,6 +1,6 @@
 # Real Unloops application preview
 
-The landing page embeds a packaged build of the real Unloops application. Its source is [heroneco/unloop](https://github.com/heroneco/unloop) at repository commit `d17d939c6817270be720c98dabbbfc81564d74ce`.
+The landing page embeds a packaged build of the real Unloops application. Its source is [heroneco/unloop](https://github.com/heroneco/unloop) at repository commit `02e4ef5696492032bed2af70857b6a06efdca21f`.
 
 `preview-mode.patch` preserves the minimal runtime changes needed to constrain that application inside the landing-page iframe. The original React components, route screens, CSS, fonts, images, and form interactions are reused. There is no replacement application UI or screenshot sequence.
 
@@ -25,7 +25,7 @@ Build-only Vite and Vitest configuration changes, dependencies, environment file
 
 ## Preview boundary
 
-The actual application opens its Habits screen with zero habits, using the current landing-page theme and selected language: English, Polish, European Portuguese, or Turkish. Preview-only in-memory defaults mark the welcome flow as already completed, so visitors see the genuine empty Habits interface immediately. Visitors can enter Add habit, choose an existing focus area and habit suggestion, and customize the real form. The existing Quick start and Start this habit actions signal the preview limit before the first habit creation runs. This is a semantic save boundary, not a tap counter.
+The actual application opens its Habits screen with zero habits, using the current landing-page theme and either English or Polish. Portuguese and Turkish landing pages omit the interactive preview. Preview-only in-memory defaults mark the welcome flow as already completed, so visitors see the genuine empty Habits interface immediately. Visitors can enter Add habit, choose an existing focus area and habit suggestion, and customize the real form. The existing Quick start and Start this habit actions signal the preview limit before the first habit creation runs. This is a semantic save boundary, not a tap counter.
 
 The preview router uses memory history beginning at `/habits?type=bad`, so its real route screens work inside a static iframe artifact. Navigation is limited to `/`, `/onboarding`, `/habits`, `/habits/new`, `/habits/new/choose`, and `/habits/new/manual`. Attempts to leave that flow signal the limit and are blocked. Once locked, the last application screen stays in place.
 
