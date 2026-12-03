@@ -233,11 +233,10 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .quiet-link:hover { color: var(--accent); }
   .hero-artwork { width: min(100%, 340px); height: auto; }
   .hero-visual { display: flex; justify-content: center; min-width: 0; width: 100%; }
-  .phone-preview { --phone-width: 414px; --phone-height: 896px; --phone-scale: .82; min-width: 0; width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone-preview { --phone-width: 375px; --phone-height: 667px; --phone-scale: .9; min-width: 0; width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .hero-screen { width: calc(var(--phone-width) * var(--phone-scale)); height: calc(var(--phone-height) * var(--phone-scale)); }
   .hero-viewport { width: var(--phone-width); height: var(--phone-height); transform: scale(var(--phone-scale)); transform-origin: top left; }
-  @media (max-height: 920px) and (min-width: 1001px) { .phone-preview { --phone-scale: .78; } }
-  @media (max-height: 800px) and (min-width: 1001px) { .phone-preview { --phone-scale: .72; } }
+  @media (max-height: 800px) and (min-width: 1001px) { .phone-preview { --phone-scale: .84; } }
   .preview-caption { max-width: 360px; margin: 0; padding: 0; color: var(--muted); font-family: var(--font-mono); font-size: 13px; font-weight: 400; line-height: 1.6; text-align: center; }
   .section { padding-block: 90px 78px; scroll-margin-top: 25px; }
   h2 { font-size: 40px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.2; }
