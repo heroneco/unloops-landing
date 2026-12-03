@@ -522,7 +522,7 @@ export interface CollaborationCopy {
 export const collaborationCopy: Partial<Record<LandingLanguage, CollaborationCopy>> = {
   en: {
     title: 'Collaborate with us',
-    intro: 'If you’re interested in a project like this, write to',
+    intro: "If you'd like to work on such a project -> ping",
     contactName: 'Martyna',
     introSuffix: '🐽',
     rolesTitle: 'Who we’d like to work with',
