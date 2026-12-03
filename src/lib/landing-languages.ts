@@ -6,7 +6,3 @@ export const landingLanguages = [
 ] as const
 
 export type LandingLanguage = typeof landingLanguages[number]['language']
-
-export function hasLandingDemo(language: LandingLanguage): language is 'en' | 'pl' {
-  return language === 'en' || language === 'pl'
-}

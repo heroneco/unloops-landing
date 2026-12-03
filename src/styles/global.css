@@ -13,20 +13,24 @@
     --walkthrough-blue-bg: color-mix(in srgb, var(--paper), var(--walkthrough-blue) var(--walkthrough-tint));
     --walkthrough-amber-bg: color-mix(in srgb, var(--paper), var(--walkthrough-amber) var(--walkthrough-tint));
     --walkthrough-green-bg: color-mix(in srgb, var(--paper), var(--walkthrough-green) var(--walkthrough-tint));
+    --device-edge: #7195aa;
+    --device-body: #d7eaf6;
   }
 
   :root.dark {
     --walkthrough-tint: 22%;
     --walkthrough-violet-bg: #392e4e;
+    --device-edge: #6b8da6;
+    --device-body: #202b34;
   }
 
   .device-shell {
     position: relative;
     padding: 10px 5px 5px;
-    border: 1px solid #817789;
+    border: 1px solid var(--device-edge);
     border-radius: 34px;
-    background: #211d27;
-    box-shadow: 0 12px 26px rgb(15 10 22 / 20%);
+    background: var(--device-body);
+    box-shadow: 0 12px 26px rgb(12 31 45 / 20%);
   }
 
   .device-shell::before {
@@ -38,7 +42,7 @@
     height: 2px;
     transform: translateX(-50%);
     border-radius: 2px;
-    background: #796f82;
+    background: var(--device-edge);
   }
 
   .device-screen {

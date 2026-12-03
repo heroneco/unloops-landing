@@ -25,7 +25,7 @@ Build-only Vite and Vitest configuration changes, dependencies, environment file
 
 ## Preview boundary
 
-The actual application opens its Habits screen with zero habits, using the current landing-page theme and either English or Polish. Portuguese and Turkish landing pages omit the interactive preview. Preview-only in-memory defaults mark the welcome flow as already completed, so visitors see the genuine empty Habits interface immediately. Visitors can enter Add habit, choose an existing focus area and habit suggestion, and customize the real form. The existing Quick start and Start this habit actions signal the preview limit before the first habit creation runs. This is a semantic save boundary, not a tap counter.
+The application opens its Habits screen with zero habits, using the landing page's theme and language. The desktop preview is available in English, Polish, European Portuguese, and Turkish. Preview-only in-memory defaults mark the welcome flow as already completed, so visitors see the empty Habits interface immediately. Visitors can enter Add habit, choose an existing focus area and habit suggestion, and customize the real form. Quick start and Start this habit signal the preview limit before the first habit creation runs.
 
 The preview router uses memory history beginning at `/habits?type=bad`, so its real route screens work inside a static iframe artifact. Navigation is limited to `/`, `/onboarding`, `/habits`, `/habits/new`, `/habits/new/choose`, and `/habits/new/manual`. Attempts to leave that flow signal the limit and are blocked. Once locked, the last application screen stays in place.
 

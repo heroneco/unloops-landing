@@ -6,7 +6,6 @@ import EmbeddedAppPreview from './EmbeddedAppPreview.astro'
 import HabitFlows from './HabitFlows.astro'
 import MobileIllustration from './MobileIllustration.astro'
 import LanguageSwitcher from './LanguageSwitcher.astro'
-import { hasLandingDemo } from '../lib/landing-languages'
 import { audienceAccessCopy, collaborationCopy, landingCopy, type LandingLanguage } from '../lib/landing-copy'
 
 interface Props {
@@ -21,7 +20,6 @@ const collaboration = collaborationCopy[language]
 const appUrl = 'https://app.unloops.org/'
 const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--offset)]'
 const pressClasses = 'border-2 border-[var(--line)] shadow-[3px_3px_0px_0px_var(--offset)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all'
-const showDemo = hasLandingDemo(language)
 const privacy = copy.privacy.features
 const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split('Eylem')
 ---
@@ -61,13 +59,13 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
         <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button hero-button', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
         <p class="microcopy">{copy.hero.reassurance}</p>
         <div class="hero-follow-up">
-          <a href="#how-it-works" class:list={['quiet-link', { 'desktop-walkthrough': showDemo }]}>{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
+          <a href="#how-it-works" class="quiet-link desktop-walkthrough">{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
           <MobileIllustration artwork="squirrel" />
         </div>
       </div>
 
       <div class="hero-visual">
-        {showDemo ? <div class="phone-preview">
+        <div class="phone-preview">
           <div class="device-shell">
             <div class="device-screen hero-screen">
               <div class="hero-viewport">
@@ -76,7 +74,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
             </div>
           </div>
           <p id="live-preview-caption" class="preview-caption">{copy.hero.previewCaption}</p>
-        </div> : <img class="hero-artwork" src="/illustrations/squirrel.webp" width="792" height="744" alt="" decoding="async" />}
+        </div>
       </div>
     </section>
 
@@ -84,7 +82,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
       <ApproachComparison copy={copy.comparison} language={language} />
     </div>
 
-    <div id="how-it-works" class:list={['loop-section', 'section-divider', { 'desktop-walkthrough': showDemo }]}>
+    <div id="how-it-works" class="loop-section section-divider desktop-walkthrough">
       <HabitFlows copy={copy.loop} language={language} />
     </div>
 
@@ -224,6 +222,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   :global(.dark) .hero-kicker { color: #8ccf9c; }
   h1 { font-size: clamp(56px, 5.3vw, 74px); font-weight: 800; line-height: 1.1; letter-spacing: -3.7px; }
   h1 > span { display: inline-block; background: var(--hero-highlight); color: var(--hero-highlight-ink); padding: 0 .12em .07em; margin-top: 5px; margin-left: -.1em; box-shadow: 4px 4px 0 var(--offset); box-decoration-break: clone; }
+  :global(html:lang(tr)) h1 > span { font-size: .94em; }
   .hero-description { max-width: 60ch; margin-top: 28px; color: var(--muted); font-size: 18px; line-height: 1.8; }
   .hero-button { margin-top: 28px; gap: 5px; font-size: 16px; }
   .hero-button svg { margin-left: 11px; }
@@ -231,7 +230,6 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .quiet-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 16px; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
   .quiet-link svg { width: 22px; height: 22px; }
   .quiet-link:hover { color: var(--accent); }
-  .hero-artwork { width: min(100%, 340px); height: auto; }
   .hero-visual { display: flex; justify-content: center; min-width: 0; width: 100%; }
   .phone-preview { --phone-width: 375px; --phone-height: 667px; --phone-scale: .9; min-width: 0; width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .hero-screen { width: calc(var(--phone-width) * var(--phone-scale)); height: calc(var(--phone-height) * var(--phone-scale)); }
@@ -314,7 +312,6 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   }
   @media (max-width: 767px) {
     .desktop-walkthrough { display: none; }
-    .hero-follow-up:has(.desktop-walkthrough) { justify-content: flex-end; }
     .wrap, .loop-section, .comparison-section { --wrap-gutters: 40px; }
     .site-header { gap: 12px; min-height: 88px; padding-block: 20px; }
     .wordmark { width: 146px; }
@@ -330,8 +327,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .hero-button { padding-inline: 20px; font-size: 16px; }
     .hero-button svg { margin-left: 6px; width: 20px; height: 20px; }
     .microcopy { font-size: 14px; }
-    .hero-follow-up { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: clamp(-60px, -13vw, -42px); }
-    .quiet-link { gap: 8px; margin-top: 0; font-size: 16px; transform: translateY(-14px); }
+    .hero-follow-up { display: flex; align-items: center; justify-content: flex-end; margin-top: clamp(-60px, -13vw, -42px); }
     .section { padding-block: 64px 60px; }
     h2 { font-size: 34px; letter-spacing: -1.3px; }
     .centered-heading { text-align: left; }
@@ -366,6 +362,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .button-small { font-size: 13px; }
     h1 { font-size: 46px; letter-spacing: -2.4px; }
     :global(html:lang(pl)) h1 > span { font-size: .88em; letter-spacing: -1.8px; }
+    :global(html:lang(tr)) h1 { font-size: 41px; }
     .hero-kicker { font-size: 15px; letter-spacing: .8px; }
     .hero-button { font-size: 16px; padding-inline: 18px; }
     .hero-button svg { width: 20px; height: 20px; margin-left: 3px; }

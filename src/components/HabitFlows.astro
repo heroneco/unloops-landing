@@ -1,7 +1,6 @@
 ---
 import type { LandingCopy, LandingLanguage } from '../lib/landing-copy'
 import HabitScreenshot from './HabitScreenshot.astro'
-import { hasLandingDemo } from '../lib/landing-languages'
 
 interface Props {
   copy: LandingCopy['loop']
@@ -12,9 +11,11 @@ const { copy, language } = Astro.props
 const screenshots = {
   en: { lightFolder: '/videos/light', darkFolder: '/videos' },
   pl: { lightFolder: '/videos/pl/light', darkFolder: '/videos/pl/dark' },
+  'pt-PT': { lightFolder: '/videos/pt/light', darkFolder: '/videos/pt/dark' },
+  tr: { lightFolder: '/videos/tr/light', darkFolder: '/videos/tr/dark' },
 }
 
-const screenshot = hasLandingDemo(language) ? screenshots[language] : undefined
+const screenshot = screenshots[language]
 const flows = [
   { id: 'break-a-habit', anchor: 'break-a-habit', icon: 'm15 12-9 9-3-3 9-9 M18 15l4-4 M13 4h3l4 4v3l-3 3-3-3v-2l-3-3z' },
   { id: 'take-a-pause', anchor: 'pause', icon: 'M9 5H6v14h3z M18 5h-3v14h3z' },
@@ -29,7 +30,7 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
   {flows.map(({ id, anchor, icon }, index) => {
     const { title, summary } = copy.flows[index]!
     return (
-      <section id={anchor} class:list={['flow', { 'flow-with-screenshot': Boolean(screenshot) }]} aria-labelledby={id + '-title'}>
+      <section id={anchor} class="flow" aria-labelledby={id + '-title'}>
         <div class="flow-inner">
           <svg class="helix" viewBox="0 0 64 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path class="helix-rungs" d={rungs} />
@@ -45,7 +46,7 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
             </div>
             <p>{summary}</p>
           </div>
-          {screenshot && <HabitScreenshot file={id} {...screenshot} />}
+          <HabitScreenshot file={id} {...screenshot} />
         </div>
       </section>
     )
@@ -133,16 +134,4 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
   h3:lang(pl), h3:lang(pt-PT) { --title-scale: .117; }
   h3:lang(tr) { --title-scale: .10; }
   p { color: var(--muted); font-size: 17px; line-height: 1.65; }
-  @media (max-width: 760px) {
-    .habit-flows { --flow-width: min(520px, calc(100% - var(--wrap-gutters))); }
-    .flow-inner { --helix-width: clamp(27px, 9vw, 46px); grid-template-columns: var(--helix-width) minmax(0, 1fr); align-items: start; column-gap: clamp(13px, 4vw, 24px); min-height: 0; }
-    .helix { inset-inline-end: auto; margin-inline: 0; }
-    .flow .flow-copy, .flow:nth-of-type(even) .flow-copy { grid-area: 1 / 2; justify-self: start; padding-block: 29px; }
-    .flow.flow-with-screenshot .flow-copy { padding-bottom: 16px; }
-    .flow .flow-inner > :global(.habit-screenshot), .flow:nth-of-type(even) .flow-inner > :global(.habit-screenshot) { grid-area: 2 / 2; justify-self: start; margin: 0 0 28px; }
-    .flow-title { --title-icon: 36px; --title-gap: 10px; --title-max-size: 25px; }
-    .flow-icon svg { width: 18px; height: 18px; }
-    .helix-strand { stroke-width: 2.5; }
-    p { font-size: 15px; }
-  }
 </style>

@@ -275,7 +275,7 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       open: 'Abrir a app',
     },
     hero: {
-      headline: ["Muda hábitos com","pequenos passos"],
+      headline: ["Muda hábitos","passo a passo"],
       description: "Faz uma pausa quando surgir um impulso, aprende com um deslize ou começa um hábito com um pequeno passo",
       cta: 'Experimenta a app',
       freePromise: 'Grátis para todos. Para sempre.',
@@ -396,7 +396,7 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
       open: 'Uygulamayı aç',
     },
     hero: {
-      headline: ["Alışkanlıklarını","küçük adımlarla değiştir"],
+      headline: ["Alışkanlıklarını","adım adım değiştir"],
       description: "Bir dürtü geldiğinde mola ver, bir tökezlemeden ne öğrendiğini düşün ya da yeni bir alışkanlığa küçük bir adımla başla",
       cta: 'Uygulamayı dene',
       freePromise: 'Herkese ücretsiz. Hep öyle kalacak.',
