@@ -1,16 +1,41 @@
+diff --git a/src/components/habit/HabitCustomization.tsx b/src/components/habit/HabitCustomization.tsx
+index 6f3b6c0..519bdd7 100644
+--- a/src/components/habit/HabitCustomization.tsx
++++ b/src/components/habit/HabitCustomization.tsx
+@@ -1,3 +1,4 @@
++import { guardPreviewHabitSave } from "@/lib/landingPreview";
+ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+ import { useNavigate } from "@tanstack/react-router";
+ import { ArrowLeft, CalendarDays, Clock, Coins, Heart, ListChecks, Pencil, Repeat, Target } from "lucide-react";
+@@ -153,7 +154,7 @@ export function HabitCustomization({
+     if (value !== "custom") setGoal(value);
+   }
+
+-  const save = withRepositoryAction(async () => {
++  const save = guardPreviewHabitSave(withRepositoryAction(async () => {
+     if (!canContinue || step !== "goal" || !draft.name.trim()) return;
+     const startDate = habitStartDateToIso(draft.startDate);
+     if (!startDate || isFutureLocalDateValue(draft.startDate)) return;
+@@ -185,7 +186,7 @@ export function HabitCustomization({
+       if (supportMode !== "food") flags.celebrate.set(saved.id);
+       void navigate({ to: "/habits", search: { type: saved.type ?? draft.type } });
+     }
+-  });
++  }));
+
+   const optionalImpact = step === "frequency" || step === "money" || step === "time";
+   const progress = `${t("habits.quick.step")} ${stepIndex + 1} ${t("habits.quick.of")} ${total}`;
 diff --git a/src/components/habit/HabitForm.tsx b/src/components/habit/HabitForm.tsx
-index 550b6bd..ced73c1 100644
+index fb0355d..7a4a0d3 100644
 --- a/src/components/habit/HabitForm.tsx
 +++ b/src/components/habit/HabitForm.tsx
-@@ -1,5 +1,6 @@
- import { stripSubtitlePeriod } from "@/lib/utils";
- import { celebrateCompletion } from "@/lib/completionConfetti";
+@@ -1,3 +1,4 @@
 +import { guardPreviewHabitSave } from "@/lib/landingPreview";
+ import { stripSubtitlePeriod } from "@/lib/utils";
  import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
  import { Link, useNavigate } from "@tanstack/react-router";
- import {
-@@ -237,7 +238,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
-   const safetyRisk = getSafetyRiskLevel(name, identityLabel);
+@@ -239,7 +240,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+   const supportActions = foodSupport ? getFoodSupportActions(replacementActions) : replacementActions;
    const suggestedIcon = getSuggestedHabitIconValue({ type, name, identityLabel });
    const displayedIcon = iconSource === "system" ? suggestedIcon : icon;
 -  const onSubmit = withRepositoryAction(async (e: React.FormEvent) => {
@@ -18,7 +43,7 @@ index 550b6bd..ced73c1 100644
      e.preventDefault();
      if (!name.trim()) return;
      const startDateIso = habitStartDateToIso(startDate);
-@@ -279,7 +280,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+@@ -281,7 +282,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
@@ -27,7 +52,7 @@ index 550b6bd..ced73c1 100644
    function cancel() {
      if (onCancel) {
        onCancel();
-@@ -447,7 +448,7 @@ function HabitEditForm({
+@@ -451,7 +452,7 @@ function HabitEditForm({
      trackingMethod === "occurrence" &&
      frequencyGoalEnabled &&
      (!Number.isFinite(numericFrequencyGoalTarget) || numericFrequencyGoalTarget < 1);
@@ -36,7 +61,7 @@ index 550b6bd..ced73c1 100644
      e.preventDefault();
      if (!name.trim()) return;
      const previousStartDate = initial.startDateLocal || toLocalDateValue(initial.startDate);
-@@ -520,7 +521,7 @@ function HabitEditForm({
+@@ -522,7 +523,7 @@ function HabitEditForm({
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
@@ -46,53 +71,32 @@ index 550b6bd..ced73c1 100644
      if (onCancel) {
        onCancel();
 diff --git a/src/components/habit/QuickSetup.tsx b/src/components/habit/QuickSetup.tsx
-index 518308f..4edde2a 100644
+index 296a680..1aa74ef 100644
 --- a/src/components/habit/QuickSetup.tsx
 +++ b/src/components/habit/QuickSetup.tsx
-@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
- import { repositoryReads } from "@/lib/repositoryReads";
- import { repository } from "@/lib/appRepository";
- import { withRepositoryAction } from "@/lib/repositoryActions";
+@@ -1,3 +1,4 @@
 +import { guardPreviewHabitSave } from "@/lib/landingPreview";
- import { flags } from "@/lib/flags";
- import { findActiveHabitByName } from "@/lib/habitMatching";
- import { getSuggestedHabitIconValue } from "@/lib/habitIconSuggestion";
-@@ -155,7 +156,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
-     }
-     setStep("template");
+ import { stripSubtitlePeriod } from "@/lib/utils";
+ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+@@ -77,7 +78,7 @@ export function QuickSetup() {
+       replace: true,
+     });
    }
 -  const quickStart = withRepositoryAction(async (t: HabitTemplate) => {
 +  const quickStart = guardPreviewHabitSave(withRepositoryAction(async (t: HabitTemplate) => {
      if (!area) return;
      const d = templateToDraft(t, defaultType, area, language);
-     const existing = findActiveHabitByName(repositoryReads.habits.list(), d.name);
-@@ -173,7 +174,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
-       flags.celebrate.set(saved.id);
+     const existing = findActiveHabitForCreation(repositoryReads.habits.list(), d);
+@@ -95,7 +96,7 @@ export function QuickSetup() {
+       if (getHabitSupportMode(saved) !== "food") flags.celebrate.set(saved.id);
        navigate({ to: "/habits", search: { type: saved.type ?? defaultType } });
      }
 -  });
 +  }));
-   function customize(t: HabitTemplate) {
-     if (!area) return;
-     setDuplicate(null);
-@@ -181,7 +182,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
-     setDraft(templateToDraft(t, defaultType, area, language));
-     setStep("review");
-   }
--  const save = withRepositoryAction(async () => {
-+  const save = guardPreviewHabitSave(withRepositoryAction(async () => {
-     if (!draft || !draft.name.trim()) return;
-     const startDateIso = habitStartDateToIso(draft.startDate);
-     if (!startDateIso || isFutureLocalDateValue(draft.startDate)) return;
-@@ -212,7 +213,7 @@ export function QuickSetup({ defaultType = "bad" }: { defaultType?: HabitType })
-       flags.celebrate.set(saved.id);
-       navigate({ to: "/habits", search: { type: saved.type ?? draft.type } });
-     }
--  });
-+  }));
-   function back() {
-     setDuplicate(null);
-     if (step === "template") setStep("area");
+   const heading = useRef<HTMLDivElement>(null);
+   useEffect(() => {
+     if (choosingTemplate && !customizing) heading.current?.querySelector("h1")?.focus();
 diff --git a/src/components/ui/drawer.tsx b/src/components/ui/drawer.tsx
 index 8e64498..7d33749 100644
 --- a/src/components/ui/drawer.tsx

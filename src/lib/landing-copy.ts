@@ -27,12 +27,12 @@ const en = {
   },
   hero: {
     headline: ["Change habits in","small steps"],
-    description: "Take a pause when an urge hits, learn from a slip, or start a new habit with one small step",
+    description: "Set your own goal. When an urge comes back, take a pause and choose what to do next",
     cta: 'Try Unloops',
     freePromise: "100% free",
     reassurance: 'No account needed. Your habit data stays on your device by default.',
     secondary: "See how it works",
-    previewCaption: 'Interactive preview · Tap + to try it',
+    previewCaption: 'Tap + to choose your first habit',
   },
   trust: ['Your data stays with you', 'Made for real life', 'Independent & open source'],
   comparison: {
@@ -155,12 +155,12 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
     },
     hero: {
       headline: ["Zmieniaj nawyki","małymi krokami"],
-      description: 'Gdy pojawi się pokusa, daj sobie chwilkę. Możesz zrobić przerwę, przemyśleć czego Ci trzeba, albo zapisać potknięcie.',
+      description: 'Ustal własny cel. Gdy wróci pokusa, daj sobie chwilę na decyzję',
       cta: 'Wypróbuj apkę',
       freePromise: "100% ZA DARMO",
       reassurance: 'Bez konta. Dane o nawykach domyślnie zostają na twoim urządzeniu.',
       secondary: "Zobacz, jak działa",
-      previewCaption: 'Naciśnij +, żeby wypróbować aplikację',
+      previewCaption: 'Naciśnij +, żeby wybrać pierwszy nawyk',
     },
     trust: ['Twoje dane zostają z Tobą', 'Z myślą o prawdziwych ludzkich zachowaniach', 'Niezależna aplikacja z otwartym kodem'],
     comparison: {
@@ -276,12 +276,12 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
     },
     hero: {
       headline: ["Muda hábitos","passo a passo"],
-      description: "Faz uma pausa quando surgir um impulso, aprende com um deslize ou começa um hábito com um pequeno passo",
+      description: "Define o teu objetivo. Quando a vontade voltar, faz uma pausa antes de decidir",
       cta: 'Experimenta a app',
       freePromise: 'Grátis para todos. Para sempre.',
       reassurance: 'Não precisas de conta. Por defeito, os registos ficam no teu dispositivo.',
       secondary: 'Vê como funciona',
-      previewCaption: 'Toca no + para experimentar a app',
+      previewCaption: 'Toca no + para escolher o teu primeiro hábito',
     },
     trust: ['Os teus dados ficam contigo', 'Criado para o comportamento humano real', 'Independente e de código aberto'],
     comparison: {
@@ -397,12 +397,12 @@ export const landingCopy: Record<LandingLanguage, LandingCopy> = {
     },
     hero: {
       headline: ["Alışkanlıklarını","adım adım değiştir"],
-      description: "Bir dürtü geldiğinde mola ver, bir tökezlemeden ne öğrendiğini düşün ya da yeni bir alışkanlığa küçük bir adımla başla",
+      description: "Kendi hedefini belirle. Dürtü geri geldiğinde karar vermeden önce mola ver",
       cta: 'Uygulamayı dene',
       freePromise: 'Herkese ücretsiz. Hep öyle kalacak.',
       reassurance: 'Hesap açman gerekmez. Alışkanlık kayıtların varsayılan olarak cihazında kalır.',
       secondary: 'Nasıl çalıştığına bak',
-      previewCaption: 'Uygulamayı denemek için + düğmesine dokun',
+      previewCaption: 'İlk alışkanlığını seçmek için + düğmesine dokun',
     },
     trust: ['Verilerin sende kalır', 'Gerçek insan davranışları düşünülerek tasarlandı', 'Bağımsız ve açık kaynaklı'],
     comparison: {

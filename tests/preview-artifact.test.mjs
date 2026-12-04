@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../public/unloops-preview/', import.meta.url
 
 test('real app artifact includes every hashed client asset and no backend or service worker', async () => {
   const metadata = JSON.parse(await fs.readFile(path.join(root, 'build-info.json'), 'utf8'))
-  assert.equal(metadata.sourceCommit, '02e4ef5696492032bed2af70857b6a06efdca21f')
+  assert.equal(metadata.sourceCommit, '2622a9635f6f8e79a527359951ae45d7afd6add3')
   assert.equal(metadata.mode, 'isolated-landing-preview')
   assert.equal(metadata.backendIncluded, false)
   assert.equal(metadata.sourceStylesUnchanged, true)

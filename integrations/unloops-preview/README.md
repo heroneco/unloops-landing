@@ -1,6 +1,6 @@
 # Real Unloops application preview
 
-The landing page embeds a packaged build of the real Unloops application. Its source is [heroneco/unloop](https://github.com/heroneco/unloop) at repository commit `02e4ef5696492032bed2af70857b6a06efdca21f`.
+The landing page embeds a packaged build of the real Unloops application. Its source is [heroneco/unloop](https://github.com/heroneco/unloop) at repository commit `2622a9635f6f8e79a527359951ae45d7afd6add3`.
 
 `preview-mode.patch` preserves the minimal runtime changes needed to constrain that application inside the landing-page iframe. The original React components, route screens, CSS, fonts, images, and form interactions are reused. There is no replacement application UI or screenshot sequence.
 
@@ -12,6 +12,7 @@ The patch changes these existing application files:
 - `src/router.tsx`
 - `src/routes/__root.tsx`
 - `src/components/habit/QuickSetup.tsx`
+- `src/components/habit/HabitCustomization.tsx`
 - `src/components/habit/HabitForm.tsx`
 - `src/components/ui/drawer.tsx`
 
@@ -78,6 +79,6 @@ Verification performed for this patch:
 - Application TypeScript check passed
 - All 24 focused preview tests passed
 - The patch was verified against the repository commit
-- All nine patched runtime and test files matched staging after patch application
+- All ten patched runtime and test files matched staging after patch application
 
 The tests cover inactive normal mode, memory-only storage, theme and dismissed-welcome preview defaults on initial load and restart, the private recap preference, all four landing locales, original-locale restoration, malformed-locale fallback, malformed-request isolation, retained configuration, origin and session validation, readiness messages, deferred initialization and font/render completion, readiness cancellation and failure, live theme updates with draft and lock preservation, malformed-theme rejection, save interception, route guards, and defensive repository mutation blocking. Landing protocol tests also verify locale and theme URL parameters and primitive-only validation.

@@ -1,1 +1,0 @@
-import{Zt as e}from"./appRepository-B0ZLDs9q.js";var t=e(`chevron-right`,[[`path`,{d:`m9 18 6-6-6-6`,key:`mthhwq`}]]);export{t};
