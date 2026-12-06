@@ -1,5 +1,5 @@
 diff --git a/src/components/habit/HabitCustomization.tsx b/src/components/habit/HabitCustomization.tsx
-index 6f3b6c0..519bdd7 100644
+index 7aac7e0..d4169d1 100644
 --- a/src/components/habit/HabitCustomization.tsx
 +++ b/src/components/habit/HabitCustomization.tsx
 @@ -1,3 +1,4 @@
@@ -7,26 +7,26 @@ index 6f3b6c0..519bdd7 100644
  import { useEffect, useRef, useState, useSyncExternalStore } from "react";
  import { useNavigate } from "@tanstack/react-router";
  import { ArrowLeft, CalendarDays, Clock, Coins, Heart, ListChecks, Pencil, Repeat, Target } from "lucide-react";
-@@ -153,7 +154,7 @@ export function HabitCustomization({
+@@ -155,7 +156,7 @@ export function HabitCustomization({
      if (value !== "custom") setGoal(value);
    }
-
+ 
 -  const save = withRepositoryAction(async () => {
 +  const save = guardPreviewHabitSave(withRepositoryAction(async () => {
      if (!canContinue || step !== "goal" || !draft.name.trim()) return;
      const startDate = habitStartDateToIso(draft.startDate);
      if (!startDate || isFutureLocalDateValue(draft.startDate)) return;
-@@ -185,7 +186,7 @@ export function HabitCustomization({
+@@ -187,7 +188,7 @@ export function HabitCustomization({
        if (supportMode !== "food") flags.celebrate.set(saved.id);
        void navigate({ to: "/habits", search: { type: saved.type ?? draft.type } });
      }
 -  });
 +  }));
-
+ 
    const optionalImpact = step === "frequency" || step === "money" || step === "time";
    const progress = `${t("habits.quick.step")} ${stepIndex + 1} ${t("habits.quick.of")} ${total}`;
 diff --git a/src/components/habit/HabitForm.tsx b/src/components/habit/HabitForm.tsx
-index fb0355d..7a4a0d3 100644
+index 82c311d..38bc25f 100644
 --- a/src/components/habit/HabitForm.tsx
 +++ b/src/components/habit/HabitForm.tsx
 @@ -1,3 +1,4 @@
@@ -34,16 +34,16 @@ index fb0355d..7a4a0d3 100644
  import { stripSubtitlePeriod } from "@/lib/utils";
  import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
  import { Link, useNavigate } from "@tanstack/react-router";
-@@ -239,7 +240,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+@@ -250,7 +251,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
    const supportActions = foodSupport ? getFoodSupportActions(replacementActions) : replacementActions;
    const suggestedIcon = getSuggestedHabitIconValue({ type, name, identityLabel });
    const displayedIcon = iconSource === "system" ? suggestedIcon : icon;
 -  const onSubmit = withRepositoryAction(async (e: React.FormEvent) => {
 +  const onSubmit = guardPreviewHabitSave(withRepositoryAction(async (e: React.FormEvent) => {
      e.preventDefault();
-     if (!name.trim()) return;
+     if (!name.trim() || planDurationInvalid) return;
      const startDateIso = habitStartDateToIso(startDate);
-@@ -281,7 +282,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+@@ -293,7 +294,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
@@ -52,7 +52,7 @@ index fb0355d..7a4a0d3 100644
    function cancel() {
      if (onCancel) {
        onCancel();
-@@ -451,7 +452,7 @@ function HabitEditForm({
+@@ -477,7 +478,7 @@ function HabitEditForm({
      trackingMethod === "occurrence" &&
      frequencyGoalEnabled &&
      (!Number.isFinite(numericFrequencyGoalTarget) || numericFrequencyGoalTarget < 1);
@@ -61,7 +61,7 @@ index fb0355d..7a4a0d3 100644
      e.preventDefault();
      if (!name.trim()) return;
      const previousStartDate = initial.startDateLocal || toLocalDateValue(initial.startDate);
-@@ -522,7 +523,7 @@ function HabitEditForm({
+@@ -549,7 +550,7 @@ function HabitEditForm({
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
@@ -71,7 +71,7 @@ index fb0355d..7a4a0d3 100644
      if (onCancel) {
        onCancel();
 diff --git a/src/components/habit/QuickSetup.tsx b/src/components/habit/QuickSetup.tsx
-index 296a680..1aa74ef 100644
+index 6cc31e8..2831b7d 100644
 --- a/src/components/habit/QuickSetup.tsx
 +++ b/src/components/habit/QuickSetup.tsx
 @@ -1,3 +1,4 @@
