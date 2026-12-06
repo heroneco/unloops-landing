@@ -74,12 +74,13 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
     padding: clamp(16px, 2.4vw, 24px);
     border: 2px solid var(--line);
     border-radius: 6px;
-    background: var(--paper);
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface), var(--collaboration-tint, var(--surface)) 35%);
     box-shadow: 4px 4px 0 var(--offset);
   }
-  .collaboration-roles li:nth-child(1) { background: var(--walkthrough-violet-bg); }
-  .collaboration-roles li:nth-child(2) { background: var(--walkthrough-blue-bg); }
-  .collaboration-roles li:nth-child(3) { background: var(--walkthrough-green-bg); }
+  .collaboration-roles li:nth-child(1) { --collaboration-tint: var(--walkthrough-violet-bg); }
+  .collaboration-roles li:nth-child(2) { --collaboration-tint: var(--walkthrough-blue-bg); }
+  .collaboration-roles li:nth-child(3) { --collaboration-tint: var(--walkthrough-green-bg); }
   .collaboration-roles h4 { color: var(--positive); font-size: 19px; font-weight: 800; line-height: 1.4; }
   .collaboration-roles li p { margin-top: 8px; font-size: 15px; }
 
