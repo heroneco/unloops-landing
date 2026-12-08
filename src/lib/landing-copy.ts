@@ -27,7 +27,7 @@ const en = {
   },
   hero: {
     headline: ["Change habits in","small steps"],
-    description: "Set your own goal. When an urge comes back, take a pause and choose what to do next",
+    description: 'Pick a habit to build or break. When an urge hits, take 10 minutes to pause and decide what to do next.',
     cta: 'Try Unloops',
     freePromise: "100% free",
     reassurance: 'No account needed. Your habit data stays on your device by default.',

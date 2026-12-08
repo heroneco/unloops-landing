@@ -1,0 +1,96 @@
+---
+import { agentFiles, aiResourcesCopy, getAskAiLinks } from '../lib/ai-resources'
+import type { LandingLanguage } from '../lib/landing-languages'
+
+interface Props {
+  language: LandingLanguage
+  newTab: string
+}
+
+const { language, newTab } = Astro.props
+const copy = aiResourcesCopy[language]
+---
+
+<div class="ai-resources" id="ai-resources">
+  <section aria-labelledby="ask-ai-title">
+    <h2 id="ask-ai-title">{copy.ask}</h2>
+    <ul class="ask-links" role="list">
+      {getAskAiLinks(language).map(({ name, href, icon, monochrome }) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener noreferrer" title={newTab}>
+            <img class:list={['provider-icon', { 'provider-icon-mono': monochrome }]} src={`/logos/ai/${icon}`} alt="" width="16" height="16" />
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="agent-files" aria-labelledby="agent-files-title">
+    <h2 id="agent-files-title">{copy.agents}</h2>
+    <ul class="reference-links" role="list">
+      {agentFiles.map((file) => <li><a href={`/${file}`}>{file}</a></li>)}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .ai-resources {
+    display: grid;
+    align-items: start;
+    gap: 20px 40px;
+    padding-block: 22px;
+  }
+
+  h2 {
+    color: var(--muted);
+    font: 600 12px/1.5 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .ask-links a {
+    gap: 7px;
+    padding-inline: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .provider-icon { flex: 0 0 16px; }
+  :global(.dark) .provider-icon-mono { filter: invert(1); }
+  .ask-links a:hover { background: var(--subtle); }
+
+  .reference-links { column-gap: 12px; }
+  .reference-links a {
+    color: var(--info);
+    font-family: var(--font-mono);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; }
+
+  @media (min-width: 768px) {
+    .ai-resources { grid-template-columns: minmax(0, 1fr) fit-content(46%); }
+    .agent-files { text-align: end; }
+    .reference-links { justify-content: flex-end; }
+  }
+</style>

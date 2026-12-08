@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import AiResources from './AiResources.astro'
 import ApproachComparison from './ApproachComparison.astro'
 import CollaborationSection from './CollaborationSection.astro'
 import EmbeddedAppPreview from './EmbeddedAppPreview.astro'
@@ -152,6 +153,9 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     <div class="footer-links"><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab}>{copy.footer.openApp}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><a href="#install-guide" id="install-link">{copy.footer.installGuide}</a><LanguageSwitcher language={language} label={copy.a11y.languageSelector} compact /></div>
     </div>
     <div class="footer-credit-row"><p class="illustration-credit wrap">{creditBeforeName}<a href="https://www.instagram.com/graphik_hekate/" target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label="Eylem: Instagram">Eylem</a> 🥰{creditAfterName}</p></div>
+    <div class="section-divider">
+      <div class="wrap"><AiResources language={language} newTab={copy.a11y.newTab} /></div>
+    </div>
   </footer>
 
   <section id="install-guide" class:list={['install-guide wrap', cardClasses]} aria-labelledby="install-title">

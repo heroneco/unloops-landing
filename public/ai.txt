@@ -1,0 +1,7 @@
+# Unloops
+
+> Public product references for AI assistants.
+
+- Official landing page: https://unloops.org/
+- Reference index: https://unloops.org/llms.txt
+- Product details in English, Polish, Portuguese, and Turkish: https://unloops.org/llms-full.txt
