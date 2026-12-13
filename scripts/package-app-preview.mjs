@@ -9,7 +9,7 @@ const app = path.resolve(process.argv[2] || path.join(workspace, '.astro/unloops
 const output = path.join(app, '.output/public')
 const destination = path.join(workspace, 'public/unloops-preview')
 const base = '/unloops-preview'
-const sourceCommit = '003397f781748c1d4c6edc0edf070a3e49decb1d'
+const sourceCommit = 'd02a872e2068875f4f0751dc81a02dab9b018fee'
 const csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'"
 
 function withinWorkspace(value) {

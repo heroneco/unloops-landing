@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const sourceCommit = '003397f781748c1d4c6edc0edf070a3e49decb1d'
+const sourceCommit = 'd02a872e2068875f4f0751dc81a02dab9b018fee'
 const patch = path.join(workspace, 'integrations/unloops-preview/preview-mode.patch')
 const packageScript = path.join(workspace, 'scripts/package-app-preview.mjs')
 
