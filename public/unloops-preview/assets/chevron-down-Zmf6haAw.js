@@ -1,0 +1,1 @@
+import{pn as e}from"./appRepository-B-jecs1A.js";var t=e(`chevron-down`,[[`path`,{d:`m6 9 6 6 6-6`,key:`qrunsl`}]]);export{t};

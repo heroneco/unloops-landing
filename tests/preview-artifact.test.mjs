@@ -9,11 +9,14 @@ const root = fileURLToPath(new URL('../public/unloops-preview/', import.meta.url
 
 test('real app artifact includes every hashed client asset and no backend or service worker', async () => {
   const metadata = JSON.parse(await fs.readFile(path.join(root, 'build-info.json'), 'utf8'))
-  assert.equal(metadata.sourceCommit, 'd02a872e2068875f4f0751dc81a02dab9b018fee')
+  assert.equal(metadata.sourceCommit, 'd4c22400f4e8be9b5ce09262f853d76fc538db06')
   assert.equal(metadata.mode, 'isolated-landing-preview')
   assert.equal(metadata.backendIncluded, false)
   assert.equal(metadata.sourceStylesUnchanged, true)
   assert(metadata.files.length > 20)
+  for (const asset of ['images/acorn.svg', 'official-logo-short-light.svg']) {
+    assert(metadata.files.some(file => file.path === asset), asset)
+  }
   const forbidden = /(^|\/)(sw\.js|manifest\.webmanifest|server|\.env[^/]*)(\/|$)/
   await Promise.all(metadata.files.map(async file => {
     const target = path.resolve(root, file.path)

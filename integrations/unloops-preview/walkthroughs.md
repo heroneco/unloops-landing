@@ -1,18 +1,16 @@
 # Landing walkthroughs
 
-Each desktop walkthrough shows one app screenshot in the page's language and theme. The images use the same phone proportions as the interactive hero preview.
+Each desktop walkthrough shows one real app screen in the page's language and theme. The screenshots and interactive hero use [Unloops d4c2240](https://github.com/heroneco/unloop/commit/d4c22400f4e8be9b5ce09262f853d76fc538db06). The hero starts empty so visitors can choose a first habit.
 
-| Section | App entry | Demo file stem |
-| --- | --- | --- |
-| Break a habit | Break tab → Add habit → Choose a category | `break-a-habit` |
-| Take a pause | Break habit card → Pause → Start the timer | `take-a-pause` |
-| Log a slip | Break habit card → Log slip → Select a trigger | `log-a-slip` |
-| Build a habit | Build tab → Add habit → Choose a category | `build-a-habit` |
+The walkthroughs follow the same example in English, Polish, European Portuguese and Turkish. Someone who uses their phone in bed tries reading two pages before sleep.
 
-The Polish walkthroughs use the local Unloops build based on `46164c2` with the updated “Trudny moment” label. The first three screenshots follow “Objadanie się” from habit selection through the pause and difficult-moment form.
+| Section | Screen to capture | File stem | Viewport |
+| --- | --- | --- | --- |
+| Break a habit | Select Phone in bed from the phone and scrolling suggestions | `break-a-habit` | 420 × 747 |
+| Take a pause | Choose 6 on the acorn scale before starting a reset | `take-a-pause` | 400 × 711 |
+| Log a slip | Select late-night boredom and the plan to read two pages | `log-a-slip` | 450 × 800, or 480 × 853 in Turkish |
+| Build a habit | Select Reading from the learning suggestions | `build-a-habit` | 400 × 711 |
 
-The Turkish walkthroughs use the same local Turkish app changes as the interactive preview. Both themes follow “Yatakta telefon kullanmak” through a pause and the difficult-moment form, then select “Okuma” as a new habit. The form uses a 480 × 853 viewport to show both follow-up actions.
+Use fresh browser contexts with localized sample data. Block external requests and app API routes and clear focus before capture. The slip form uses a wider viewport to keep the selected next step visible above the action bar.
 
-Screenshots use fresh browser contexts and sample habit data. External requests and app API routes are blocked during capture. Focus is cleared before each capture. The interactive hero preview starts empty.
-
-Each walkthrough uses a lossless 800 × 1422 WebP. The standard viewport is 400 × 711. The Polish difficult-moment form uses 450 × 800 to show both its triggers and the first two follow-up choices. The English dark screenshots are in `public/videos/` and the light screenshots are in `public/videos/light/`. Polish, Portuguese, and Turkish screenshots are in the `pl`, `pt`, and `tr` directories under `public/videos/`, each with a `dark` and `light` subdirectory.
+Save each phone screen as a lossless 800 × 1422 WebP. English dark files go in `public/videos/` and English light files in `public/videos/light/`. Other languages use `public/videos/{pl,pt,tr}/{light,dark}/`.
