@@ -6,8 +6,8 @@ export const previewCopy: Record<PreviewLanguage, {
   en: {
     frameTitle: 'Unloops Live App Preview',
     title: 'Want to keep going?',
-    description: "You're viewing a short preview of Unloops. The full app is 100% free forever.",
-    open: 'Open Unloops - Free',
+    description: "Open Unloops to start your own habit. The sample habits and your changes stay in this demo.",
+    open: 'Open Unloops',
     newTab: 'Opens in a new tab',
     restart: 'Restart preview',
     loading: 'Loading the Unloops app preview',
@@ -18,7 +18,7 @@ export const previewCopy: Record<PreviewLanguage, {
   pl: {
     frameTitle: 'Wersja pokazowa Unloops',
     title: 'Chcesz spróbować więcej?',
-    description: 'To koniec wersji pokazowej. Z pełnej aplikacji możesz korzystać za darmo, bez ograniczeń czasowych.',
+    description: "Otwórz Unloops, żeby dodać własny nawyk. Przykładowe nawyki i zmiany zostają w wersji demo.",
     open: 'Otwórz Unloops',
     newTab: 'Otwiera się w nowej karcie',
     restart: 'Zacznij od nowa',
@@ -30,7 +30,7 @@ export const previewCopy: Record<PreviewLanguage, {
   'pt-PT': {
     frameTitle: 'Demonstração do Unloops',
     title: 'Queres continuar?',
-    description: 'Chegaste ao fim da demonstração. Podes usar a versão completa da app de graça, para sempre.',
+    description: "Abre o Unloops para criares o teu próprio hábito. Os exemplos e as alterações ficam apenas nesta demo.",
     open: 'Abrir o Unloops',
     newTab: 'Abre num novo separador',
     restart: 'Começar de novo',
@@ -42,7 +42,7 @@ export const previewCopy: Record<PreviewLanguage, {
   tr: {
     frameTitle: 'Etkileşimli Unloops önizlemesi',
     title: 'Devam etmek ister misin?',
-    description: 'Bu önizlemede seçimlerin kaydedilmez. Unloops’u açıp alışkanlıklarını ücretsiz takip edebilirsin.',
+    description: "Kendi alışkanlığını eklemek için Unloops’u aç. Örnekler ve değişikliklerin yalnızca demoda kalır.",
     open: 'Unloops’u aç',
     newTab: 'Yeni sekmede açılır',
     restart: 'Baştan başla',

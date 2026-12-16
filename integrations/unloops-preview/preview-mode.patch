@@ -148,10 +148,9 @@ index 4ac277a..4714736 100644
  if (import.meta.hot) import.meta.hot.dispose(() => repository.dispose());
 diff --git a/src/lib/landingPreview.test.ts b/src/lib/landingPreview.test.ts
 new file mode 100644
-index 0000000..f4fef06
 --- /dev/null
 +++ b/src/lib/landingPreview.test.ts
-@@ -0,0 +1,367 @@
+@@ -0,0 +1,373 @@
 +import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 +import {
 +  PREVIEW_CHANNEL,
@@ -498,12 +497,18 @@ index 0000000..f4fef06
 +    bootstrap();
 +    const runtime = new MemoryPreviewRuntime();
 +    await runtime.initialize();
-+    expect(runtime.getSnapshot()).toMatchObject({ status: "ready", data: { habits: [] } });
++    expect(runtime.getSnapshot().data?.habits.map(h => h.id)).toEqual(["demo-phone", "demo-reading"]);
++    expect(isAllowedPreviewPath("/habits/demo-phone/urge")).toBe(true);
++    expect(isAllowedPreviewPath("/habits/demo-phone/settings")).toBe(false);
++    expect(isAllowedPreviewPath("/habits/other/urge")).toBe(false);
++    const session = await runtime.commands.urges.createSession("demo-phone", 6, 600);
++    expect(runtime.getSnapshot().data?.activeUrge?.id).toBe(session.id);
++    await runtime.commands.urges.extendSession(300);
++    expect(runtime.getSnapshot().data?.activeUrge?.durationSeconds).toBe(900);
 +    expect(runtime.getRuntimeSnapshot()).toMatchObject({ status: "legacy-ready", monitoring: "clean" });
 +    void runtime.commands.habits.create({ name: "Not saved" } as never);
 +    expect(getPreviewEnvironment()?.locked).toBe(true);
-+    expect(runtime.getSnapshot().data?.habits).toHaveLength(0);
-+    expect(window.localStorage.getItem("unloop:v1:habits")).toBeNull();
++    expect(runtime.getSnapshot().data?.habits).toHaveLength(2);
 +    runtime.dispose();
 +  });
 +
@@ -521,10 +526,9 @@ index 0000000..f4fef06
 +});
 diff --git a/src/lib/landingPreview.ts b/src/lib/landingPreview.ts
 new file mode 100644
-index 0000000..73a5669
 --- /dev/null
 +++ b/src/lib/landingPreview.ts
-@@ -0,0 +1,198 @@
+@@ -0,0 +1,199 @@
 +import { applyThemePreference, saveThemePreference } from "./theme";
 +
 +export const PREVIEW_CHANNEL = "unloops:landing-preview";
@@ -619,7 +623,8 @@ index 0000000..73a5669
 +}
 +
 +export function isAllowedPreviewPath(pathname: string): boolean {
-+  return ["/", "/onboarding", "/habits", "/habits/new", "/habits/new/choose", "/habits/new/manual"].includes(pathname);
++  if (/^\/habits\/demo-(phone|reading)\/(urge|start|slip|reflect)$/.test(pathname)) return true;
++  return ["/breathe", "/", "/onboarding", "/habits", "/habits/new", "/habits/new/choose", "/habits/new/manual"].includes(pathname);
 +}
 +
 +function sendPreviewMessage(type: "ready" | "limit-reached") {
@@ -725,10 +730,14 @@ index 0000000..73a5669
 +}
 diff --git a/src/lib/memoryPreviewRuntime.ts b/src/lib/memoryPreviewRuntime.ts
 new file mode 100644
-index 0000000..f5e1747
 --- /dev/null
 +++ b/src/lib/memoryPreviewRuntime.ts
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,82 @@
++import { localizeHabitAreas } from "../data/habitTemplateI18n";
++import { GOOD_HABIT_AREAS, HABIT_AREAS } from "../data/habitTemplates";
++import { templateToDraft } from "../components/habit/habitSetupDraft";
++import { ensureTranslationLanguage, type LanguageCode } from "./i18n";
++import { STORAGE_KEYS } from "./storage";
 +import { LocalStorageRepository } from "./localStorageRepository";
 +import { getPreviewEnvironment, limitLandingPreview } from "./landingPreview";
 +import type { Repository, RepositoryCommands, RepositorySnapshot } from "./repository";
@@ -738,6 +747,25 @@ index 0000000..f5e1747
 +  data: Object.freeze({ habits: [], slips: [], urges: [], buildEvents: [], checkIns: [], diary: [], activeUrge: null }),
 +});
 +const RUNTIME = Object.freeze({ status: "legacy-ready" as const, monitoring: "clean" as const });
++
++// Only called after the bootstrap replaces browser storage with private maps.
++function samples(language: LanguageCode) {
++  const now = new Date().toISOString();
++  const titles = { en: "Read two pages", pl: "Przeczytać dwie strony", tr: "İki sayfa kitap okumak", "pt-PT": "Ler duas páginas" };
++  function sample(id: string, type: "good" | "bad", templateId: string) {
++    const areas = localizeHabitAreas(type === "good" ? GOOD_HABIT_AREAS : HABIT_AREAS, language);
++    const area = areas.find(a => a.templates.some(t => t.id === templateId))!;
++    const template = area.templates.find(t => t.id === templateId)!;
++    return {
++      ...templateToDraft(template, type, area, language),
++      id, createdAt: now, startDate: now, archived: false, goalDays: 1,
++    };
++  }
++  return [
++    { ...sample("demo-phone", "bad", "phone.in-bed"), replacementActions: [titles[language]] },
++    { ...sample("demo-reading", "good", "learning.reading"), name: titles[language] },
++  ];
++}
 +
 +/** Uses the app's real legacy reader against the bootstrap's private memory map.
 + * No migration, authority database, shadow persistence, auth, or backup starts. */
@@ -749,7 +777,11 @@ index 0000000..f5e1747
 +  constructor() {
 +    const block = (object: object, path: string[] = []): object => Object.fromEntries(
 +      Object.entries(object).map(([key, value]) => [key, typeof value === "function"
-+        ? () => {
++        ? (...args: unknown[]) => {
++          const env = getPreviewEnvironment();
++          if (env?.valid && env.isolated && !env.locked && ["urges", "slips", "buildEvents"].includes(path[0])) {
++            return value(...args);
++          }
 +          limitLandingPreview(path[0] === "habits" && key === "create" ? "habit-save" : "navigation");
 +          return new Promise<never>(() => {});
 +        }
@@ -765,7 +797,14 @@ index 0000000..f5e1747
 +  subscribe = (listener: () => void) => this.source.subscribe(listener);
 +  subscribeRuntime = this.subscribe;
 +  initialize = async () => {
-+    if (getPreviewEnvironment()?.isolated) await this.source.initialize();
++    const env = getPreviewEnvironment();
++    if (!env?.valid || !env.isolated || env.locked) return;
++    await ensureTranslationLanguage(env.language);
++    if (env !== getPreviewEnvironment() || !env.isolated || env.locked) return;
++    if (!window.localStorage.getItem(STORAGE_KEYS.habits)) {
++      window.localStorage.setItem(STORAGE_KEYS.habits, JSON.stringify(samples(env.language)));
++    }
++    await this.source.initialize();
 +  };
 +  refresh = async () => {
 +    if (getPreviewEnvironment()?.isolated) await this.source.refresh();

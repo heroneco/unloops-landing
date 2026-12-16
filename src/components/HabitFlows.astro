@@ -6,9 +6,10 @@ import HabitScreenshot from './HabitScreenshot.astro'
 interface Props {
   copy: LandingCopy['loop']
   language: LandingLanguage
+  controls: LandingCopy['hero']
 }
 
-const { copy, language } = Astro.props
+const { copy, language, controls } = Astro.props
 const screenshots = {
   en: { lightFolder: '/videos/light', darkFolder: '/videos' },
   pl: { lightFolder: '/videos/pl/light', darkFolder: '/videos/pl/dark' },
@@ -28,105 +29,228 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
 
 <section class="habit-flows" aria-labelledby="how-it-works-title">
   <h2 id="how-it-works-title">{copy.heading}</h2>
-  {flows.map(({ id, anchor }, index) => {
-    const { title, summary } = copy.flows[index]!
-    return (
-      <section id={anchor} class="flow" aria-labelledby={id + '-title'}>
-        <div class="flow-inner">
-          <svg class="helix" viewBox="0 0 64 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path class="helix-rungs" d={rungs} />
-            <path class="helix-strand" d="M32 0C68 27 68 53 32 80S-4 133 32 160 68 213 32 240-4 293 32 320" />
-            <path class="helix-strand helix-strand-alt" d="M32 0C-4 27-4 53 32 80S68 133 32 160-4 213 32 240 68 293 32 320" />
-          </svg>
+  <div id="steps">
+    <svg class="helix" viewBox="0 0 64 320" preserveAspectRatio="none" aria-hidden="true">
+      <path class="helix-rungs" d={rungs} />
+      <path d="M32 0C68 27 68 53 32 80S-4 133 32 160 68 213 32 240-4 293 32 320" />
+      <path class="helix-accent" d="M32 0C-4 27-4 53 32 80S68 133 32 160-4 213 32 240 68 293 32 320" />
+    </svg>
+    {flows.map(({ id, anchor }, index) => {
+      const { title, summary } = copy.flows[index]!
+      return (
+        <section id={anchor} class="flow" aria-labelledby={id + '-title'}>
           <div class="flow-copy">
-            <div class="flow-title">
-              <LandingAcorn variant={id} />
+            <LandingAcorn variant={id} />
+            <div>
               <h3 id={id + '-title'}>{title}</h3>
+              <p>{summary}</p>
             </div>
-            <p>{summary}</p>
+            <button type="button" class="step-picker" aria-labelledby={id + '-title'} aria-controls={id + '-screen'}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
           </div>
-          <HabitScreenshot file={id} {...screenshot} />
-        </div>
-      </section>
-    )
-  })}
+          <div id={id + '-screen'} class="screen">
+            <HabitScreenshot file={id} {...screenshot} />
+          </div>
+        </section>
+      )
+    })}
+  </div>
+  <div class="slide-controls" hidden>
+    <button type="button" aria-label={controls.previous} aria-controls="steps" data-prev>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    </button>
+    <span aria-live="polite" aria-atomic="true">
+      <span data-count>1 / {flows.length}</span>
+      <span class="sr-only" data-current></span>
+    </span>
+    <button type="button" aria-label={controls.next} aria-controls="steps" data-next>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+  </div>
 </section>
 
+<script>
+  const track = document.querySelector<HTMLElement>('#steps')!
+  const section = track.closest<HTMLElement>('#how-it-works')!
+  const slides = Array.from(track.querySelectorAll<HTMLElement>('.flow'))
+  const buttons = section.querySelector<HTMLElement>('.slide-controls')!
+  const count = buttons.querySelector<HTMLElement>('[data-count]')!
+  const current = buttons.querySelector<HTMLElement>('[data-current]')!
+  const colors = ['violet', 'blue', 'amber', 'green']
+  const mobile = window.matchMedia('(max-width: 767px)')
+  let selected = 0
+
+  function select(index: number) {
+    selected = index
+    slides.forEach((slide, i) => {
+      slide.inert = mobile.matches && i !== index
+      slide.classList.toggle('selected', i === index)
+      slide.querySelector('button')!.setAttribute('aria-pressed', String(i === index))
+    })
+    count.textContent = (index + 1) + ' / ' + slides.length
+    current.textContent = ' ' + slides[index].querySelector('h3')!.textContent
+    section.style.setProperty('--flow-background', 'var(--walkthrough-' + colors[index] + '-bg)')
+    section.style.setProperty('--flow-accent', 'var(--walkthrough-' + colors[index] + ')')
+  }
+
+  function show(index: number) {
+    select(index)
+    if (mobile.matches) track.scrollLeft = index * track.clientWidth
+  }
+
+  function followAnchor() {
+    const index = slides.findIndex(slide => '#' + slide.id === location.hash)
+    if (index >= 0) {
+      show(index)
+      section.scrollIntoView({ block: 'start' })
+    }
+  }
+
+  slides.forEach((slide, index) => {
+    slide.querySelector('button')!.addEventListener('click', () => show(index))
+  })
+  buttons.querySelector('[data-prev]')!.addEventListener('click', () => show((selected + slides.length - 1) % slides.length))
+  buttons.querySelector('[data-next]')!.addEventListener('click', () => show((selected + 1) % slides.length))
+  track.addEventListener('scroll', () => {
+    if (!mobile.matches) return
+    const index = Math.round(track.scrollLeft / track.clientWidth)
+    if (index !== selected && slides[index]) select(index)
+  }, { passive: true })
+  mobile.addEventListener('change', () => show(selected))
+  window.addEventListener('hashchange', followAnchor)
+  buttons.hidden = false
+  track.classList.add('interactive')
+  show(0)
+  followAnchor()
+</script>
+
 <style>
-  .habit-flows { --flow-width: min(1056px, calc(100% - var(--wrap-gutters))); background: var(--walkthrough-violet-bg); }
-  h2 { width: var(--flow-width); margin-inline: auto; padding-block: clamp(44px, 6vw, 72px) 34px; font-size: clamp(34px, 4vw, 44px); font-weight: 800; line-height: 1.15; letter-spacing: -.04em; text-align: center; }
-  .flow {
-    --strand-accent: var(--walkthrough-violet);
-    --strand-front: #382562;
-    --bubble-color: color-mix(in srgb, var(--strand-accent) 75%, var(--strand-front));
-    --bubble-center: color-mix(in srgb, var(--bubble-color) 48%, transparent);
-    --bubble-halo: color-mix(in srgb, var(--bubble-color) 18%, transparent);
-    --bubble-first: 8% 22%;
-    --bubble-second: 91% 30%;
-    --bubble-third: 93% 71%;
-    scroll-margin-top: 20px;
-    background-image:
-      radial-gradient(circle 8px at var(--bubble-first), var(--bubble-center) 32%, var(--bubble-halo) 42% 85%, transparent),
-      radial-gradient(circle 5px at var(--bubble-second), var(--bubble-center), transparent),
-      radial-gradient(circle 11px at var(--bubble-third), var(--bubble-center) 28%, var(--bubble-halo) 36% 87%, transparent);
+  .habit-flows {
+    --flow-width: min(990px, calc(100% - var(--wrap-gutters)));
+    --strand-front: light-dark(#382562, #ede9f9);
   }
-  #pause {
-    --strand-accent: var(--walkthrough-blue);
-    --strand-front: #123d65;
-    --bubble-first: 95% 17%;
-    --bubble-second: 7% 76%;
-    --bubble-third: 89% 63%;
-    background-color: var(--walkthrough-blue-bg);
-  }
-  #log-a-slip {
-    --strand-accent: var(--walkthrough-amber);
-    --strand-front: #6b3c05;
-    --bubble-first: 10% 70%;
-    --bubble-second: 15% 13%;
-    --bubble-third: 93% 40%;
-    background-color: var(--walkthrough-amber-bg);
-  }
-  #build-a-habit {
-    --strand-accent: var(--walkthrough-green);
-    --strand-front: #22533a;
-    --bubble-first: 9% 36%;
-    --bubble-second: 94% 83%;
-    --bubble-third: 87% 16%;
-    background-color: var(--walkthrough-green-bg);
-  }
-  :global(.dark) .flow { --strand-front: #ede9f9; }
-  :global(.dark) #pause { --strand-front: #dcf2ff; }
-  :global(.dark) #log-a-slip { --strand-front: #fff1d2; }
-  :global(.dark) #build-a-habit { --strand-front: #e4ffeb; }
-  .flow-inner { --helix-width: clamp(58px, 7vw, 92px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--helix-width) minmax(0, 1fr); align-items: center; column-gap: clamp(30px, 6vw, 84px); min-height: 224px; width: var(--flow-width); margin-inline: auto; }
-  .helix { position: absolute; inset: 0; width: var(--helix-width); height: 100%; margin-inline: auto; overflow: visible; pointer-events: none; }
-  .helix path { fill: none; vector-effect: non-scaling-stroke; }
-  .helix-rungs { stroke: var(--strand-front); stroke-opacity: .28; stroke-width: 1.5; }
-  .helix-strand { stroke: var(--strand-front); stroke-width: 3; }
-  .helix-strand-alt { stroke: var(--strand-accent); stroke-width: 3; }
-  .flow-copy { grid-area: 1 / 1; justify-self: end; width: min(100%, 33ch); padding-block: 36px; text-align: center; text-wrap: balance; }
-  .flow-inner > :global(.habit-screenshot) { grid-area: 1 / 3; margin: 32px 0; justify-self: start; }
-  .flow:nth-of-type(even) .flow-copy { grid-column: 3; justify-self: start; }
-  .flow:nth-of-type(even) .flow-inner > :global(.habit-screenshot) { grid-column: 1; justify-self: end; }
-  .flow-title {
-    --title-icon: 60px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-    container-type: inline-size;
-  }
-  h3 {
-    margin: 0;
-    color: var(--ink);
-    font-size: clamp(17px, var(--title-size, 9.7cqw), 38px);
+  h2 {
+    width: var(--flow-width);
+    margin-inline: auto;
+    padding-block: 36px 22px;
+    font-size: clamp(32px, 3.5vw, 42px);
     font-weight: 800;
-    line-height: 1.13;
-    letter-spacing: -.035em;
-    white-space: nowrap;
+    line-height: 1.15;
+    letter-spacing: -.04em;
+    text-align: center;
+    text-wrap: balance;
   }
-  h3:lang(pl), h3:lang(pt-PT) { --title-size: 8.7cqw; }
-  h3:lang(tr) { --title-size: 7.15cqw; }
-  p { color: var(--muted); font-size: 17px; line-height: 1.65; }
+  .flow-copy { --title-icon: 52px; text-align: center; }
+  h3 { font-size: 23px; font-weight: 800; line-height: 1.16; letter-spacing: -.03em; text-wrap: balance; }
+  p { color: var(--muted); margin-top: 6px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+  .flow { display: grid; justify-items: center; gap: 16px; padding: 18px 20px; }
+  .flow-copy :global([data-acorn]) { margin-inline: auto; margin-bottom: 6px; }
+  .step-picker, .slide-controls, .helix { display: none; }
+  button svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .screen { width: min(100%, 310px); }
+
+  @media (min-width: 768px) {
+    #steps.interactive {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(42px, 5vw, 64px) min(33vw, 310px);
+      grid-template-rows: repeat(4, auto);
+      align-items: center;
+      column-gap: clamp(20px, 4vw, 60px);
+      width: var(--flow-width);
+      margin-inline: auto;
+    }
+    .interactive .flow { display: contents; }
+    .interactive .flow-copy {
+      position: relative;
+      display: grid;
+      grid-column: 1;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      padding: 14px 40px 14px 16px;
+      text-align: left;
+      border: 2px solid transparent;
+      border-radius: 10px;
+    }
+    .interactive .flow-copy :global([data-acorn]) { margin: 0; }
+    .interactive .step-picker {
+      display: flex;
+      position: absolute;
+      inset: -2px;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      border-radius: inherit;
+      color: var(--muted);
+    }
+    .interactive .flow-copy:hover { background: color-mix(in srgb, var(--surface) 48%, transparent); }
+    .interactive .selected .flow-copy {
+      background: var(--surface);
+      border-color: var(--line);
+      box-shadow: 3px 3px var(--offset);
+    }
+    .selected .step-picker { color: var(--ink); }
+    .interactive .screen { display: none; }
+    .interactive .selected .screen { display: block; grid-area: 1 / 3 / -1 / 4; }
+    .interactive .helix {
+      display: block;
+      grid-area: 1 / 2 / -1 / 3;
+      width: 100%;
+      height: 94%;
+      fill: none;
+      stroke: var(--ink);
+      opacity: .58;
+    }
+    .helix path { vector-effect: non-scaling-stroke; stroke-width: 2.5; }
+    .helix .helix-rungs { stroke-opacity: .3; stroke-width: 1.5; }
+    .helix-accent { stroke: var(--flow-accent); }
+  }
+  @media (min-width: 768px) and (max-width: 940px) {
+    .interactive .flow-copy { --title-icon: 40px; gap: 10px; padding: 12px 30px 12px 10px; }
+    .interactive .step-picker { padding-right: 6px; }
+    h3 { font-size: 20px; }
+  }
+  @media (max-width: 767px) {
+    h2 { font-size: clamp(25px, 7.3vw, 32px); padding: 20px 0 12px; }
+    h2:lang(pt) { font-size: clamp(21px, 6.25vw, 32px); }
+    #steps {
+      display: flex;
+      scroll-snap-type: x mandatory;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .flow {
+      flex: 0 0 100%;
+      min-width: 0;
+      grid-template-rows: 1fr auto;
+      align-items: center;
+      padding-block: 0 16px;
+      gap: 12px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .flow-copy { --title-icon: 42px; max-width: 40ch; }
+    h3 { font-size: 22px; }
+    p { line-height: 1.4; text-wrap: balance; }
+    .screen { width: min(100%, clamp(240px, 46svh - 126px, 300px)); }
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      font: 600 15px var(--font-mono);
+    }
+    .slide-controls button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 2px 2px var(--offset);
+    }
+    .slide-controls button:active { transform: translate(2px,2px); box-shadow: none; }
+  }
 </style>

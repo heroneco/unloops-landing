@@ -14,3 +14,5 @@ The walkthroughs follow the same example in English, Polish, European Portuguese
 Use fresh browser contexts with localized sample data. Block external requests and app API routes and clear focus before capture. The slip form uses a wider viewport to keep the selected next step visible above the action bar.
 
 Save each phone screen as a lossless 800 × 1422 WebP. English dark files go in `public/videos/` and English light files in `public/videos/light/`. Other languages use `public/videos/{pl,pt,tr}/{light,dark}/`.
+
+The phone frame uses the same aspect ratio on every slide. `HabitScreenshot.astro` reuses the first capture’s Back button for each language and theme. Keep the top-left 32% of the width and 9.7% of the height clear of other content when recapturing. Check this area against the longest translated button and the top of the slip form.

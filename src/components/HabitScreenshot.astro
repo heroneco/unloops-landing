@@ -11,20 +11,26 @@ interface Props {
 
 const { file, lightFolder, darkFolder } = Astro.props
 
-function screenshotUrl(folder: string) {
-  const pathname = folder + '/' + file + '.webp'
+function screenshotUrl(folder: string, screen = file) {
+  const pathname = folder + '/' + screen + '.webp'
   const screenshot = readFileSync(join(process.cwd(), 'public', pathname))
   const revision = createHash('sha256').update(screenshot).digest('hex').slice(0, 12)
   return pathname + '?v=' + revision
 }
 
-const light = screenshotUrl(lightFolder)
-const dark = screenshotUrl(darkFolder)
+const screens: Props['file'][] = [file]
+if (file !== 'break-a-habit') screens.push('break-a-habit')
 ---
 
 <figure class="habit-screenshot device-shell" data-habit-screenshot={file}>
-  <img class="device-screen" src={light} data-light-src={light} data-dark-src={dark}
-    width="800" height="1422" alt="" loading="lazy" decoding="async" />
+  <div class="device-screen">
+    {screens.map(screen => {
+      const light = screenshotUrl(lightFolder, screen)
+      const dark = screenshotUrl(darkFolder, screen)
+      return <img class:list={{ 'shared-back': screen !== file }} src={light} data-light-src={light} data-dark-src={dark}
+        width="800" height="1422" alt="" loading="lazy" decoding="async" />
+    })}
+  </div>
 </figure>
 
 <script>
@@ -44,5 +50,8 @@ const dark = screenshotUrl(darkFolder)
 
 <style>
   .habit-screenshot { width: min(100%, 320px); margin-inline: auto; align-self: start; }
-  img { display: block; width: 100%; height: auto; }
+  .device-screen { position: relative; aspect-ratio: 800 / 1422; }
+  img { display: block; width: 100%; height: 100%; }
+  /* Reuse the first screen's localized Back button. The rest of the header stays native. */
+  .shared-back { position: absolute; inset: 0; clip-path: inset(0 68% 90.3% 0); pointer-events: none; }
 </style>

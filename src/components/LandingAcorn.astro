@@ -1,7 +1,7 @@
 ---
 const badges = {
   'break-a-habit': { fill: '#e1cafa', ink: '#533566', tilt: -10 },
-  'build-a-habit': { fill: '#177653', ink: '#103e30', tilt: -19 },
+  'build-a-habit': { fill: '#a5e1b4', ink: '#144c34', tilt: -19 },
   'take-a-pause': { fill: '#b7e3ff', ink: '#224866', tilt: -25 },
   'log-a-slip': { fill: '#ffcc70', ink: '#603619', tilt: 14 },
   support: { fill: '#ffb9b2', ink: '#792d3c', tilt: -16 },
@@ -19,11 +19,9 @@ const building = variant === 'build-a-habit'
 const breaking = variant === 'break-a-habit'
 const badge = plain ? null : badges[variant]
 const position = resting ? 'translate(75 75)' : 'translate(83 81)'
-const outline = breaking
-  ? 'M0-21Q8-15 19-14V-2Q19 12 0 20Q-19 12-19-2v-12Q-8-15 0-21Z'
-  : variant === 'support'
-    ? 'M0 19L-17 2C-30-13-11-27 0-14C11-27 30-13 17 2Z'
-    : 'M0-19a19 19 0 1 1 0 38 19 19 0 1 1 0-38Z'
+const outline = building
+  ? 'M-19 10Q-18-3-13-16L-9-21Q-7-23-4-22L2-19Q4-18 3-15L1-10Q0-8-3-9L-6-10L-5 2Q2-6 10-3Q21 0 20 11Q12 20-2 19Q-12 19-18 15Q-20 14-19 10Z'
+  : 'M0-19a19 19 0 1 1 0 38 19 19 0 1 1 0-38Z'
 ---
 
 <svg
@@ -66,7 +64,9 @@ const outline = breaking
     <g transform={position} stroke-width="3">
       <path d={outline} fill={badge.fill} stroke="#fff6e8" stroke-width="8" />
       <path d={outline} stroke={badge.ink} />
-      {(breaking || building) && <path d="m-10 0 7 7L10-7" stroke={building ? '#fff9e8' : badge.ink} stroke-width="5.6" />}
+      {breaking && <path d="M-10-5H10L5-10M10-5L5 0M10 5H-10L-5 10M-10 5L-5 0" stroke={badge.ink} stroke-width="4" />}
+      {building && <path d="M-5 2L-8 7Q-2 3 4 7" stroke={badge.ink} stroke-width="3.5" />}
+      {variant === 'support' && <path d="M0-11V0L8 5" stroke={badge.ink} stroke-width="4.3" />}
       {resting && <path d="M-6-8V8M6-8V8" stroke={badge.ink} stroke-width="6.5" />}
       {slip && (
         <g>

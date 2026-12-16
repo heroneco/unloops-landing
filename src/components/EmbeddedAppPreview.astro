@@ -1,4 +1,5 @@
 ---
+import LandingAcorn from "./LandingAcorn.astro"
 import { previewCopy } from '../lib/preview-copy'
 import type { PreviewLanguage } from '../lib/preview-protocol'
 
@@ -21,9 +22,9 @@ const copy = previewCopy[language]
       <p>{copy.loading}</p>
     </div>
   </div>
-  <section class="preview-lock" data-preview-lock role="dialog" aria-labelledby="preview-lock-title" aria-describedby="preview-lock-description" hidden>
+  <section class="preview-lock" data-preview-lock role="region" aria-labelledby="preview-lock-title" aria-describedby="preview-lock-description" hidden>
     <div class="preview-lock-card">
-      <span class="lock-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" /></svg></span>
+      <div class="demo-icon"><LandingAcorn variant="comparison" /></div>
       <h3 id="preview-lock-title" tabindex="-1">{copy.title}</h3>
       <p id="preview-lock-description">{copy.description}</p>
       <a href="https://app.unloops.org/" class="preview-open" target="_blank" rel="noopener noreferrer" title={copy.newTab}>{copy.open}</a>
@@ -146,20 +147,33 @@ const copy = previewCopy[language]
     const theme = (event as CustomEvent<{ theme?: unknown }>).detail?.theme
     if (isPreviewTheme(theme)) sendTheme(theme)
   })
-  function syncPreviewViewport() {
-    if (desktopViewport.matches) {
-      if (frame.getAttribute('src') === 'about:blank') loadPreview()
-      return
+  const home = preview.parentElement!
+  const dialog = document.querySelector<HTMLDialogElement>('[data-demo-dialog]')!
+  const trigger = document.querySelector<HTMLButtonElement>('[data-demo-trigger]')!
+  // A moveBefore relocation keeps the live iframe intact in supporting browsers.
+  // Never move it during a modal session, including on phone rotation.
+  function present(container: HTMLElement, description: string) {
+    if (preview.parentElement !== container) {
+      if (typeof container.moveBefore === 'function') container.moveBefore(preview, null)
+      else {
+        container.append(preview)
+        session = ''
+      }
     }
-    clearTimeout(timeout)
-    session = ''
-    appOrigin = ''
-    frame.inert = true
-    frame.setAttribute('aria-hidden', 'true')
-    frame.setAttribute('tabindex', '-1')
-    frame.src = 'about:blank'
-    status.textContent = ''
+    frame.setAttribute('aria-describedby', description)
+    if (!session) loadPreview()
   }
+
+  trigger.hidden = false
+  trigger.addEventListener('click', () => {
+    dialog.showModal()
+    present(dialog, 'demo-notice')
+  })
+  function syncPreviewViewport() {
+    if (dialog.open || !desktopViewport.matches) return
+    present(home, 'live-preview-caption')
+  }
+  dialog.addEventListener('close', syncPreviewViewport)
   desktopViewport.addEventListener('change', syncPreviewViewport)
   syncPreviewViewport()
 </script>
@@ -181,10 +195,9 @@ const copy = previewCopy[language]
   .loading-panels span:last-child { height: 48px; opacity: .6; }
   .preview-loading p { margin-top: 26px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
   [data-state="locked"] .app-iframe, [data-state="unavailable"] .app-iframe { filter: blur(3px); pointer-events: none; }
-  .preview-lock { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 17px; background: var(--overlay); animation: preview-reveal 160ms ease-out; }
-  .preview-lock-card { width: 100%; padding: 24px 18px; color: var(--ink); background: var(--surface); border: 2px solid var(--accent); border-radius: 7px; box-shadow: 4px 4px 0 var(--offset); text-align: center; }
-  .lock-icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 17px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); background: var(--subtle); }
-  .lock-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .preview-lock { overflow-y: auto; position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 17px; background: var(--overlay); animation: preview-reveal 160ms ease-out; }
+  .preview-lock-card { align-self: safe center; width: 100%; padding: 24px 18px; color: var(--ink); background: var(--surface); border: 2px solid var(--accent); border-radius: 7px; box-shadow: 4px 4px 0 var(--offset); text-align: center; }
+  .demo-icon { display: flex; justify-content: center; margin-bottom: 16px; }
   .preview-lock h3 { font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -.7px; overflow-wrap: anywhere; }
   .preview-lock p { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
   .preview-open, .preview-restart { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 10px 12px; border: 2px solid var(--accent); border-radius: 4px; box-shadow: 3px 3px 0 var(--offset); font-size: 13px; font-weight: 750; line-height: 1.5; text-align: center; }
