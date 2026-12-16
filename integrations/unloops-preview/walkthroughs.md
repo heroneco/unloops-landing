@@ -1,6 +1,6 @@
 # Landing walkthroughs
 
-Each desktop walkthrough shows one real app screen in the page's language and theme. The screenshots and interactive hero use [Unloops d4c2240](https://github.com/heroneco/unloop/commit/d4c22400f4e8be9b5ce09262f853d76fc538db06). The hero starts empty so visitors can choose a first habit.
+Each desktop walkthrough shows one real app screen in the page's language and theme. The screenshots and interactive hero use [Unloops 0f29abd](https://github.com/heroneco/unloop/commit/0f29abd1468bc2c631b7ca4c48e368da4db5abda). The hero starts empty so visitors can choose a first habit.
 
 The walkthroughs follow the same example in English, Polish, European Portuguese and Turkish. Someone who uses their phone in bed tries reading two pages before sleep.
 

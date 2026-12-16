@@ -124,7 +124,7 @@ const en = {
   },
 } as const
 
-type Translated<T> = T extends string ? string : { [Key in keyof T]: Translated<T[Key]> }
+type Translated<T> = T extends string ? string : { [Key in keyof T]: Key extends 'icon' ? T[Key] : Translated<T[Key]> }
 
 export type LandingCopy = Translated<typeof en>
 
@@ -523,12 +523,23 @@ export interface CollaborationCopy {
   roles: readonly { title: string; description: string }[]
 }
 
-export const collaborationCopy: Partial<Record<LandingLanguage, CollaborationCopy>> = {
+export const collaborationCopy: Record<LandingLanguage, CollaborationCopy> = {
+  'pt-PT': {
+    title: 'Colabora connosco',
+    intro: 'Se quiseres contribuir para o projeto, escreve à',
+    contactName: 'Martyna',
+    rolesTitle: 'Com quem gostaríamos de trabalhar',
+    roles: [
+      { title: 'Programadores', description: 'Ajuda-nos a criar novas funcionalidades e a melhorar as que já existem.' },
+      { title: 'Investigadores e docentes', description: 'Ajuda-nos a perceber quando é que as pessoas recorrem ao Unloops e se a app as ajuda a mudar de hábitos.' },
+      { title: 'Profissionais de saúde', description: 'Se acompanhas pessoas que querem mudar de hábitos, conta-nos o que mudarias no Unloops para lhes ser mais útil.' },
+    ],
+  },
   tr: {
     title: 'Birlikte çalışalım',
     intro: 'Projeye katkıda bulunmak istersen',
     contactName: 'Martyna’ya',
-    introSuffix: 'yaz. 🐽',
+    introSuffix: 'yaz.',
     rolesTitle: 'Kimlerle çalışmak istiyoruz?',
     roles: [
       { title: 'Yazılım geliştiriciler', description: 'Yeni özellikler geliştirmemize ve mevcut özellikleri iyileştirmemize yardımcı olabilirsin.' },
@@ -540,7 +551,6 @@ export const collaborationCopy: Partial<Record<LandingLanguage, CollaborationCop
     title: 'Collaborate with us',
     intro: "If you'd like to work on such a project -> ping",
     contactName: 'Martyna',
-    introSuffix: '🐽',
     rolesTitle: 'Who we’d like to work with',
     roles: [
       { title: 'Devs', description: 'Build new features and improve the ones already existing.' },
@@ -552,7 +562,6 @@ export const collaborationCopy: Partial<Record<LandingLanguage, CollaborationCop
     title: 'Współpracuj z nami',
     intro: 'Jeśli interesowałby Cię taki projekt, napisz do',
     contactName: 'Martyny',
-    introSuffix: '🐽',
     rolesTitle: 'Z kim chcielibyśmy współpracować?',
     roles: [
       { title: 'Programiści', description: 'Twórz nowe funkcje i ulepszaj te, które już są w aplikacji.' },

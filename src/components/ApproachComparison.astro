@@ -1,4 +1,5 @@
 ---
+import LandingAcorn from './LandingAcorn.astro'
 import type { LandingCopy, LandingLanguage } from '../lib/landing-copy'
 
 interface Props {
@@ -23,12 +24,39 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
   </div>
   <div class="comparison-grid grid md:grid-cols-2">
     <article class:list={['comparison-card traditional-card', cardClasses]}>
-      <div class="comparison-card-heading"><span class="card-icon muted"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M8 12h8" /></svg></span><div><p class="mini-label">{copy.traditionalLabel}</p><h3>{copy.traditionalTitle}</h3></div><span class="model-tag">{copy.traditionalTag}</span></div>
+      <div class="comparison-card-heading">
+        <span class="card-icon muted" aria-hidden="true">
+          <svg class="streak-calendar" viewBox="0 0 32 32" focusable="false">
+            <rect x="2.5" y="5" width="27" height="24" rx="4" />
+            <path d="M9 2v6m14-6v6M3 11h26" />
+            <g fill="currentColor" stroke="none">
+              <circle cx="9" cy="16.5" r="2" />
+              <circle cx="16" cy="16.5" r="2" />
+              <circle cx="23" cy="16.5" r="2" />
+              <circle cx="9" cy="23.5" r="2" />
+              <circle cx="16" cy="23.5" r="2" />
+            </g>
+            <path d="m21 21.5 4 4m0-4-4 4" />
+          </svg>
+        </span>
+        <div>
+          <p class="mini-label">{copy.traditionalLabel}</p>
+          <h3>{copy.traditionalTitle}</h3>
+        </div>
+        <span class="model-tag">{copy.traditionalTag}</span>
+      </div>
       <ul>{traditional.map((item) => <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M8 12h8" /></svg><span>{item}</span></li>)}</ul>
       <div class="streak-example" aria-hidden="true"><div class="streak-days"><i></i><i></i><i></i><i></i><i></i><i></i><span>0</span></div><p>{copy.traditionalFootnote}</p></div>
     </article>
     <article class:list={['comparison-card unloops-card', cardClasses]}>
-      <div class="comparison-card-heading"><span class="card-icon"><img src="/logos/unloops-oo.svg" width="234" height="119" alt="" class="dark:brightness-0 dark:invert" /></span><div><p class="mini-label">{copy.unloopsLabel}</p><h3>{copy.unloopsTitle}</h3></div><span class="model-tag amber-tag">{copy.unloopsTag}</span></div>
+      <div class="comparison-card-heading">
+        <LandingAcorn variant="comparison" />
+        <div>
+          <p class="mini-label">{copy.unloopsLabel}</p>
+          <h3>{copy.unloopsTitle}</h3>
+        </div>
+        <span class="model-tag amber-tag">{copy.unloopsTag}</span>
+      </div>
       <ul>{unloops.map((item) => <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="m8 12 3 3 5-6" /></svg><span>{item}</span></li>)}</ul>
       <div class="progress-example" aria-hidden="true"><div class="progress-days"><i></i><i></i><i></i><span>Ⅱ</span><i></i><i></i><i></i><svg><use href="#icon-arrow" /></svg></div><p>{copy.unloopsFootnote}</p></div>
     </article>
@@ -48,8 +76,7 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
   .comparison-card { --panel-padding: 27px; display: flex; flex-direction: column; border-radius: 7px; padding: 28px var(--panel-padding) 0; overflow: hidden; }
   .comparison-card-heading { display: flex; align-items: center; gap: 12px; }
   .card-icon { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 5px; background: var(--subtle); color: var(--accent); border: 2px solid var(--line); }
-  .card-icon > img { width: 36px; height: auto; }
-  .card-icon svg { width: 28px; height: 28px; }
+  .streak-calendar { width: 34px; height: 34px; }
   .card-icon.muted { color: var(--muted); background: var(--tint); }
   .mini-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.1px; color: var(--muted); font-weight: 600; }
   .comparison-card h3 { font-size: 18px; font-weight: 750; letter-spacing: -.5px; margin-top: 4px; }
@@ -58,7 +85,6 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
   .comparison-card ul { display: grid; flex: 1; align-content: start; gap: 20px; list-style: none; margin-top: 28px; padding: 0; }
   .comparison-card li { display: flex; gap: 11px; font-size: 16px; line-height: 1.8; color: var(--muted); }
   .comparison-card li > svg { width: 28px; height: 28px; flex-shrink: 0; margin-top: 1px; }
-  .unloops-card .card-icon { color: var(--info); background: var(--info-soft); border-color: var(--info-border); }
   .unloops-card li > svg { color: var(--info); }
   .unloops-card .mini-label { color: var(--info); }
   .streak-example, .progress-example { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--soft-line); margin-top: 27px; padding-block: 20px; }

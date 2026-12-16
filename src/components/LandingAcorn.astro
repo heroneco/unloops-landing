@@ -1,0 +1,85 @@
+---
+const badges = {
+  'break-a-habit': { fill: '#e1cafa', ink: '#533566', tilt: -10 },
+  'build-a-habit': { fill: '#177653', ink: '#103e30', tilt: -19 },
+  'take-a-pause': { fill: '#b7e3ff', ink: '#224866', tilt: -25 },
+  'log-a-slip': { fill: '#ffcc70', ink: '#603619', tilt: 14 },
+  support: { fill: '#ffb9b2', ink: '#792d3c', tilt: -16 },
+}
+
+interface Props {
+  variant: 'contact' | 'comparison' | keyof typeof badges
+}
+
+const { variant } = Astro.props
+const resting = variant === 'take-a-pause'
+const slip = variant === 'log-a-slip'
+const plain = variant === 'contact' || variant === 'comparison'
+const building = variant === 'build-a-habit'
+const breaking = variant === 'break-a-habit'
+const badge = plain ? null : badges[variant]
+const position = resting ? 'translate(75 75)' : 'translate(83 81)'
+const outline = breaking
+  ? 'M0-21Q8-15 19-14V-2Q19 12 0 20Q-19 12-19-2v-12Q-8-15 0-21Z'
+  : variant === 'support'
+    ? 'M0 19L-17 2C-30-13-11-27 0-14C11-27 30-13 17 2Z'
+    : 'M0-19a19 19 0 1 1 0 38 19 19 0 1 1 0-38Z'
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  data-acorn={variant}
+  viewBox={plain ? '0 0 80 96' : '0 0 100 100'}
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {/* Reuse the production app's sticker and logo lenses at their original proportions. */}
+  <g transform={`rotate(${badge?.tilt ?? -10} 40 48)`}>
+    <svg x="4" y="4" width="72" height="88.8" viewBox="0 0 60 74" stroke="none">
+      <image href="/unloops-preview/images/acorn.svg" width="60" height="74" />
+      {resting ? (
+        <path transform="rotate(14 27 45)" d="M15 44q4 6 8 0m8 0q4 6 8 0" stroke="#3b211e" stroke-width="2.7" />
+      ) : (
+        <g transform="rotate(14 29 42)">
+          <circle cx="17.8" cy="42" r="8.6" fill="#ffefce" />
+          <circle cx="40.2" cy="42" r="8.6" fill="#ffefce" />
+          <path d="M27 42q2-3 4 0M9 41l-3-1m43 1 3-1" stroke="#0f172b" stroke-width="2.6" />
+          <image href="/unloops-preview/official-logo-short-light.svg" x="5" y="28.25" width="48" height="27.75" />
+        </g>
+      )}
+    </svg>
+  </g>
+  {variant === 'comparison' && (
+    <g stroke="#203f2c" stroke-width="2.3">
+      <path d="M41 10Q41 3 48-3" stroke="#fff6e8" stroke-width="6" />
+      <path d="M41 10Q41 3 48-3" stroke-width="3" />
+      <path d="M46 0C45-11 55-17 73-16C69-1 59 5 46 0Z" fill="#85cb8d" />
+      <path d="M44 2Q49-4 61-9" />
+      <path d="M42 3C32 5 25-2 24-11Q43-11 42 3Z" fill="#b9dd83" />
+    </g>
+  )}
+  {slip && <path d="m8 16 9 6m5-16 5 10" stroke="var(--strand-front)" stroke-width="4" />}
+  {building && <path d="m71 14 4-9m4 18 10-5" stroke="var(--positive)" stroke-width="4" />}
+  {badge && (
+    <g transform={position} stroke-width="3">
+      <path d={outline} fill={badge.fill} stroke="#fff6e8" stroke-width="8" />
+      <path d={outline} stroke={badge.ink} />
+      {(breaking || building) && <path d="m-10 0 7 7L10-7" stroke={building ? '#fff9e8' : badge.ink} stroke-width="5.6" />}
+      {resting && <path d="M-6-8V8M6-8V8" stroke={badge.ink} stroke-width="6.5" />}
+      {slip && (
+        <g>
+          <path d="M0-11V1" stroke="#482719" stroke-width="5.5" />
+          <circle cy="10" r="3" fill="#482719" />
+        </g>
+      )}
+    </g>
+  )}
+</svg>
+
+<style>
+  svg[data-acorn] { flex: none; overflow: visible; width: var(--title-icon); height: var(--title-icon); }
+  svg[data-acorn="comparison"] { width: 48px; height: 48px; }
+  svg[data-acorn="contact"] { display: inline-block; vertical-align: middle; margin-left: .3em; width: 1.82em; height: 2.184em; }
+</style>

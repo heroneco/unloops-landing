@@ -1,4 +1,5 @@
 ---
+import LandingAcorn from './LandingAcorn.astro'
 import type { CollaborationCopy } from '../lib/landing-copy'
 
 interface Props {
@@ -13,7 +14,7 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
 <div class="collaboration-layout">
   <header class="collaboration-intro">
     <h2 id="collaboration-title">{copy.title}</h2>
-    <p>{copy.intro} <a class="collaboration-link" href={linkedInProfile} target="_blank" rel="noopener noreferrer" title={newTab}>{copy.contactName}</a>{copy.introSuffix && ' ' + copy.introSuffix}</p>
+    <p>{copy.intro} <span class="contact"><a class="collaboration-link" href={linkedInProfile} target="_blank" rel="noopener noreferrer" title={newTab}>{copy.contactName}</a>{copy.introSuffix && ' ' + copy.introSuffix}<LandingAcorn variant="contact" /></span></p>
   </header>
 
   <div class="collaboration-roles">
@@ -36,7 +37,7 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
   }
 
   .collaboration-intro {
-    max-width: 52ch;
+    max-width: 70ch;
     margin-inline: auto;
     text-align: center;
   }
@@ -50,15 +51,7 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
 
   p { color: var(--muted); line-height: 1.7; }
   .collaboration-intro p { margin-top: 16px; font-size: 17px; }
-  .collaboration-intro:lang(en) {
-    width: min(100%, 70ch);
-    max-width: none;
-    container-type: inline-size;
-  }
-  .collaboration-intro:lang(en) p {
-    font-size: clamp(10px, 3.55cqw, 17px);
-    white-space: nowrap;
-  }
+  .contact { white-space: nowrap; }
   h3 { margin-bottom: 14px; font-size: 16px; font-weight: 750; }
 
   .collaboration-roles ul {

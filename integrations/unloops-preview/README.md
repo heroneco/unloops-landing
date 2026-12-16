@@ -1,6 +1,6 @@
 # Real Unloops application preview
 
-The landing page embeds a packaged build of the real Unloops application. Its source is [heroneco/unloop](https://github.com/heroneco/unloop) at repository commit `d4c22400f4e8be9b5ce09262f853d76fc538db06`.
+The landing page embeds a packaged build of the real Unloops application. Its source is [heroneco/unloop](https://github.com/heroneco/unloop) at repository commit `0f29abd1468bc2c631b7ca4c48e368da4db5abda`.
 
 `preview-mode.patch` preserves the minimal runtime changes needed to constrain that application inside the landing-page iframe. The original React components, route screens, CSS, fonts, images, and form interactions are reused. There is no replacement application UI or screenshot sequence.
 

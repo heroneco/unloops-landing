@@ -1,4 +1,5 @@
 ---
+import LandingAcorn from './LandingAcorn.astro'
 import Layout from '../layouts/Layout.astro'
 import AiResources from './AiResources.astro'
 import ApproachComparison from './ApproachComparison.astro'
@@ -96,22 +97,14 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
         <div class:list={['audience-grid', { 'audience-grid-with-access': audienceAccess }]}>
           <div class:list={['audience-card', cardClasses]}>
             <h3>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />
-                <path d="m18 15 4-4" />
-                <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" />
-              </svg>
+              <LandingAcorn variant="break-a-habit" />
               {copy.audience.reduceTitle}
             </h3>
             <p>{copy.audience.reduce}</p>
           </div>
           <div class:list={['audience-card', 'audience-card-build', cardClasses]}>
             <h3>
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" />
-                <path d="M15 14a5 5 0 0 0-7.584 2" />
-                <path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" />
-              </svg>
+              <LandingAcorn variant="build-a-habit" />
               {copy.audience.buildTitle}
             </h3>
             <p>{copy.audience.build}</p>
@@ -119,9 +112,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
           {audienceAccess && (
             <div class:list={['audience-card', 'audience-card-access', cardClasses]}>
               <h3>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z" />
-                </svg>
+                <LandingAcorn variant="support" />
                 {audienceAccess.title}
               </h3>
               <p>{audienceAccess.description}</p>
@@ -133,16 +124,28 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     </section>
 
     <section id="privacy" class="section-divider" aria-labelledby="privacy-title"><div class="privacy-section wrap section">
-      <div class="privacy-heading"><div><p class="kicker">{copy.privacy.kicker}</p><h2 id="privacy-title">{copy.privacy.heading[0]}<br />{copy.privacy.heading[1]}</h2><p class="section-intro">{copy.privacy.intro}</p><div class="privacy-stamp"><svg aria-hidden="true"><use href="#icon-lock" /></svg><span>{copy.privacy.stamp}</span></div></div><div class="privacy-features">{privacy.map((feature) => <article class:list={['privacy-card', cardClasses]}><span class="privacy-icon"><svg aria-hidden="true"><use href={`#icon-${feature.icon}`} /></svg></span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>)}</div></div>
+      <div class="privacy-heading"><div><p class="kicker">{copy.privacy.kicker}</p><h2 id="privacy-title">{copy.privacy.heading.join(' ')}</h2><p class="section-intro">{copy.privacy.intro}</p><div class="privacy-stamp"><svg aria-hidden="true"><use href="#icon-lock" /></svg><span>{copy.privacy.stamp}</span></div></div>
+        <div class="privacy-features">
+          {privacy.map(feature => (
+            <article class:list={['privacy-card', cardClasses]}>
+              <svg class="privacy-icon" data-icon={feature.icon} aria-hidden="true" viewBox="0 0 24 24">
+                <use href={`#icon-${feature.icon}`} />
+              </svg>
+              <div>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </div></section>
 
-    {collaboration && (
-      <section id="collaborate" class="section-divider" aria-labelledby="collaboration-title">
-        <div class="section wrap">
-          <CollaborationSection copy={collaboration} newTab={copy.a11y.newTab} />
-        </div>
-      </section>
-    )}
+    <section id="collaborate" class="section-divider" aria-labelledby="collaboration-title">
+      <div class="section wrap">
+        <CollaborationSection copy={collaboration} newTab={copy.a11y.newTab} />
+      </div>
+    </section>
 
     <section class="section-divider" aria-labelledby="closing-title"><div class="closing-section wrap"><div><h2 id="closing-title">{copy.closing.heading[0]}{copy.closing.heading[1] && <><br />{copy.closing.heading[1]}</>}</h2></div><div><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button', pressClasses]}>{copy.closing.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><p>{copy.closing.reassurance}</p><MobileIllustration artwork="bird-post" /></div></div></section>
   </main>
@@ -248,26 +251,39 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .centered-heading { text-align: center; }
   .centered-heading > p:last-child { max-width: 58ch; margin: 16px auto 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
   .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 32px; }
-  .audience-card { border-radius: 6px; padding: 24px; }
-  .audience-card h3 { display: flex; align-items: center; gap: 10px; color: var(--info); font-size: 19px; font-weight: 800; }
+  .audience-card { border-radius: 6px; padding: 24px; text-align: center; }
+  .audience-card h3 { --title-icon: 65.52px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: light-dark(#533566, #e1cafa); font-size: 19px; font-weight: 800; }
   .audience-card-build h3 { color: var(--positive); }
   .audience-card-access { grid-column: 1 / -1; }
-  .audience-card-access h3 { color: var(--ink); }
+  .audience-card-access h3 { color: light-dark(#792d3c, #ffb9b2); }
   @media (min-width: 1001px) {
     .audience-grid-with-access { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .audience-card-access { grid-column: auto; }
   }
   .audience-card p { margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.8; }
-  .audience-closing { margin-top: 24px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+  .audience-closing { margin-top: 24px; text-align: center; color: var(--muted); font-size: 16px; line-height: 1.8; }
   .privacy-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .privacy-heading > div:first-child { container-type: inline-size; }
+  .privacy-heading h2 { font-size: clamp(22px, 8.5cqw, 40px); letter-spacing: -.04em; }
+  .privacy-heading h2:lang(pt) { font-size: clamp(20px, 7cqw, 40px); }
   .privacy-heading .section-intro { max-width: 450px; margin-top: 23px; }
   .privacy-stamp { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: var(--positive); }
   .privacy-stamp svg { width: 24px; height: 24px; }
   .privacy-stamp span { font-size: 12px; font-family: var(--font-mono); letter-spacing: .8px; font-weight: 600; }
   .privacy-features { display: grid; gap: 16px; }
   .privacy-card { display: flex; gap: 16px; align-items: flex-start; border-radius: 5px; padding: 20px; }
-  .privacy-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--positive-border); background: var(--positive-soft); color: var(--positive); }
-  .privacy-icon svg { width: 26px; height: 26px; }
+  .privacy-icon {
+    width: 44px;
+    height: 44px;
+    padding: 7px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    outline: 2px solid #fff6e8;
+    stroke-width: 2.2;
+  }
+  .privacy-icon[data-icon="device"] { background: #a5dedb; color: #154949; }
+  .privacy-icon[data-icon="eye"] { background: #b7e3ff; color: #224866; }
+  .privacy-icon[data-icon="code"] { background: #b4eac5; color: #164938; }
   .privacy-card h3 { font-size: 18px; font-weight: 750; margin-bottom: 6px; }
   .privacy-card p { font-size: 16px; line-height: 1.9; color: var(--muted); }
   .closing-section { display: flex; align-items: center; justify-content: space-between; gap: 35px; padding-block: 60px; }

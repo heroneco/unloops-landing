@@ -26,7 +26,7 @@ index 7aac7e0..d4169d1 100644
    const optionalImpact = step === "frequency" || step === "money" || step === "time";
    const progress = `${t("habits.quick.step")} ${stepIndex + 1} ${t("habits.quick.of")} ${total}`;
 diff --git a/src/components/habit/HabitForm.tsx b/src/components/habit/HabitForm.tsx
-index 82c311d..38bc25f 100644
+index 15a806d..c5cfbe5 100644
 --- a/src/components/habit/HabitForm.tsx
 +++ b/src/components/habit/HabitForm.tsx
 @@ -1,3 +1,4 @@
@@ -34,16 +34,16 @@ index 82c311d..38bc25f 100644
  import { stripSubtitlePeriod } from "@/lib/utils";
  import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
  import { Link, useNavigate } from "@tanstack/react-router";
-@@ -250,7 +251,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+@@ -236,7 +237,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+   const planDurationInvalid = foodSupport && !isValidFoodSupportPlanDays(planDuration);
    const supportActions = foodSupport ? getFoodSupportActions(replacementActions) : replacementActions;
    const suggestedIcon = getSuggestedHabitIconValue({ type, name, identityLabel });
-   const displayedIcon = iconSource === "system" ? suggestedIcon : icon;
 -  const onSubmit = withRepositoryAction(async (e: React.FormEvent) => {
 +  const onSubmit = guardPreviewHabitSave(withRepositoryAction(async (e: React.FormEvent) => {
      e.preventDefault();
      if (!name.trim() || planDurationInvalid) return;
      const startDateIso = habitStartDateToIso(startDate);
-@@ -293,7 +294,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
+@@ -280,7 +281,7 @@ function HabitCreateForm({ defaultType = "bad", onSaved, onCancel, responsePlanV
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
@@ -52,7 +52,7 @@ index 82c311d..38bc25f 100644
    function cancel() {
      if (onCancel) {
        onCancel();
-@@ -477,7 +478,7 @@ function HabitEditForm({
+@@ -464,7 +465,7 @@ function HabitEditForm({
      trackingMethod === "occurrence" &&
      frequencyGoalEnabled &&
      (!Number.isFinite(numericFrequencyGoalTarget) || numericFrequencyGoalTarget < 1);
@@ -61,7 +61,7 @@ index 82c311d..38bc25f 100644
      e.preventDefault();
      if (!name.trim()) return;
      const previousStartDate = initial.startDateLocal || toLocalDateValue(initial.startDate);
-@@ -549,7 +550,7 @@ function HabitEditForm({
+@@ -537,7 +538,7 @@ function HabitEditForm({
        }
        navigate({ to: "/habits", search: { type: saved.type ?? type } });
      }
