@@ -7,9 +7,11 @@ interface Props {
   file: 'break-a-habit' | 'take-a-pause' | 'log-a-slip' | 'build-a-habit'
   lightFolder: string
   darkFolder: string
+  title: string
+  enlarge: string
 }
 
-const { file, lightFolder, darkFolder } = Astro.props
+const { file, lightFolder, darkFolder, title, enlarge } = Astro.props
 
 function screenshotUrl(folder: string, screen = file) {
   const pathname = folder + '/' + screen + '.webp'
@@ -31,6 +33,12 @@ if (file !== 'break-a-habit') screens.push('break-a-habit')
         width="800" height="1422" alt="" loading="lazy" decoding="async" />
     })}
   </div>
+  <button type="button" class="zoom" hidden aria-label={enlarge + ', ' + title} aria-haspopup="dialog">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="7" />
+      <path d="M15 15l6 6M7 10h6m-3-3v6" />
+    </svg>
+  </button>
 </figure>
 
 <script>
@@ -44,6 +52,25 @@ if (file !== 'break-a-habit') screens.push('break-a-habit')
     }
   }
 
+  const viewer = document.querySelector<HTMLDialogElement>('#screen-viewer')!
+  const imageSlot = viewer.querySelector('[data-image]')!
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-habit-screenshot]')) {
+    const zoom = figure.querySelector('button')!
+    zoom.hidden = false
+    zoom.addEventListener('click', () => {
+      const title = figure.closest('.flow')!.querySelector('h3')!
+      viewer.querySelector('[data-title]')!.textContent = title.textContent
+      // Keep the localized back button and the current theme in the enlarged view.
+      imageSlot.replaceChildren(figure.querySelector('.device-screen')!.cloneNode(true))
+      viewer.showModal()
+      viewer.scrollTop = 0
+    })
+  }
+  viewer.addEventListener('close', () => imageSlot.replaceChildren())
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close()
+  })
+
   updateTheme()
   window.addEventListener('unloops:theme-change', updateTheme)
 </script>
@@ -54,4 +81,26 @@ if (file !== 'break-a-habit') screens.push('break-a-habit')
   img { display: block; width: 100%; height: 100%; }
   /* Reuse the first screen's localized Back button. The rest of the header stays native. */
   .shared-back { position: absolute; inset: 0; clip-path: inset(0 68% 90.3% 0); pointer-events: none; }
+  .zoom { position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; }
+  .zoom svg {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 6px);
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .zoom:hover svg, .zoom:focus-visible svg { background: var(--info-soft); }
+  @media (max-width: 767px) {
+    .habit-screenshot { width: 100%; }
+  }
+  :global(#screen-viewer) .device-screen { border-radius: 0; }
 </style>

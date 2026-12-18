@@ -133,8 +133,8 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
   .comparison-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
   h2 { margin-top: 16px; font-size: clamp(32px, 4vw, 40px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
   .comparison svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .section-intro { color: var(--muted); font-size: 16px; line-height: 1.9; }
-  .comparison-heading .section-intro { max-width: 405px; }
+  .section-intro { color: var(--muted); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+  .comparison-heading .section-intro { max-width: 460px; }
   .comparison-emphasis { color: var(--positive); }
   .comparison-grid { gap: 25px; margin-top: 30px; }
   .comparison-card { --panel-padding: 27px; display: flex; flex-direction: column; border-radius: 7px; padding: 28px var(--panel-padding) 0; overflow: hidden; }
@@ -166,6 +166,7 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
   @media (max-width: 767px) {
     .comparison { padding-block: 42px; }
     .comparison-heading { display: block; container-type: inline-size; }
+    .comparison-heading .section-intro { margin-top: 14px; }
     h2 { text-wrap: balance; }
     h2:lang(en) { font-size: clamp(22px, 8.15cqw, 32px); }
     .comparison-switch:not([hidden]) {

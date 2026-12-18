@@ -64,7 +64,14 @@ const privacy = copy.privacy.features
         <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button hero-button', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
         <p class="microcopy">{copy.hero.reassurance}</p>
         <div class="hero-follow-up">
-          <button class="demo-trigger" data-demo-trigger type="button" aria-haspopup="dialog" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z"/></svg>{copy.hero.demo}</button>
+          <button class="demo-trigger" data-demo-trigger type="button" aria-haspopup="dialog" hidden>
+            <LandingAcorn variant="take-a-pause" />
+            <span class="sample-habit">{copy.hero.sampleHabit}</span>
+            <span class="demo-label">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z"/></svg>
+              {copy.hero.demo}
+            </span>
+          </button>
           <a href="#how-it-works" class="quiet-link">{copy.hero.secondary}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 4v12m-5-5 5 5 5-5" /></svg></a>
         </div>
       </div>
@@ -72,7 +79,10 @@ const privacy = copy.privacy.features
       <img class="demo-squirrel" src="/illustrations/squirrel.webp" width="792" height="744" alt="" />
       <div class="hero-visual">
         <div class="phone-preview">
-          <p id="live-preview-caption" class="preview-caption">{copy.hero.previewCaption}</p>
+          <p id="live-preview-caption" class="preview-caption">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8 13 5-6 2-2 6ZM4 4l2 2M3 10H1M10 3V1M5 14l-2 2M14 5l2-2" /></svg>
+            {copy.hero.previewCaption}
+          </p>
           <div class="device-shell">
             <div class="device-screen hero-screen">
               <div class="hero-viewport">
@@ -97,10 +107,9 @@ const privacy = copy.privacy.features
     </div>
 
     <div id="how-it-works" class="loop-section section-divider">
-      <HabitFlows copy={copy.loop} language={language} controls={copy.hero} />
-      <div class="walkthrough-actions">
-        <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
-      </div>
+      <HabitFlows copy={copy.loop} language={language} controls={copy.hero}>
+        <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button walkthrough-button', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
+      </HabitFlows>
     </div>
 
     <section id="who-its-for" class="section-divider" aria-labelledby="audience-title">
@@ -252,13 +261,26 @@ const privacy = copy.privacy.features
   .hero-screen { width: calc(var(--phone-width) * var(--phone-scale)); height: calc(var(--phone-height) * var(--phone-scale)); }
   .hero-viewport { width: var(--phone-width); height: var(--phone-height); transform: scale(var(--phone-scale)); transform-origin: top left; }
   @media (max-height: 800px) and (min-width: 1001px) { .phone-preview { --phone-scale: .7875; } }
-  .preview-caption { max-width: 360px; margin: 0; padding: 0; color: var(--muted); font-family: var(--font-mono); font-size: 13px; font-weight: 400; line-height: 1.6; text-align: center; }
+  .preview-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--info);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .preview-caption svg { width: 21px; height: 21px; }
   .section { padding-block: 74px 68px; scroll-margin-top: 25px; }
   h2 { font-size: 40px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.2; }
   .centered-heading h2, .privacy-heading h2 { margin-top: 16px; }
   .section-intro { color: var(--muted); font-size: 16px; line-height: 1.9; }
 
   .centered-heading { text-align: center; }
+  .centered-heading h2 { text-wrap: balance; }
   .centered-heading > p:last-child { max-width: 58ch; margin: 16px auto 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
   .acorn-trail { display: none; }
   .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 32px; }
@@ -349,6 +371,7 @@ const privacy = copy.privacy.features
     .section { padding-block: 64px 60px; }
     h2 { font-size: 34px; letter-spacing: -1.3px; }
     .centered-heading { text-align: left; }
+    .centered-heading h2 { font-size: clamp(26px, 8vw, 34px); letter-spacing: -.04em; }
     .centered-heading > p:last-child { margin-inline: 0; }
     .centered-heading > p:last-child { font-size: 16px; }
     .privacy-heading { grid-template-columns: 1fr; gap: 32px; }
@@ -376,12 +399,6 @@ const privacy = copy.privacy.features
     .privacy-card { gap: 12px; }
 
   }
-  @media (max-width: 374px) {
-    .hero-follow-up .quiet-link { font-size: 13px; }
-    .hero-follow-up .quiet-link svg { width: 18px; height: 18px; }
-    .hero-copy .hero-follow-up { gap: 0 12px; }
-    .hero-follow-up .demo-trigger:not([hidden]) { font-size: 14px; }
-  }
   @media (max-width: 400px) {
     :global(html:lang(tr)) h1 { font-size: clamp(34px, 10.4vw, 42px); letter-spacing: -.05em; }
   }
@@ -392,15 +409,53 @@ const privacy = copy.privacy.features
   @media (min-width: 1001px) {
     .demo-squirrel { transform-origin: bottom center; transform: translateX(-60%) scale(1.56); }
   }
+  @media (min-width: 1001px) and (max-height: 820px) {
+    .site-header { min-height: 84px; }
+    .hero { padding-block: 22px 24px; }
+    .hero-description { line-height: 1.6; margin-top: 22px; }
+    .hero-button { margin-top: 22px; }
+    .microcopy { max-width: 44ch; }
+    .demo-squirrel { transform: translateX(-48%) scale(1.38); }
+  }
   .loop-section { background: var(--flow-background, var(--walkthrough-violet-bg)); }
-  .walkthrough-actions { padding: 20px 20px 36px; text-align: center; }
-  @media (max-width: 1000px), (pointer: coarse) {
-    .demo-trigger:not([hidden]) { display: inline-flex; cursor: pointer; gap: 7px; align-items: center; font-weight: 750; font-size: 16px; min-height: 44px; color: var(--info); }
-    .demo-trigger svg { width: 22px; height: 22px; }
-    .hero-follow-up { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin-top: 12px; }
-    .quiet-link { margin: 0; gap: 5px; }
+  @media (max-width: 767px) and (max-height: 805px) {
+    .walkthrough-button { padding: 10px 6px; min-height: 46px; font-size: 14px; }
+    .walkthrough-button svg { display: none; }
   }
   .demo-trigger { display: none; }
+  @media (max-width: 767px) {
+    .demo-trigger:not([hidden]) {
+      --title-icon: 42px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: calc(100% - 4px);
+      margin-top: 20px;
+      padding: 12px;
+      text-align: left;
+      border: 1px solid var(--soft-line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .demo-trigger:not([hidden]) + .quiet-link { display: none; }
+    .demo-trigger:active { background: var(--subtle); }
+    .sample-habit { flex: 1; text-wrap: balance; }
+    .demo-label { display: flex; align-items: center; gap: 6px; color: var(--info); font-size: 14px; }
+    .demo-label svg { width: 20px; height: 20px; }
+  }
+  @media (max-width: 374px) {
+    .demo-trigger:not([hidden]) { --title-icon: 34px; padding: 10px; gap: 8px; }
+    .demo-label { max-width: 43%; }
+  }
+  @media (min-width: 768px) and (pointer: coarse) {
+    .demo-trigger:not([hidden]) { display: inline-flex; min-height: 44px; margin-right: 20px; color: var(--info); font-weight: 700; }
+    .demo-trigger :global([data-acorn]), .sample-habit { display: none; }
+    .demo-label { display: flex; align-items: center; gap: 6px; }
+    .demo-label svg { width: 20px; height: 20px; }
+  }
   .demo-dialog::backdrop { background: rgb(0 0 0 / 55%); }
   .demo-dialog { margin: auto; width: 100%; height: 100dvh; max-width: 560px; max-height: 100dvh; color: var(--ink); background: var(--paper); }
   .demo-dialog[open] { display: grid; grid-template-rows: auto minmax(470px, 1fr); overflow-y: auto; }
@@ -466,7 +521,6 @@ const privacy = copy.privacy.features
       background: var(--paper);
       transform: rotate(12deg);
     }
-    .walkthrough-actions { padding-block: 16px 26px; }
-    .walkthrough-actions .button { width: min(100% - 4px, 360px); }
+    .walkthrough-button { width: min(100% - 4px, 360px); }
   }
 </style>

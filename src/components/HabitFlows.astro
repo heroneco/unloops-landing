@@ -50,24 +50,36 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
             </button>
           </div>
           <div id={id + '-screen'} class="screen">
-            <HabitScreenshot file={id} {...screenshot} />
+            <HabitScreenshot file={id} {...screenshot} {title} enlarge={controls.enlarge} />
           </div>
         </section>
       )
     })}
   </div>
-  <div class="slide-controls" hidden>
-    <button type="button" aria-label={controls.previous} aria-controls="steps" data-prev>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-    </button>
-    <span aria-live="polite" aria-atomic="true">
-      <span data-count>1 / {flows.length}</span>
-      <span class="sr-only" data-current></span>
-    </span>
-    <button type="button" aria-label={controls.next} aria-controls="steps" data-next>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-    </button>
+  <div class="step-actions">
+    <div class="slide-controls" hidden>
+      <button type="button" aria-label={controls.previous} aria-controls="steps" data-prev>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <span aria-live="polite" aria-atomic="true">
+        <span data-count>1 / {flows.length}</span>
+        <span class="sr-only" data-current></span>
+      </span>
+      <button type="button" aria-label={controls.next} aria-controls="steps" data-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <slot />
   </div>
+  <dialog id="screen-viewer" aria-labelledby="viewer-title">
+    <form method="dialog">
+      <strong id="viewer-title" data-title></strong>
+      <button type="submit" autofocus aria-label={controls.closeScreenshot}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+    <div data-image></div>
+  </dialog>
 </section>
 
 <script>
@@ -86,7 +98,7 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
     slides.forEach((slide, i) => {
       slide.inert = mobile.matches && i !== index
       slide.classList.toggle('selected', i === index)
-      slide.querySelector('button')!.setAttribute('aria-pressed', String(i === index))
+      slide.querySelector('.step-picker')!.setAttribute('aria-pressed', String(i === index))
     })
     count.textContent = (index + 1) + ' / ' + slides.length
     current.textContent = ' ' + slides[index].querySelector('h3')!.textContent
@@ -108,7 +120,7 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
   }
 
   slides.forEach((slide, index) => {
-    slide.querySelector('button')!.addEventListener('click', () => show(index))
+    slide.querySelector('.step-picker')!.addEventListener('click', () => show(index))
   })
   buttons.querySelector('[data-prev]')!.addEventListener('click', () => show((selected + slides.length - 1) % slides.length))
   buttons.querySelector('[data-next]')!.addEventListener('click', () => show((selected + 1) % slides.length))
@@ -127,7 +139,7 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
 
 <style>
   .habit-flows {
-    --flow-width: min(990px, calc(100% - var(--wrap-gutters)));
+    --flow-width: min(990px, calc(100% - max(94px, var(--wrap-gutters))));
     --strand-front: light-dark(#382562, #ede9f9);
   }
   h2 {
@@ -149,6 +161,33 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
   .step-picker, .slide-controls, .helix { display: none; }
   button svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .screen { width: min(100%, 310px); }
+
+  .step-actions { display: grid; justify-items: center; padding: 20px 20px 36px; }
+  #screen-viewer {
+    width: min(100%, 460px);
+    max-width: 100%;
+    max-height: 100dvh;
+    margin: auto;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 12px;
+    overscroll-behavior: contain;
+  }
+  #screen-viewer::backdrop { background: rgb(0 0 0 / 65%); }
+  :global(html:has(#screen-viewer[open])) { overflow: hidden; }
+  #screen-viewer form {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px 4px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--soft-line);
+  }
+  #screen-viewer button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  #screen-viewer button:focus-visible { outline-offset: -3px; }
 
   @media (min-width: 768px) {
     #steps.interactive {
@@ -211,6 +250,7 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
     h3 { font-size: 20px; }
   }
   @media (max-width: 767px) {
+    .habit-flows { --flow-width: calc(100% - var(--wrap-gutters)); }
     h2 { font-size: clamp(25px, 7.3vw, 32px); padding: 20px 0 12px; }
     h2:lang(pt) { font-size: clamp(21px, 6.25vw, 32px); }
     #steps {
@@ -233,7 +273,8 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
     .flow-copy { --title-icon: 42px; max-width: 40ch; }
     h3 { font-size: 22px; }
     p { line-height: 1.4; text-wrap: balance; }
-    .screen { width: min(100%, clamp(240px, 46svh - 126px, 300px)); }
+    .screen { width: min(100% - 48px, clamp(240px, 46svh - 126px, 300px)); }
+    .step-actions { gap: 16px; padding-block: 0 26px; }
     .slide-controls {
       display: flex;
       align-items: center;
@@ -252,5 +293,24 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
       box-shadow: 2px 2px var(--offset);
     }
     .slide-controls button:active { transform: translate(2px,2px); box-shadow: none; }
+  }
+  @media (max-width: 767px) and (max-height: 805px) {
+    .step-actions:has(.slide-controls:not([hidden])) {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      max-width: 440px;
+      margin-inline: auto;
+      gap: 14px;
+      padding-inline: 16px;
+    }
+    .slide-controls { gap: clamp(5px, 10vw - 27px, 9px); font-size: 13px; }
+    .flow { gap: 10px; padding-bottom: 14px; }
+    .flow-copy { --title-icon: 36px; }
+    .screen { width: min(100% - 48px, clamp(230px, 46svh - 96px, 272px)); }
+  }
+  @media (max-width: 359px) and (max-height: 805px) {
+    .step-actions:has(.slide-controls:not([hidden])) { padding-inline: 12px; gap: 10px; }
+    h2 { padding-block: 14px 8px; }
+    .flow { gap: 8px; padding-bottom: 12px; }
   }
 </style>

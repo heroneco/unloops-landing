@@ -5,7 +5,7 @@ import { previewCopy } from '../src/lib/preview-copy.ts'
 
 for (const [locale, copy] of Object.entries(landingCopy)) {
   test(`${locale} covers both demo entry points and all four steps`, () => {
-    const labels = ['demo', 'closeDemo', 'notice', 'previous', 'next', 'resources', 'previewCaption']
+    const labels = ['demo', 'closeDemo', 'notice', 'previous', 'next', 'resources', 'previewCaption', 'sampleHabit', 'enlarge', 'closeScreenshot']
     for (const key of labels) assert.ok(copy.hero[key].trim(), key)
     assert.notEqual(copy.hero.demo, copy.hero.cta)
     assert.equal(copy.hero.cta, previewCopy[locale].open)
@@ -22,6 +22,7 @@ for (const [locale, copy] of Object.entries(landingCopy)) {
 
   test(`${locale} distinguishes the two mobile comparison tabs`, () => {
     const { unloopsTab, traditionalTab, streakApps } = copy.comparison
+    assert.ok(copy.comparison.intro.includes('Unloops'))
     assert.ok(unloopsTab.trim() && traditionalTab.trim() && streakApps.trim())
     assert.equal(unloopsTab, copy.comparison.unloopsLabel)
     assert.notEqual(unloopsTab.trim(), traditionalTab.trim())
