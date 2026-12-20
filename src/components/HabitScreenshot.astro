@@ -33,12 +33,7 @@ if (file !== 'break-a-habit') screens.push('break-a-habit')
         width="800" height="1422" alt="" loading="lazy" decoding="async" />
     })}
   </div>
-  <button type="button" class="zoom" hidden aria-label={enlarge + ', ' + title} aria-haspopup="dialog">
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <circle cx="10" cy="10" r="7" />
-      <path d="M15 15l6 6M7 10h6m-3-3v6" />
-    </svg>
-  </button>
+  <button type="button" class="zoom" hidden aria-label={enlarge + ', ' + title} aria-haspopup="dialog"></button>
 </figure>
 
 <script>
@@ -82,23 +77,6 @@ if (file !== 'break-a-habit') screens.push('break-a-habit')
   /* Reuse the first screen's localized Back button. The rest of the header stays native. */
   .shared-back { position: absolute; inset: 0; clip-path: inset(0 68% 90.3% 0); pointer-events: none; }
   .zoom { position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; }
-  .zoom svg {
-    position: absolute;
-    top: 0;
-    left: calc(100% + 6px);
-    width: 34px;
-    height: 34px;
-    padding: 6px;
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    fill: none;
-  }
-  .zoom:hover svg, .zoom:focus-visible svg { background: var(--info-soft); }
   @media (max-width: 767px) {
     .habit-screenshot { width: 100%; }
   }

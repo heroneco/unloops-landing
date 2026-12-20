@@ -1,5 +1,5 @@
 diff --git a/src/components/habit/HabitCustomization.tsx b/src/components/habit/HabitCustomization.tsx
-index 7aac7e0..d4169d1 100644
+index 65ab19e..75ec01d 100644
 --- a/src/components/habit/HabitCustomization.tsx
 +++ b/src/components/habit/HabitCustomization.tsx
 @@ -1,3 +1,4 @@
@@ -26,7 +26,7 @@ index 7aac7e0..d4169d1 100644
    const optionalImpact = step === "frequency" || step === "money" || step === "time";
    const progress = `${t("habits.quick.step")} ${stepIndex + 1} ${t("habits.quick.of")} ${total}`;
 diff --git a/src/components/habit/HabitForm.tsx b/src/components/habit/HabitForm.tsx
-index 15a806d..c5cfbe5 100644
+index 974c483..c79c74f 100644
 --- a/src/components/habit/HabitForm.tsx
 +++ b/src/components/habit/HabitForm.tsx
 @@ -1,3 +1,4 @@
@@ -71,7 +71,7 @@ index 15a806d..c5cfbe5 100644
      if (onCancel) {
        onCancel();
 diff --git a/src/components/habit/QuickSetup.tsx b/src/components/habit/QuickSetup.tsx
-index 6cc31e8..2831b7d 100644
+index afe7521..04194a9 100644
 --- a/src/components/habit/QuickSetup.tsx
 +++ b/src/components/habit/QuickSetup.tsx
 @@ -1,3 +1,4 @@
@@ -859,7 +859,7 @@ index 8f8bde0..7b412f1 100644
    return router;
  };
 diff --git a/src/routes/__root.tsx b/src/routes/__root.tsx
-index d422d51..cc01cfd 100644
+index 7d56183..0392016 100644
 --- a/src/routes/__root.tsx
 +++ b/src/routes/__root.tsx
 @@ -8,7 +8,7 @@ import {
@@ -887,7 +887,7 @@ index d422d51..cc01cfd 100644
          <style>{`.unloop-language-loading body { visibility: hidden; }`}</style>
          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: LANGUAGE_INIT_SCRIPT }} />
          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-@@ -238,8 +240,23 @@ async function clearDevelopmentServiceWorkers() {
+@@ -238,9 +240,24 @@ async function clearDevelopmentServiceWorkers() {
    }
  }
  
@@ -905,13 +905,15 @@ index d422d51..cc01cfd 100644
 +}
 +
  function RootComponent() {
-   const pathname = useRouterState({ select: (state) => state.location.pathname });
 +  const [preview, setPreview] = useState(import.meta.env.VITE_LANDING_PREVIEW_BUILD === "1");
 +  useEffect(() => setPreview(isLandingPreview()), []);
-   const requiresData =
-     pathname.startsWith("/habits") ||
-     pathname === "/urge" ||
-@@ -271,7 +288,7 @@ function RootComponent() {
+   useEffect(() => {
+-    if (import.meta.env.VITE_UNLOOPS_SECURE_BACKUP_ENABLED !== "true") return;
++    if (isLandingPreview() || import.meta.env.VITE_UNLOOPS_SECURE_BACKUP_ENABLED !== "true") return;
+     let active = true;
+     let stop: (() => void) | undefined;
+     void import("@/lib/automaticBackup")
+@@ -291,7 +308,7 @@ function RootComponent() {
      };
    }, []);
    useEffect(() => {
@@ -920,7 +922,7 @@ index d422d51..cc01cfd 100644
    }, []);
  
    useEffect(() => {
-@@ -279,12 +296,18 @@ function RootComponent() {
+@@ -299,12 +316,18 @@ function RootComponent() {
      void repository.initialize();
    }, []);
  
@@ -939,7 +941,7 @@ index d422d51..cc01cfd 100644
      function startNotificationLoop() {
        if (!active || loading || stopNotificationLoop || !shouldStartNotificationLoop()) return;
  
-@@ -353,12 +376,19 @@ function RootComponent() {
+@@ -373,12 +396,19 @@ function RootComponent() {
  
    return (
      <LanguageProvider>

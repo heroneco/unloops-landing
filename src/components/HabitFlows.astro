@@ -1,4 +1,5 @@
 ---
+import WalkthroughLandscape from './WalkthroughLandscape.astro'
 import LandingAcorn from './LandingAcorn.astro'
 import type { LandingCopy, LandingLanguage } from '../lib/landing-copy'
 import HabitScreenshot from './HabitScreenshot.astro'
@@ -24,17 +25,12 @@ const flows = [
   { id: 'log-a-slip', anchor: 'log-a-slip' },
   { id: 'build-a-habit', anchor: 'build-a-habit' },
 ] as const
-const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 180h38 M5 200h54 M13 220h38 M13 260h38 M5 280h54 M13 300h38'
 ---
 
 <section class="habit-flows" aria-labelledby="how-it-works-title">
+  <WalkthroughLandscape />
   <h2 id="how-it-works-title">{copy.heading}</h2>
   <div id="steps">
-    <svg class="helix" viewBox="0 0 64 320" preserveAspectRatio="none" aria-hidden="true">
-      <path class="helix-rungs" d={rungs} />
-      <path d="M32 0C68 27 68 53 32 80S-4 133 32 160 68 213 32 240-4 293 32 320" />
-      <path class="helix-accent" d="M32 0C-4 27-4 53 32 80S68 133 32 160-4 213 32 240 68 293 32 320" />
-    </svg>
     {flows.map(({ id, anchor }, index) => {
       const { title, summary } = copy.flows[index]!
       return (
@@ -89,7 +85,6 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
   const buttons = section.querySelector<HTMLElement>('.slide-controls')!
   const count = buttons.querySelector<HTMLElement>('[data-count]')!
   const current = buttons.querySelector<HTMLElement>('[data-current]')!
-  const colors = ['violet', 'blue', 'amber', 'green']
   const mobile = window.matchMedia('(max-width: 767px)')
   let selected = 0
 
@@ -102,8 +97,6 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
     })
     count.textContent = (index + 1) + ' / ' + slides.length
     current.textContent = ' ' + slides[index].querySelector('h3')!.textContent
-    section.style.setProperty('--flow-background', 'var(--walkthrough-' + colors[index] + '-bg)')
-    section.style.setProperty('--flow-accent', 'var(--walkthrough-' + colors[index] + ')')
   }
 
   function show(index: number) {
@@ -139,8 +132,31 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
 
 <style>
   .habit-flows {
-    --flow-width: min(990px, calc(100% - max(94px, var(--wrap-gutters))));
+    position: relative;
+    isolation: isolate;
+    --flow-width: min(926px, calc(100% - var(--wrap-gutters)));
     --strand-front: light-dark(#382562, #ede9f9);
+    --flow-accent: light-dark(#6951a0, #c8b3ed);
+    --flow-sky: light-dark(#f0eaf9, #302a3b);
+    background-color: var(--paper);
+  }
+  .habit-flows:has(#pause.selected) {
+    --flow-accent: light-dark(#2b6f8a, #9bcbe6);
+    --flow-sky: light-dark(#e8f4f7, #21313b);
+    --trail: none;
+    --breeze: block;
+  }
+  .habit-flows:has(#log-a-slip.selected) {
+    --flow-accent: light-dark(#8a4d12, #f4b35e);
+    --flow-sky: light-dark(#fff0d9, #35291f);
+    --trail: none;
+    --journal: block;
+  }
+  .habit-flows:has(#build-a-habit.selected) {
+    --flow-accent: light-dark(#2f7d5c, #86d99a);
+    --flow-sky: light-dark(#eaf7f0, #203528);
+    --trail: none;
+    --garden: block;
   }
   h2 {
     width: var(--flow-width);
@@ -158,7 +174,7 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
   p { color: var(--muted); margin-top: 6px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
   .flow { display: grid; justify-items: center; gap: 16px; padding: 18px 20px; }
   .flow-copy :global([data-acorn]) { margin-inline: auto; margin-bottom: 6px; }
-  .step-picker, .slide-controls, .helix { display: none; }
+  .step-picker, .slide-controls { display: none; }
   button svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .screen { width: min(100%, 310px); }
 
@@ -192,10 +208,10 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
   @media (min-width: 768px) {
     #steps.interactive {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(42px, 5vw, 64px) min(33vw, 310px);
+      grid-template-columns: minmax(0, 1fr) min(33vw, 310px);
       grid-template-rows: repeat(4, auto);
       align-items: center;
-      column-gap: clamp(20px, 4vw, 60px);
+      column-gap: clamp(32px, 7vw, 88px);
       width: var(--flow-width);
       margin-inline: auto;
     }
@@ -225,24 +241,12 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
     .interactive .flow-copy:hover { background: color-mix(in srgb, var(--surface) 48%, transparent); }
     .interactive .selected .flow-copy {
       background: var(--surface);
-      border-color: var(--line);
+      border-color: color-mix(in srgb, var(--flow-accent) 70%, var(--line));
       box-shadow: 3px 3px var(--offset);
     }
-    .selected .step-picker { color: var(--ink); }
+    .selected .step-picker { color: var(--flow-accent); }
     .interactive .screen { display: none; }
-    .interactive .selected .screen { display: block; grid-area: 1 / 3 / -1 / 4; }
-    .interactive .helix {
-      display: block;
-      grid-area: 1 / 2 / -1 / 3;
-      width: 100%;
-      height: 94%;
-      fill: none;
-      stroke: var(--ink);
-      opacity: .58;
-    }
-    .helix path { vector-effect: non-scaling-stroke; stroke-width: 2.5; }
-    .helix .helix-rungs { stroke-opacity: .3; stroke-width: 1.5; }
-    .helix-accent { stroke: var(--flow-accent); }
+    .interactive .selected .screen { display: block; grid-area: 1 / 2 / -1 / 3; }
   }
   @media (min-width: 768px) and (max-width: 940px) {
     .interactive .flow-copy { --title-icon: 40px; gap: 10px; padding: 12px 30px 12px 10px; }
@@ -250,7 +254,6 @@ const rungs = 'M13 20h38 M5 40h54 M13 60h38 M13 100h38 M5 120h54 M13 140h38 M13 
     h3 { font-size: 20px; }
   }
   @media (max-width: 767px) {
-    .habit-flows { --flow-width: calc(100% - var(--wrap-gutters)); }
     h2 { font-size: clamp(25px, 7.3vw, 32px); padding: 20px 0 12px; }
     h2:lang(pt) { font-size: clamp(21px, 6.25vw, 32px); }
     #steps {

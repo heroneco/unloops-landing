@@ -1,0 +1,1 @@
+function e({completedAt:e,startedAt:t}){return e&&Number.isFinite(Date.parse(e))?e:t}export{e as t};

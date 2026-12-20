@@ -17,7 +17,7 @@ This repository uses Astro 7 and Tailwind 4 with `@tailwindcss/vite`. The older 
 
 Set `SITE_URL` to the landing page's deployed URL when building to generate canonical and OpenGraph URL metadata. The landing page layout uses no external fonts, analytics, or icon packages.
 
-The hero phone uses a 400 × 711 viewport and embeds the real application's compiled client, including its original components, styles, router, onboarding, and habit setup. It is pinned to repository commit `0f29abd1468bc2c631b7ca4c48e368da4db5abda`. The client is checked into `public/unloops-preview`, so a normal landing build needs no app checkout, backend, or credentials. This snapshot does not automatically update when the public app changes.
+The hero phone uses a 400 × 711 viewport and embeds the real application's compiled client, including its original components, styles, router, onboarding, and habit setup. It is pinned to repository commit `127f6a4db1d79d8a93e12123308968292853e9e2`. The client is checked into `public/unloops-preview`, so a normal landing build needs no app checkout, backend, or credentials. This snapshot does not automatically update when the public app changes.
 
 The demo starts with a phone habit to change and a reading habit to build, localized to the current page. Visitors can start or extend a pause, try guided breathing, log a slip and mark reading done. The sample data lives only in the preview’s memory. Creating a personal habit or leaving the allowed routes offers a fresh start in the full app. Restart resets both examples.
 
@@ -35,7 +35,7 @@ The hero presents a short headline, the existing highlight treatment, and a sing
 
 The landing palette uses warm cream paper, the app's blue action buttons, a soft sky-blue headline highlight, and green accents in light mode. Dark mode uses charcoal paper `#1f1d1a`, warm card surfaces `#2b2824`, cream text, blue buttons, a deep blue headline highlight, and soft green accents. Bold borders and hard shadows keep the neo-brutalist treatment visible in both themes.
 
-The comparison follows the hero. At 768px and above, the four walkthrough steps share one phone beside the helix. Select a step to see its localized screenshot in the current theme. On smaller screens, swipe between steps or use the previous and next buttons under the phone. See [the walkthrough sources](integrations/unloops-preview/walkthroughs.md).
+The comparison follows the hero. At 768px and above, the four walkthrough steps share one phone beside the step list. Each step has its own onboarding-style background. A signpost represents choosing a habit, a breeze suggests pausing, a notebook and pencil represent logging a slip, and new shoots represent building a habit. Select a step to see its localized screenshot in the current theme. On smaller screens, swipe between steps or use the previous and next buttons under the phone. See [the walkthrough sources](integrations/unloops-preview/walkthroughs.md).
 
 The light and dark themes follow the visitor's system preference until they use the navbar toggle. Their choice is saved locally as `unloops-theme`. The toggle still works when browser storage is unavailable. Theme changes also update the embedded application live through the validated preview bridge, preserving its current screen, draft, and lock state. The app uses its original theme helpers against private memory storage. Cards and buttons use bold borders and offset shadows in both themes.
 

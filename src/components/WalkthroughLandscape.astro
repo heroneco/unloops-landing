@@ -1,0 +1,115 @@
+---
+/* Adapt the onboarding scenery to the four walkthrough actions. */
+const fir = 'M0 0Q-5 18-14 26l8-2Q-10 34-20 41l11-2Q-13 51-27 60Q-22 62-14 60Q-23 74-33 79Q-14 85 0 82Q17 85 32 79Q18 71 15 60l12 1Q15 51 9 39l11 3Q10 32 7 24l7 2Q5 16 0 0Z'
+const leaf = 'M0 26Q1 1 32 0Q27 27 0 26M0 26Q10 19 23 7Q9 14 0 26'
+---
+<div class="landscape" aria-hidden="true">
+  <div class="scene trail">
+    <svg class="hills" viewBox="0 0 400 160" preserveAspectRatio="none">
+      <path d="M0 83Q89 129 162 121T276 110Q342 101 400 65V660H0Z" opacity=".045" />
+    </svg>
+    <div class="silhouette">
+      <svg class="hills" viewBox="0 0 400 160" preserveAspectRatio="none">
+        <path d="M0 105Q91 123 155 139T271 133Q337 116 400 106V660H0Z" />
+      </svg>
+      <svg class="left signpost" viewBox="0 0 150 180">
+        <rect x="64" y="12" width="10" height="158" rx="4" />
+        <path d="M32 22H112L135 38L112 54H32Z M105 62H34L12 78L34 94H105Z" />
+      </svg>
+      <svg class="right" viewBox="0 0 150 180">
+        <path d={fir} transform="translate(22 3) scale(1.55)" />
+        <path d={fir} transform="translate(84 55) scale(.97)" />
+        <path d={fir} transform="translate(128 92) scale(.57)" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="scene breeze">
+    {['left', 'right'].map(side => (
+      <svg class={side} viewBox="0 0 180 260">
+        <g fill="none" stroke="currentColor" stroke-width="2.6">
+          <path d="M-12 77C51 107 110 46 78 39Q60 35 60 51M-4 108Q44 117 85 81" />
+          <path d="M36 193C75 207 131 166 154 176C176 186 157 205 146 192M-6 202Q19 215 54 210" />
+        </g>
+        <path fill-rule="evenodd" d={leaf} transform="translate(110 45) rotate(-17)" />
+        <path fill-rule="evenodd" d={leaf} transform="translate(69 154) rotate(65) scale(-1.35 1.35)" />
+        <path fill-rule="evenodd" d={leaf} transform="translate(76 231) rotate(18) scale(.76)" />
+      </svg>
+    ))}
+  </div>
+
+  <div class="scene journal">
+    <svg class="left" viewBox="0 0 160 180">
+      <g transform="rotate(-12 80 90)">
+        <rect x="35" y="29" width="104" height="129" rx="12" fill="currentColor" fill-opacity=".26" />
+        <rect x="35" y="29" width="104" height="129" rx="12" />
+        <path d="M26 50H44M26 72H44M26 94H44M26 116H44M26 138H44M64 63H113M64 85H103M64 107H119M64 129H88" />
+      </g>
+    </svg>
+    <svg class="right" viewBox="0 0 180 170">
+      <path d="M-5 138C15 145 47 153 50 131C51 119 26 126 36 141Q47 157 74 139" />
+      <path d="M80 130L87 105L147 29Q151 25 156 29L165 36Q169 39 166 44L106 120Z" fill="currentColor" fill-opacity=".32" />
+      <path d="M87 105L106 120M139 40L158 55" />
+    </svg>
+  </div>
+
+  <div class="scene garden silhouette">
+    <svg class="hills" viewBox="0 0 400 160" preserveAspectRatio="none">
+      <path d="M0 132Q25 123 54 139T121 150Q181 149 214 157Q268 157 314 146T400 130V660H0Z" />
+    </svg>
+    {['left', 'right'].map(side => (
+      <svg class={side} viewBox="0 0 180 186">
+        <path d="M16 178Q25 86 79 42M27 130Q39 97 23 70M53 76Q88 72 106 54M27 139Q63 114 99 118M105 179Q100 140 140 117" fill="none" stroke="currentColor" stroke-width="5" />
+        <path d="M68 55Q62 14 112 4Q109 46 68 55ZM32 103Q1 94 3 48Q40 61 32 103ZM81 70Q95 37 141 44Q122 78 81 70ZM55 124Q85 81 127 103Q102 128 55 124ZM117 139Q124 109 162 104Q156 133 117 139ZM108 157Q80 157 72 131Q103 131 108 157Z" />
+      </svg>
+    ))}
+  </div>
+</div>
+
+<style>
+  .landscape {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--flow-accent);
+    background: linear-gradient(var(--flow-sky), transparent 85%);
+  }
+  .scene { position: absolute; inset: 0; fill: currentColor; stroke-linecap: round; }
+  .trail { display: var(--trail, block); }
+  .breeze { display: var(--breeze, none); opacity: .14; }
+  .journal { display: var(--journal, none); opacity: .15; fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; }
+  .garden { display: var(--garden, none); }
+  .silhouette { opacity: .1; }
+  svg { position: absolute; bottom: -1px; }
+  .hills { width: 100%; height: clamp(130px, 23vw, 365px); }
+  .left, .right { width: clamp(78px, 14vw, 232px); }
+  .left { left: 0; }
+  .right { right: 0; }
+  .trail .right, .breeze .right, .garden .right { transform: scaleX(-1); }
+  .signpost { width: clamp(78px, 11vw, 175px); bottom: 4%; }
+  .breeze .left { bottom: 10%; }
+  .breeze .right { bottom: 38%; }
+  .journal .left { bottom: 10%; }
+  .journal .right { bottom: 19%; right: 1%; }
+  .garden .left { transform: scale(.65); transform-origin: bottom left; }
+  @media (min-width: 768px) and (max-width: 1150px) {
+    .left, .right { width: 10vw; }
+    .hills { height: 160px; }
+    .breeze .right, .journal .right { bottom: 1%; }
+    .breeze .left, .journal .left { bottom: 0; }
+  }
+  @media (max-width: 767px) {
+    /* Keep the motifs in the margins beside the phone, above the controls. */
+    .left, .right { width: clamp(40px, 14vw, 112px); }
+    .trail, .garden { mask-image: linear-gradient(black 80%, transparent 98%); }
+    .trail svg, .garden svg { bottom: 18%; }
+    .hills { height: clamp(56px, 17vw, 104px); overflow: visible; }
+    .breeze .left { bottom: 32%; }
+    .breeze .right { bottom: 48%; }
+    .journal .left { bottom: 31%; }
+    .journal .right { bottom: 43%; right: 0; }
+    .garden .left { transform: scale(.83); }
+  }
+</style>
