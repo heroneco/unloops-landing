@@ -151,7 +151,7 @@ const copy = previewCopy[language]
   const dialog = document.querySelector<HTMLDialogElement>('[data-demo-dialog]')!
   const trigger = document.querySelector<HTMLButtonElement>('[data-demo-trigger]')!
   // A moveBefore relocation keeps the live iframe intact in supporting browsers.
-  // Never move it during a modal session, including on phone rotation.
+  // Keep the frame in its dialog until the dialog closes.
   function present(container: HTMLElement, description: string) {
     if (preview.parentElement !== container) {
       if (typeof container.moveBefore === 'function') container.moveBefore(preview, null)
@@ -164,14 +164,17 @@ const copy = previewCopy[language]
     if (!session) loadPreview()
   }
 
-  trigger.hidden = false
   trigger.addEventListener('click', () => {
     dialog.showModal()
     present(dialog, 'demo-notice')
   })
   function syncPreviewViewport() {
-    if (dialog.open || !desktopViewport.matches) return
-    present(home, 'live-preview-caption')
+    trigger.hidden = !desktopViewport.matches
+    if (!desktopViewport.matches) {
+      if (dialog.open) dialog.close()
+      return
+    }
+    if (!dialog.open) present(home, 'live-preview-caption')
   }
   dialog.addEventListener('close', syncPreviewViewport)
   desktopViewport.addEventListener('change', syncPreviewViewport)

@@ -136,23 +136,25 @@ const flows = [
     isolation: isolate;
     --flow-width: min(926px, calc(100% - var(--wrap-gutters)));
     --strand-front: light-dark(#382562, #ede9f9);
+  }
+  /* Each tile previews its own palette, even when another step sets the landscape. */
+  .habit-flows, #break-a-habit {
     --flow-accent: light-dark(#6951a0, #c8b3ed);
     --flow-sky: light-dark(#f0eaf9, #302a3b);
-    background-color: var(--paper);
   }
-  .habit-flows:has(#pause.selected) {
+  .habit-flows:has(#pause.selected), #pause {
     --flow-accent: light-dark(#2b6f8a, #9bcbe6);
     --flow-sky: light-dark(#e8f4f7, #21313b);
     --trail: none;
     --breeze: block;
   }
-  .habit-flows:has(#log-a-slip.selected) {
+  .habit-flows:has(#log-a-slip.selected), #log-a-slip {
     --flow-accent: light-dark(#8a4d12, #f4b35e);
     --flow-sky: light-dark(#fff0d9, #35291f);
     --trail: none;
     --journal: block;
   }
-  .habit-flows:has(#build-a-habit.selected) {
+  .habit-flows:has(#build-a-habit.selected), #build-a-habit {
     --flow-accent: light-dark(#2f7d5c, #86d99a);
     --flow-sky: light-dark(#eaf7f0, #203528);
     --trail: none;
@@ -209,9 +211,9 @@ const flows = [
     #steps.interactive {
       display: grid;
       grid-template-columns: minmax(0, 1fr) min(33vw, 310px);
-      grid-template-rows: repeat(4, auto);
+      grid-template-rows: repeat(4, 1fr);
       align-items: center;
-      column-gap: clamp(32px, 7vw, 88px);
+      gap: 16px clamp(32px, 7vw, 88px);
       width: var(--flow-width);
       margin-inline: auto;
     }
@@ -220,42 +222,60 @@ const flows = [
       position: relative;
       display: grid;
       grid-column: 1;
+      align-self: stretch;
+      align-items: center;
       grid-template-columns: auto 1fr;
       gap: 16px;
-      padding: 14px 40px 14px 16px;
+      padding: 15px 41px 15px 17px;
       text-align: left;
-      border: 2px solid transparent;
+      border: 1px solid transparent;
       border-radius: 10px;
     }
     .interactive .flow-copy :global([data-acorn]) { margin: 0; }
     .interactive .step-picker {
       display: flex;
       position: absolute;
-      inset: -2px;
+      inset: -1px;
       align-items: center;
       justify-content: flex-end;
       padding-right: 12px;
       border-radius: inherit;
       color: var(--muted);
     }
-    .interactive .flow-copy:hover { background: color-mix(in srgb, var(--surface) 48%, transparent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .interactive .flow-copy {
+        --tile-fade: 160ms linear;
+        transition: background-color var(--tile-fade), border-color var(--tile-fade);
+      }
+      .interactive .flow:not(.selected) .flow-copy:hover { --tile-fade: 400ms linear 60ms; }
+      .interactive .flow-copy p, .interactive .step-picker { transition: color var(--tile-fade); }
+    }
+    .interactive .flow:not(.selected) .flow-copy:is(:hover, :has(:focus-visible)) {
+      background-color: color-mix(in srgb, var(--flow-sky) 55%, var(--paper));
+      border-color: color-mix(in srgb, var(--flow-accent) 30%, var(--paper));
+    }
+    .interactive .flow-copy:is(:hover, :has(:focus-visible)) p {
+      color: color-mix(in srgb, var(--ink) 18%, var(--muted));
+    }
+    .interactive .flow-copy:is(:hover, :has(:focus-visible)) .step-picker {
+      color: color-mix(in srgb, var(--flow-accent) 65%, var(--muted));
+    }
+    .interactive .step-picker:focus-visible { outline-color: var(--flow-accent); }
     .interactive .selected .flow-copy {
-      background: var(--surface);
-      border-color: color-mix(in srgb, var(--flow-accent) 70%, var(--line));
-      box-shadow: 3px 3px var(--offset);
+      background-color: color-mix(in srgb, var(--flow-accent) 6%, var(--surface));
+      border-color: color-mix(in srgb, var(--flow-accent) 80%, var(--surface));
     }
     .selected .step-picker { color: var(--flow-accent); }
     .interactive .screen { display: none; }
     .interactive .selected .screen { display: block; grid-area: 1 / 2 / -1 / 3; }
   }
   @media (min-width: 768px) and (max-width: 940px) {
-    .interactive .flow-copy { --title-icon: 40px; gap: 10px; padding: 12px 30px 12px 10px; }
+    .interactive .flow-copy { --title-icon: 40px; gap: 10px; padding: 13px 31px 13px 11px; }
     .interactive .step-picker { padding-right: 6px; }
     h3 { font-size: 20px; }
   }
   @media (max-width: 767px) {
-    h2 { font-size: clamp(25px, 7.3vw, 32px); padding: 20px 0 12px; }
-    h2:lang(pt) { font-size: clamp(21px, 6.25vw, 32px); }
+    h2 { font-size: clamp(28px, 8.3vw, 34px); padding-block: 40px 26px; }
     #steps {
       display: flex;
       scroll-snap-type: x mandatory;
@@ -267,13 +287,14 @@ const flows = [
       flex: 0 0 100%;
       min-width: 0;
       grid-template-rows: 1fr auto;
-      align-items: center;
+      align-items: start;
       padding-block: 0 16px;
       gap: 12px;
       scroll-snap-align: start;
       scroll-snap-stop: always;
     }
-    .flow-copy { --title-icon: 42px; max-width: 40ch; }
+    .flow-copy { --title-icon: 64px; max-width: 40ch; }
+    .flow-copy :global([data-acorn]) { margin-bottom: 10px; }
     h3 { font-size: 22px; }
     p { line-height: 1.4; text-wrap: balance; }
     .screen { width: min(100% - 48px, clamp(240px, 46svh - 126px, 300px)); }
@@ -308,12 +329,12 @@ const flows = [
     }
     .slide-controls { gap: clamp(5px, 10vw - 27px, 9px); font-size: 13px; }
     .flow { gap: 10px; padding-bottom: 14px; }
-    .flow-copy { --title-icon: 36px; }
+    h2 { padding-block: 32px 22px; }
+    .flow-copy { --title-icon: 58px; }
     .screen { width: min(100% - 48px, clamp(230px, 46svh - 96px, 272px)); }
   }
   @media (max-width: 359px) and (max-height: 805px) {
     .step-actions:has(.slide-controls:not([hidden])) { padding-inline: 12px; gap: 10px; }
-    h2 { padding-block: 14px 8px; }
     .flow { gap: 8px; padding-bottom: 12px; }
   }
 </style>

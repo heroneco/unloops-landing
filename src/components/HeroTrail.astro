@@ -1,0 +1,42 @@
+<svg class="hero-trail" viewBox="0 0 144 288" aria-hidden="true" focusable="false">
+  <path class="dots" d="M16 288C33 256 85 250 98 210M99 175C92 136 43 118 57 77M78 48C96 30 120 26 144 4" />
+  <!-- The two leaves turn with the bends in the trail. -->
+  {[{ x: 100, y: 192, angle: -22 }, { x: 65, y: 62, angle: 54 }].map(({ x, y, angle }) => (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <path d="M0 11C-6 10-11 5-6 3C-14-1-10-7-5-5C-9-11-4-12-2-10C-3-18 5-18 4-9C9-13 12-6 6-3C13-4 12 4 5 5C8 8 4 11 0 11Z" />
+      <path d="M-1 16Q2 6 0-8M0 3L-5-1M1-2L5-6" fill="none" stroke="var(--paper)" stroke-width="1.5" />
+      <path d="M-1 16L0 11" stroke="currentColor" stroke-width="1.6" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .hero-trail { display: none; }
+  @media (min-width: 1001px) {
+    .hero-trail {
+      display: block;
+      position: absolute;
+      right: 360px;
+      bottom: 220px;
+      width: 144px;
+      pointer-events: none;
+      color: var(--positive);
+      fill: currentColor;
+      stroke-linecap: round;
+      opacity: .16;
+      mask-image: linear-gradient(transparent, black 17% 83%, transparent);
+    }
+    .dots {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-dasharray: 1 7;
+    }
+  }
+  @media (min-width: 1001px) and (max-height: 820px) {
+    .hero-trail { bottom: 194px; width: 126px; }
+  }
+  @media (min-width: 1001px) and (max-width: 1150px) {
+    .hero-trail { right: 354px; bottom: 150px; width: 80px; }
+  }
+</style>

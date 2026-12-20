@@ -14,37 +14,26 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
 <div class="collaboration-layout">
   <header class="collaboration-intro">
     <h2 id="collaboration-title">{copy.title}</h2>
-    <p>
-      <span class="hidden md:inline">{copy.intro}{' '}</span>
-      <span class="md:hidden">{copy.mobileIntro}</span>
-      <span class="contact">
-        <a class="collaboration-link" href={linkedInProfile} target="_blank" rel="noopener noreferrer" title={newTab}>
-          <span class="hidden md:inline">{copy.contactName}</span>
-          <span class="md:hidden">{copy.mobileContact}</span>
-        </a>{copy.introSuffix && <span class="hidden md:inline">{' ' + copy.introSuffix}</span>}<LandingAcorn variant="contact" />
-      </span>
+    <p class="contact">
+      <a class="collaboration-link" href={linkedInProfile} target="_blank" rel="noopener noreferrer" title={newTab}>{copy.contact}</a>
+      <LandingAcorn variant="contact" />
     </p>
   </header>
 
   <details class="collaboration-roles">
     <summary id="collaboration-roles-title">
-      <span class="hidden md:inline">{copy.rolesTitle}</span>
-      <span class="md:hidden">{copy.mobileRolesTitle}</span>
+      {copy.rolesTitle}
       <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
     </summary>
     <ul aria-labelledby="collaboration-roles-title" role="list">
       {copy.roles.map(role => (
         <li>
-          <h3>{role.mobileTitle ? (
-            <>
-              <span class="hidden md:inline">{role.title}</span>
-              <span class="md:hidden">{role.mobileTitle}</span>
-            </>
-          ) : role.title}</h3>
+          <h3>{role.title}</h3>
           <p>{role.description}</p>
         </li>
       ))}
     </ul>
+    <p class="open-source">{copy.openSource}</p>
   </details>
 </div>
 
@@ -69,7 +58,8 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
 
   p { color: var(--muted); line-height: 1.7; }
   .collaboration-intro p { margin-top: 16px; font-size: 17px; }
-  .contact { white-space: nowrap; }
+  .contact { display: flex; align-items: center; justify-content: center; }
+  .open-source { text-align: center; margin-top: 20px; font-size: 15px; }
   summary { cursor: pointer; margin: auto; width: fit-content; color: var(--accent); padding-block: 12px; font-size: 16px; font-weight: 750; }
 
   .collaboration-roles ul {
@@ -111,7 +101,8 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
     .collaboration-intro { margin-inline: 0; text-align: left; }
     h2 { text-wrap: balance; }
     .collaboration-intro p { margin-top: 12px; font-size: 16px; text-wrap: balance; }
-    .contact { display: flex; align-items: center; gap: 8px; margin-top: 4px; white-space: normal; }
+    .collaboration-intro .contact { justify-content: flex-start; gap: 8px; margin-top: 4px; }
+    .open-source { text-align: left; }
     .contact :global([data-acorn="contact"]) { margin: 0; }
     .collaboration-link { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(15px, 4.5vw, 16px); text-wrap: balance; }
     summary {

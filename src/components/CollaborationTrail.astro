@@ -1,0 +1,45 @@
+<div class="collaboration-trail" aria-hidden="true">
+  <svg class="left" viewBox="0 0 220 65">
+    <path class="dots" d="M-5 60C55 8 108 90 181 39" />
+    <g transform="translate(176 13) rotate(18 14 24)">
+      <path d="M14 24Q16 16 11 11M14 19L20 13" />
+      <path d="M13 14Q3 14 3 4Q13 4 13 14ZM16 17Q16 8 26 8Q25 17 16 17Z" fill="currentColor" />
+    </g>
+  </svg>
+  <svg class="right" viewBox="0 0 200 76">
+    <path class="dots" d="M205 17C145 11 113 81 41 48" />
+    <g transform="translate(17 22) rotate(-24 14 24)">
+      <path d="M14 24Q16 16 11 11M14 19L20 13" />
+      <path d="M13 14Q3 14 3 4Q13 4 13 14ZM16 17Q16 8 26 8Q25 17 16 17Z" fill="currentColor" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .collaboration-trail {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--positive);
+    opacity: .35;
+  }
+
+  svg {
+    position: absolute;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .dots { stroke-dasharray: 1 7; }
+  .left { left: 0; bottom: 4px; width: min(17vw, 205px); }
+  .right { right: 0; top: 8px; width: min(14vw, 220px); }
+
+  @media (max-width: 767px) {
+    .left { display: none; }
+    .right { top: 3px; width: 100px; }
+  }
+</style>

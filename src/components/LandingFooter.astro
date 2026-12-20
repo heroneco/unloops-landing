@@ -19,7 +19,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     <div class="footer-brand"><a href="#top" class="wordmark" aria-label={copy.a11y.home}><img src="/logos/unloops-wordmark.svg" width="696" height="124" alt="Unloops" class="dark:brightness-0 dark:invert" /></a><span>&copy; {new Date().getFullYear()} Unloops</span></div>
     <div class="footer-links"><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><button id="install-link" type="button" aria-controls="install-guide" aria-expanded="false" hidden>{copy.footer.installGuide}</button><noscript><a href="#install-guide">{copy.footer.installGuide}</a></noscript><LanguageSwitcher language={language} label={copy.a11y.languageSelector} compact /></div>
     </div>
-    <div class="footer-credit-row"><p class="illustration-credit wrap">{creditBeforeName}<a href="https://www.instagram.com/graphik_hekate/" target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label="Eylem: Instagram">Eylem</a> 🥰{creditAfterName}</p></div>
+    <div class="footer-credit-row"><p class="illustration-credit wrap">{creditBeforeName}<a href="https://www.instagram.com/graphik_hekate/" target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label="Eylem: Instagram">Eylem</a><img src="/illustrations/habits/heart.svg" width="27" height="27" loading="lazy" alt="" />{creditAfterName}</p></div>
     <div class="section-divider">
       <details class="wrap resources"><summary>{copy.hero.resources}</summary><AiResources language={language} newTab={copy.a11y.newTab} /></details>
     </div>
@@ -65,6 +65,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
   .wrap { --wrap-gutters: 96px; }
   .wrap { width: min(1200px, calc(100% - var(--wrap-gutters))); margin-inline: auto; }
+  footer { background-color: var(--paper-alt); }
   .section-divider { border-top: 1px solid var(--soft-line); }
   .wordmark { display: inline-flex; flex-shrink: 0; width: 168px; }
   .wordmark img { width: 100%; height: auto; }
@@ -80,9 +81,10 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .footer-links button { cursor: pointer; min-height: 44px; }
   .footer-links button:hover, .footer-links a:hover { color: var(--accent); }
   .footer-links svg { width: 20px; height: 20px; transform: rotate(-35deg); }
-  .footer-credit-row { border-top: 1px solid var(--soft-line); padding-block: 18px; }
+  .footer-credit-row { background-color: var(--paper); border-top: 1px solid var(--soft-line); padding-block: 18px; }
   .illustration-credit { font-size: 13px; color: var(--muted); font-family: var(--font-mono); letter-spacing: .3px; }
   .illustration-credit a { color: var(--plum); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+  .illustration-credit img { display: inline-block; vertical-align: middle; }
   .illustration-credit a:hover { color: var(--ink); }
   .install-guide { --panel-padding: 28px; margin-block: 20px 45px; padding: var(--panel-padding); border-radius: 6px; scroll-margin-top: 25px; }
   .install-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }

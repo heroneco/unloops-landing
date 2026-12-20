@@ -1,13 +1,15 @@
 ---
-import LandingAcorn from './LandingAcorn.astro'
+import AudienceStory from './AudienceStory.astro'
+import HeroTrail from './HeroTrail.astro'
 import Layout from '../layouts/Layout.astro'
 import LandingFooter from './LandingFooter.astro'
 import ApproachComparison from './ApproachComparison.astro'
+import CollaborationTrail from './CollaborationTrail.astro'
 import CollaborationSection from './CollaborationSection.astro'
 import EmbeddedAppPreview from './EmbeddedAppPreview.astro'
 import HabitFlows from './HabitFlows.astro'
 import LanguageSwitcher from './LanguageSwitcher.astro'
-import { audienceAccessCopy, collaborationCopy, landingCopy, type LandingLanguage } from '../lib/landing-copy'
+import { collaborationCopy, landingCopy, type LandingLanguage } from '../lib/landing-copy'
 
 interface Props {
   language?: LandingLanguage
@@ -15,12 +17,6 @@ interface Props {
 
 const { language = 'en' } = Astro.props
 const copy = landingCopy[language]
-const audienceAccess = audienceAccessCopy[language]
-const audienceItems = [
-  { icon: 'break-a-habit', title: copy.audience.reduceTitle, description: copy.audience.reduce },
-  { icon: 'build-a-habit', title: copy.audience.buildTitle, description: copy.audience.build },
-  { icon: 'support', ...audienceAccess },
-] as const
 const collaboration = collaborationCopy[language]
 
 const appUrl = 'https://app.unloops.org/'
@@ -33,22 +29,18 @@ const privacy = copy.privacy.features
   <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
-      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" /></symbol>
-      <symbol id="icon-device" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M10 5h4m-3 14h2" /></symbol>
-      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 4.3A11 11 0 0 1 12 4c6 0 10 8 10 8a18 18 0 0 1-3.1 4M6.2 6.2C3.5 8.5 2 12 2 12s4 8 10 8a10 10 0 0 0 5.8-2.2" /></symbol>
-      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" /></symbol>
     </defs>
   </svg>
 
   <header class="page-divider"><div class="site-header wrap">
     <a href="#top" class="wordmark" aria-label={copy.a11y.home}><img src="/logos/unloops-wordmark.svg" width="696" height="124" alt="Unloops" class="dark:brightness-0 dark:invert" /></a>
-    <nav class="main-nav" aria-label={copy.a11y.mainNavigation}><a href="#how-it-works">{copy.nav.how}</a><a href="#who-its-for">{copy.audience.heading}</a><a href="#privacy">{copy.nav.privacy}</a></nav>
+    <nav class="main-nav" aria-label={copy.a11y.mainNavigation}><a href="#how-it-works">{copy.nav.how}</a><a href="#who-its-for">{copy.nav.story}</a><a href="#privacy">{copy.nav.privacy}</a></nav>
     <div class="header-actions">
       <div class="nav-preferences">
       <LanguageSwitcher language={language} label={copy.a11y.languageSelector} dropdownOnMobile />
       <button type="button" id="theme-toggle" class:list={['theme-toggle bg-[var(--surface)]', pressClasses]} aria-label={copy.a11y.themeToDark} aria-pressed="false" hidden>
-        <svg class="hidden dark:block" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
-        <svg class="block dark:hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5a8.5 8.5 0 1 0 9.5 9.5Z" /></svg>
+        <img class="hidden dark:block" src="/illustrations/habits/sleep.morning-light.svg" width="36" height="36" alt="" />
+        <img class="block dark:hidden" src="/illustrations/habits/sleep.wind-down.svg" width="36" height="36" alt="" />
       </button>
       </div>
       <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button button-small', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
@@ -65,8 +57,6 @@ const privacy = copy.privacy.features
         <p class="microcopy">{copy.hero.reassurance}</p>
         <div class="hero-follow-up">
           <button class="demo-trigger" data-demo-trigger type="button" aria-haspopup="dialog" hidden>
-            <LandingAcorn variant="take-a-pause" />
-            <span class="sample-habit">{copy.hero.sampleHabit}</span>
             <span class="demo-label">
               <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z"/></svg>
               {copy.hero.demo}
@@ -76,6 +66,7 @@ const privacy = copy.privacy.features
         </div>
       </div>
 
+      <HeroTrail />
       <img class="demo-squirrel" src="/illustrations/squirrel.webp" width="792" height="744" alt="" />
       <div class="hero-visual">
         <div class="phone-preview">
@@ -113,33 +104,7 @@ const privacy = copy.privacy.features
     </div>
 
     <section id="who-its-for" class="section-divider" aria-labelledby="audience-title">
-      <div class="wrap section">
-        <div class="centered-heading">
-          <h2 id="audience-title">{copy.audience.heading}</h2>
-          <p>{copy.audience.intro}</p>
-        </div>
-        <div class="audience-grid">
-          {audienceItems.map(({ icon, title, description }, index) => (
-            <div class:list={['audience-card', cardClasses]}>
-              <h3><LandingAcorn variant={icon} />{title}</h3>
-              <p>{description}</p>
-              {index < audienceItems.length - 1 && (
-                <div class="acorn-trail" aria-hidden="true">
-                  <svg viewBox="0 0 130 220" preserveAspectRatio="none">
-                    <path d="M0 0C48 -17 118 -12 124 31S118 124 124 169Q130 238 0 220"
-                      vector-effect="non-scaling-stroke" stroke-dasharray="1 7" stroke-width="2.5" />
-                  </svg>
-                  <svg class="sprout" viewBox="0 0 28 28">
-                    <path d="M14 24Q16 16 11 11M14 19L20 13" />
-                    <path d="M13 14Q3 14 3 4Q13 4 13 14ZM16 17Q16 8 26 8Q25 17 16 17Z" fill="currentColor" />
-                  </svg>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-        <p class="audience-closing">{copy.audience.closing}</p>
-      </div>
+      <AudienceStory {language} />
     </section>
 
     <section id="privacy" class="section-divider" aria-labelledby="privacy-title"><div class="privacy-section wrap section">
@@ -147,29 +112,15 @@ const privacy = copy.privacy.features
         <div>
           <p class="kicker">{copy.privacy.kicker}</p>
           <h2 id="privacy-title">{copy.privacy.heading.join(' ')}</h2>
-          <p class="section-intro">
-            <span class="md:hidden">{copy.privacy.mobileIntro}</span>
-            <span class="hidden md:inline">{copy.privacy.intro}</span>
-          </p>
-          <div class="privacy-stamp">
-            <svg aria-hidden="true"><use href="#icon-lock" /></svg>
-            <span>{copy.privacy.stamp}</span>
-          </div>
+          <p class="section-intro">{copy.privacy.intro}</p>
         </div>
         <div class="privacy-features">
           {privacy.map(feature => (
             <article class="privacy-card">
-              <svg class="privacy-icon" aria-hidden="true" viewBox="0 0 24 24">
-                <use href={`#icon-${feature.icon}`} />
-              </svg>
+              <img class="privacy-icon" src={`/illustrations/privacy/${feature.icon}.svg`} width="52" height="52" alt="" loading="lazy" />
               <div>
                 <h3>{feature.title}</h3>
-                <p>{'mobileText' in feature ? (
-                  <>
-                    <span class="md:hidden">{feature.mobileText}</span>
-                    <span class="hidden md:inline">{feature.text}</span>
-                  </>
-                ) : feature.text}</p>
+                <p>{feature.text}</p>
               </div>
             </article>
           ))}
@@ -205,6 +156,7 @@ const privacy = copy.privacy.features
     </section>
 
     <section id="collaborate" class="section-divider" aria-labelledby="collaboration-title">
+      <CollaborationTrail />
       <div class="section wrap">
         <CollaborationSection copy={collaboration} newTab={copy.a11y.newTab} />
       </div>
@@ -223,7 +175,12 @@ const privacy = copy.privacy.features
   a, button { -webkit-tap-highlight-color: transparent; }
   .page-divider { border-bottom: 1px solid var(--soft-line); }
   .section-divider { border-top: 1px solid var(--soft-line); }
-  #collaborate { background: var(--surface); }
+  /* The hero uses the page background. Count only the full-width sections after it. */
+  .page-divider, main > :nth-child(odd of .section-divider) { background-color: var(--paper-alt); }
+  #collaborate {
+    position: relative;
+    isolation: isolate;
+  }
   .site-header { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 104px; }
   .wordmark { display: inline-flex; flex-shrink: 0; width: 168px; }
   .wordmark img { width: 100%; height: auto; }
@@ -233,8 +190,7 @@ const privacy = copy.privacy.features
   .header-actions { display: flex; align-items: center; gap: 14px; }
   .header-actions > .button { flex: 0 0 224px; width: 224px; min-height: 44px; }
   .nav-preferences { display: grid; grid-template-columns: max-content 42px; align-items: center; gap: 14px; }
-  .theme-toggle { width: 42px; height: 42px; flex-shrink: 0; padding: 7px; color: var(--ink); border-radius: 6px; }
-  .theme-toggle svg { width: 24px; height: 24px; }
+  .theme-toggle { width: 42px; height: 42px; flex-shrink: 0; padding: 1px; border-radius: 6px; }
   .theme-toggle:hover { background: var(--subtle); }
   .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 54px; padding: 14px 22px; border-radius: 5px; border-color: var(--line); background: var(--highlight); color: var(--highlight-ink); font-size: 15px; font-weight: 750; }
   .button:hover { background: var(--highlight-hover); }
@@ -276,36 +232,17 @@ const privacy = copy.privacy.features
   .preview-caption svg { width: 21px; height: 21px; }
   .section { padding-block: 74px 68px; scroll-margin-top: 25px; }
   h2 { font-size: 40px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.2; }
-  .centered-heading h2, .privacy-heading h2 { margin-top: 16px; }
+  .privacy-heading h2 { margin-top: 16px; }
   .section-intro { color: var(--muted); font-size: 16px; line-height: 1.9; }
 
-  .centered-heading { text-align: center; }
-  .centered-heading h2 { text-wrap: balance; }
-  .centered-heading > p:last-child { max-width: 58ch; margin: 16px auto 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
-  .acorn-trail { display: none; }
-  .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 32px; }
-  .audience-card { border-radius: 6px; padding: 24px; text-align: center; }
-  .audience-card h3 { --title-icon: 65.52px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: light-dark(#533566, #e1cafa); font-size: 19px; font-weight: 800; }
-  .audience-card:nth-child(2) h3 { color: var(--positive); }
-  .audience-card:last-child { grid-column: 1 / -1; }
-  .audience-card:last-child h3 { color: light-dark(#792d3c, #ffb9b2); }
-  @media (min-width: 1001px) {
-    .audience-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .audience-card:last-child { grid-column: auto; }
-  }
-  .audience-card p { margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.8; }
-  .audience-closing { margin-top: 24px; text-align: center; color: var(--muted); font-size: 16px; line-height: 1.8; }
   .privacy-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .privacy-heading > div:first-child { container-type: inline-size; }
   .privacy-heading h2 { font-size: clamp(22px, 8.5cqw, 40px); letter-spacing: -.04em; }
   .privacy-heading h2:lang(pt) { font-size: clamp(20px, 7cqw, 40px); }
   .privacy-heading .section-intro { max-width: 450px; margin-top: 23px; }
-  .privacy-stamp { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: var(--positive); }
-  .privacy-stamp svg { width: 24px; height: 24px; }
-  .privacy-stamp span { font-size: 12px; font-family: var(--font-mono); letter-spacing: .8px; font-weight: 600; }
   .privacy-features { display: grid; gap: 26px; }
   .privacy-card { display: flex; gap: 14px; align-items: flex-start; }
-  .privacy-icon { width: 26px; height: 26px; margin-top: 2px; color: var(--positive); }
+  .privacy-icon { flex: none; margin: -10px -7px 0; }
   .privacy-card h3 { font-size: 18px; font-weight: 750; margin-bottom: 6px; }
   .privacy-card p { font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
   .closing-layout {
@@ -319,7 +256,7 @@ const privacy = copy.privacy.features
   .closing-section .button { margin-top: 24px; min-width: 220px; font-size: 16px; gap: 10px; }
   .closing-section p { margin-top: 15px; font-size: 15px; line-height: 1.5; text-wrap: balance; color: var(--muted); }
   .maker-note {
-    background: color-mix(in srgb, var(--positive) 7%, var(--paper));
+    background: var(--paper);
     border-radius: 12px;
     padding: clamp(26px, 3vw, 40px);
   }
@@ -358,10 +295,10 @@ const privacy = copy.privacy.features
     .wordmark { width: 146px; }
     .nav-preferences { grid-template-columns: max-content 44px; gap: 10px; }
     .header-actions > .button { display: none; }
-    .theme-toggle { width: 44px; height: 44px; padding: 8px; }
-    .hero-visual { display: none; }
+    .theme-toggle { width: 44px; height: 44px; padding: 2px; }
+    .hero-visual, .hero-follow-up { display: none; }
     .button-small { font-size: 13px; padding-inline: 10px; min-height: 44px; min-width: 0; gap: 8px; white-space: normal; line-height: 1.4; text-align: center; }
-    .hero { padding-block: 32px 22px; }
+    .hero { padding-block: 32px; }
     h1 { font-size: clamp(42px, 10.5vw, 66px); letter-spacing: -.05em; }
     .hero-description { font-size: 17px; line-height: 1.55; margin-top: 20px; }
     .hero-kicker { margin-top: 0; font-size: 15px; letter-spacing: 1px; }
@@ -370,14 +307,9 @@ const privacy = copy.privacy.features
     .microcopy { font-size: 14px; }
     .section { padding-block: 64px 60px; }
     h2 { font-size: 34px; letter-spacing: -1.3px; }
-    .centered-heading { text-align: left; }
-    .centered-heading h2 { font-size: clamp(26px, 8vw, 34px); letter-spacing: -.04em; }
-    .centered-heading > p:last-child { margin-inline: 0; }
-    .centered-heading > p:last-child { font-size: 16px; }
     .privacy-heading { grid-template-columns: 1fr; gap: 32px; }
     .privacy-heading .section-intro { max-width: 500px; margin-top: 16px; line-height: 1.65; text-wrap: pretty; }
-    .privacy-stamp { display: none; }
-    .privacy-icon { width: 24px; height: 24px; }
+    .privacy-icon { width: 44px; height: 44px; margin: -7px -6px 0; }
     .closing-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px; }
     .closing-section { text-align: center; }
     .closing-section h2 { font-size: clamp(26px, 8vw, 34px); letter-spacing: -1.1px; }
@@ -422,36 +354,8 @@ const privacy = copy.privacy.features
     .walkthrough-button svg { display: none; }
   }
   .demo-trigger { display: none; }
-  @media (max-width: 767px) {
-    .demo-trigger:not([hidden]) {
-      --title-icon: 42px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: calc(100% - 4px);
-      margin-top: 20px;
-      padding: 12px;
-      text-align: left;
-      border: 1px solid var(--soft-line);
-      border-radius: 14px;
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .demo-trigger:not([hidden]) + .quiet-link { display: none; }
-    .demo-trigger:active { background: var(--subtle); }
-    .sample-habit { flex: 1; text-wrap: balance; }
-    .demo-label { display: flex; align-items: center; gap: 6px; color: var(--info); font-size: 14px; }
-    .demo-label svg { width: 20px; height: 20px; }
-  }
-  @media (max-width: 374px) {
-    .demo-trigger:not([hidden]) { --title-icon: 34px; padding: 10px; gap: 8px; }
-    .demo-label { max-width: 43%; }
-  }
   @media (min-width: 768px) and (pointer: coarse) {
     .demo-trigger:not([hidden]) { display: inline-flex; min-height: 44px; margin-right: 20px; color: var(--info); font-weight: 700; }
-    .demo-trigger :global([data-acorn]), .sample-habit { display: none; }
     .demo-label { display: flex; align-items: center; gap: 6px; }
     .demo-label svg { width: 20px; height: 20px; }
   }
@@ -480,46 +384,6 @@ const privacy = copy.privacy.features
     .demo-squirrel { display: none; }
     .hero-kicker { color: var(--positive); }
     .section { padding-block: 44px; }
-    .audience-grid {
-      --trail-gap: 44px;
-      gap: var(--trail-gap);
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 460px;
-      margin-inline: auto;
-    }
-    .audience-card {
-      position: relative;
-      padding: 0 30px;
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-      color: light-dark(#734793, #d5adfc);
-    }
-    .audience-card:nth-child(2) { color: var(--positive); }
-    .audience-card h3 { text-wrap: balance; }
-    .audience-card p { line-height: 1.55; text-wrap: pretty; }
-    .audience-closing { margin-top: 28px; text-wrap: balance; }
-    /* Each path runs between icon centres, stretching with the translated text. */
-    .acorn-trail {
-      display: block;
-      position: absolute;
-      top: 33px;
-      right: 0;
-      width: calc(50% - 44px);
-      height: calc(100% + var(--trail-gap));
-      pointer-events: none;
-    }
-    .audience-card:nth-child(2) .acorn-trail { left: 0; transform: scaleX(-1); }
-    .acorn-trail svg:first-child { width: 100%; height: 100%; overflow: visible; opacity: .7; }
-    .acorn-trail .sprout {
-      position: absolute;
-      right: calc(5% - 11px);
-      top: 44%;
-      width: 22px;
-      height: 22px;
-      background: var(--paper);
-      transform: rotate(12deg);
-    }
     .walkthrough-button { width: min(100% - 4px, 360px); }
   }
 </style>

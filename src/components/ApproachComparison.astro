@@ -9,7 +9,6 @@ interface Props {
 
 const { copy, language } = Astro.props
 const { traditional, unloops } = copy
-const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--offset)]'
 ---
 
 <section class="comparison" aria-labelledby="approach-title">
@@ -27,40 +26,42 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
     <button id="streak-tab" type="button" role="tab" aria-controls="streak-panel" aria-selected="false" tabindex="-1">{copy.traditionalTab}</button>
   </div>
   <div class="comparison-grid grid md:grid-cols-2">
-    <article id="streak-panel" class:list={['comparison-card traditional-card', cardClasses]}>
+    <article id="streak-panel" class="comparison-card traditional-card">
       <div class="comparison-card-heading">
-        <span class="card-icon muted" aria-hidden="true">
-          <svg class="streak-calendar" viewBox="0 0 32 32" focusable="false">
-            <rect x="2.5" y="5" width="27" height="24" rx="4" />
-            <path d="M9 2v6m14-6v6M3 11h26" />
-            <g fill="currentColor" stroke="none">
-              <circle cx="9" cy="16.5" r="2" />
-              <circle cx="16" cy="16.5" r="2" />
-              <circle cx="23" cy="16.5" r="2" />
-              <circle cx="9" cy="23.5" r="2" />
-              <circle cx="16" cy="23.5" r="2" />
-            </g>
-            <path d="m21 21.5 4 4m0-4-4 4" />
-          </svg>
-        </span>
+        <img class="streak-calendar" src="/illustrations/habits/calendar-days.svg" width="74" height="74" loading="lazy" alt="" />
         <div>
-          <p class="mini-label"><span class="hidden md:inline">{copy.traditionalLabel}</span><span class="md:hidden">{copy.streakApps}</span></p>
-          <h3>{copy.traditionalTitle}</h3>
+          <p class="mini-label">{copy.traditionalApproach}</p>
+          <h3>{copy.streakApps}</h3>
         </div>
       </div>
-      <ul>{traditional.map((item) => <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M8 12h8" /></svg><span>{item}</span></li>)}</ul>
+      <ul>{traditional.map((item) => (
+        <li>
+          <svg class="list-icon" aria-hidden="true" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="10" fill="#84919c" stroke="#fff6e8" stroke-width="2.4" />
+            <circle cx="18" cy="18" r="10" stroke="#482e26" stroke-width="1" />
+            <path d="M13 18H23" stroke="#482e26" stroke-width="4" />
+            <path d="M13 18H23" stroke="#ffebc5" stroke-width="2" />
+          </svg>
+          <span>{item}</span>
+        </li>
+      ))}</ul>
       <div class="streak-example"><div class="streak-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>0</span></div><p>{copy.traditionalFootnote}</p></div>
     </article>
-    <article id="unloops-panel" class:list={['comparison-card unloops-card', cardClasses]}>
+    <article id="unloops-panel" class="comparison-card unloops-card">
       <div class="comparison-card-heading">
-        <LandingAcorn variant="comparison" />
+        <LandingAcorn variant="comparison" grin />
         <div>
-          <p class="mini-label">{copy.unloopsLabel}</p>
-          <h3>{copy.unloopsTitle}</h3>
+          <p class="mini-label">{copy.unloopsApproach}</p>
+          <h3>{copy.unloopsLabel}</h3>
         </div>
       </div>
-      <ul>{unloops.map((item) => <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="m8 12 3 3 5-6" /></svg><span>{item}</span></li>)}</ul>
-      <div class="progress-example"><div class="progress-days" aria-hidden="true"><i></i><i></i><i></i><span>Ⅱ</span><i></i><i></i><i></i><svg><use href="#icon-arrow" /></svg></div><p>{copy.unloopsFootnote}</p></div>
+      <ul>{unloops.map((item) => (
+        <li>
+          <img class="list-icon" src="/illustrations/habits/check-circle.svg" width="36" height="36" loading="lazy" alt="" />
+          <span>{item}</span>
+        </li>
+      ))}</ul>
+      <div class="progress-example"><div class="progress-days" aria-hidden="true"><i></i><i></i><i></i><img src="/illustrations/habits/circle-dashed.svg" width="44" height="44" loading="lazy" alt="" /><i></i><i></i><i></i><svg><use href="#icon-arrow" /></svg></div><p>{copy.unloopsFootnote}</p></div>
     </article>
   </div>
   <p class="comparison-footnote">{copy.footnote}</p>
@@ -131,43 +132,65 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
   .comparison { width: min(1200px, calc(100% - var(--wrap-gutters))); margin-inline: auto; padding-block: 58px 54px; }
   .kicker { font-family: var(--font-mono); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; }
   .comparison-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
-  h2 { margin-top: 16px; font-size: clamp(32px, 4vw, 40px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
+  h2 { margin-top: 16px; font-size: clamp(32px, 4vw, 40px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; text-wrap: balance; }
   .comparison svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .section-intro { color: var(--muted); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
   .comparison-heading .section-intro { max-width: 460px; }
   .comparison-emphasis { color: var(--positive); }
-  .comparison-grid { gap: 25px; margin-top: 30px; }
-  .comparison-card { --panel-padding: 27px; display: flex; flex-direction: column; border-radius: 7px; padding: 28px var(--panel-padding) 0; overflow: hidden; }
-  .comparison-card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .card-icon { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 5px; background: var(--subtle); color: var(--accent); border: 2px solid var(--line); }
-  .streak-calendar { width: 34px; height: 34px; }
-  .card-icon.muted { color: var(--muted); background: var(--tint); }
-  .mini-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.1px; color: var(--muted); font-weight: 600; }
-  .comparison-card h3 { font-size: 18px; font-weight: 750; letter-spacing: -.5px; margin-top: 4px; }
+  .comparison-grid { margin-top: 30px; }
+  .traditional-card { background: var(--surface); }
+  .unloops-card {
+    --comparison-accent: color-mix(in srgb, var(--positive) 55%, var(--muted));
+    background: color-mix(in srgb, var(--positive-soft) 24%, var(--surface));
+  }
+  @media (min-width: 768px) {
+    .comparison-grid {
+      border: 2px solid var(--line);
+      border-radius: 7px;
+      box-shadow: 4px 4px var(--offset);
+      overflow: hidden;
+    }
+    .traditional-card { border-inline-end: 1px solid var(--soft-line); }
+    .comparison-heading .section-intro { max-width: min(460px, 48%); }
+  }
+  .comparison-card { --panel-padding: 27px; display: flex; flex-direction: column; padding: 28px var(--panel-padding) 0; overflow: hidden; }
+  .comparison-card-heading { display: flex; align-items: center; gap: 12px; }
+  .streak-calendar { flex: none; margin: -13px -10px -13px -16px; }
+  .comparison-card-heading :global([data-acorn="comparison"]),
+  .streak-calendar { transform: scale(1.2); }
+  .comparison-card-heading :global([data-acorn="comparison"]) { translate: 0 5px; }
+  .mini-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .8px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .comparison-card h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.25; font-weight: 800; letter-spacing: -.5px; margin-top: 4px; }
   .comparison-card ul { display: grid; flex: 1; align-content: start; gap: 20px; list-style: none; margin-top: 28px; padding: 0; }
   .comparison-card li { display: flex; gap: 11px; font-size: 16px; line-height: 1.8; color: var(--muted); }
-  .comparison-card li > svg { width: 28px; height: 28px; flex-shrink: 0; margin-top: 1px; }
-  .unloops-card li > svg { color: var(--info); }
-  .unloops-card .mini-label { color: var(--info); }
+  .list-icon { flex: none; width: 36px; height: 36px; margin: -4px; }
+  .unloops-card .mini-label { color: var(--comparison-accent); }
   .streak-example, .progress-example { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--soft-line); margin-top: 27px; padding-block: 20px; }
   .streak-example, .progress-example { margin-inline: calc(-1 * var(--panel-padding)); padding-inline: var(--panel-padding); }
   .streak-days, .progress-days { display: flex; align-items: center; gap: 5px; }
   .streak-days i { width: 12px; height: 20px; background: var(--soft-line); border: 1px solid var(--muted); }
   .streak-days span { width: 24px; height: 26px; border: 1px dashed var(--muted); color: var(--muted); text-align: center; font-size: 14px; }
   .streak-example p, .progress-example p { font-size: 14px; font-weight: 600; color: var(--ink); }
-  .progress-days i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
-  .progress-days span { width: 28px; height: 28px; border: 1px solid var(--accent); background: var(--subtle); color: var(--accent); border-radius: 50%; display: grid; place-items: center; font-size: 14px; }
-  .progress-days svg { width: 20px; height: 20px; color: var(--accent); }
+  .progress-days i { width: 12px; height: 12px; border-radius: 50%; background: var(--comparison-accent); }
+  .progress-days img { flex: none; margin: -8px; }
+  .progress-days svg { width: 20px; height: 20px; color: var(--comparison-accent); }
   .comparison-footnote { padding-top: 25px; text-align: center; color: var(--muted); font-size: 14px; }
+  @media (min-width: 768px) {
+    /* Share the heading, three comparison points and summary rows across both sides. */
+    .comparison-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+    .comparison-card ul { grid-row: span 3; grid-template-rows: subgrid; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .streak-example, .progress-example { flex-direction: column; align-items: flex-start; }
+    .streak-days, .progress-days { min-height: 28px; }
+  }
   @media (max-width: 1150px) {
     .comparison-card { --panel-padding: 23px; }
-
   }
   @media (max-width: 767px) {
     .comparison { padding-block: 42px; }
     .comparison-heading { display: block; container-type: inline-size; }
     .comparison-heading .section-intro { margin-top: 14px; }
-    h2 { text-wrap: balance; }
     h2:lang(en) { font-size: clamp(22px, 8.15cqw, 32px); }
     .comparison-switch:not([hidden]) {
       display: grid;
@@ -218,6 +241,9 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
     .unloops-card { order: -1; }
     .comparison-card {
       flex: 0 0 100%;
+      border: 2px solid var(--line);
+      border-radius: 7px;
+      box-shadow: 4px 4px var(--offset);
       min-width: 0;
       scroll-snap-align: start;
       --panel-padding: clamp(14px, 5vw, 20px);
@@ -225,9 +251,10 @@ const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4
     }
     .comparison-card:focus-visible { outline: 2px solid var(--info); outline-offset: -5px; }
     .comparison-card-heading > div { flex: 1; }
-    .progress-example p, .streak-example p { flex: 1 1 100px; }
+    .progress-example p, .streak-example p { flex: 1 1 100px; text-wrap: balance; }
     .comparison-card ul { gap: 14px; margin-top: 20px; }
-    .comparison-card li { line-height: 1.55; }
+    .comparison-card li { line-height: 1.55; text-wrap: pretty; }
+    .list-icon { margin-top: -6px; }
   }
   @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
     .comparison-grid { scroll-behavior: smooth; }

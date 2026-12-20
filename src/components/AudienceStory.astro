@@ -1,0 +1,105 @@
+---
+import LandingAcorn from './LandingAcorn.astro'
+import { audienceAccessCopy, type LandingLanguage } from '../lib/landing-copy'
+import { eveningStory } from '../lib/evening-story'
+
+interface Props {
+  language: LandingLanguage
+}
+
+const { language } = Astro.props
+const story = eveningStory[language]
+const access = audienceAccessCopy[language]
+const moments = [
+  { icon: 'phone-in-bed', time: '22:30', timeEn: '10:30 PM', trail: 'M1 22C92 -34 93 98 133 65C163 35 86 31 130 78Q161 112 239 106' },
+  { icon: 'take-a-pause', time: '22:50', timeEn: '10:50 PM', trail: 'M1 106C92 79 104 3 163 16Q198 23 239 15' },
+  { icon: 'reading', time: '23:00', timeEn: '11:00 PM', trail: null },
+] as const
+---
+
+<div class="evening">
+  <h2 id="audience-title">{story.heading}</h2>
+  <ol>
+    {moments.map(({ icon, time, timeEn, trail }, index) => (
+      <li>
+        <div class="character"><LandingAcorn variant={icon} /></div>
+        <div>
+          <time datetime={time}>{language === 'en' ? timeEn : time}</time>
+          <h3>{story.scenes[index].thought}</h3>
+          <p>{story.scenes[index].action}</p>
+        </div>
+        {trail && (
+          <svg class="thread" viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d={trail} vector-effect="non-scaling-stroke" />
+          </svg>
+        )}
+      </li>
+    ))}
+  </ol>
+  <footer>
+    <img src="/illustrations/habits/heart.svg" width="34" height="34" alt="" />
+    <p><strong>{access.title}</strong> {access.description}</p>
+  </footer>
+</div>
+
+<style>
+  .evening { max-width: 1220px; margin: auto; padding: 62px 38px 46px; text-align: center; }
+  h2 { font-size: clamp(32px, 3.3vw, 42px); line-height: 1.14; font-weight: 800; letter-spacing: -.043em; text-wrap: balance; }
+  p { font-size: 16px; line-height: 1.62; color: var(--muted); text-wrap: pretty; }
+  ol { list-style: none; padding: 0; margin: 36px 0 40px; display: flex; justify-content: space-between; }
+  li { position: relative; width: 30%; --hue: light-dark(#714794, #d4b8fa); }
+  li:nth-child(2) { --hue: light-dark(#336482, #9acdf3); padding-top: 90px; }
+  li:last-child { --hue: var(--positive); }
+  .character { display: flex; align-items: center; justify-content: center; --title-icon: 94px; }
+  /* Span one scene plus the gap between scenes, leaving both stickers clear. */
+  .thread {
+    position: absolute;
+    left: calc(50% + 58px);
+    width: calc(116.667% - 116px);
+    height: 124px;
+    top: 15px;
+    fill: none;
+    stroke: var(--hue);
+    opacity: .62;
+    stroke-linecap: round;
+    stroke-dasharray: 1 8;
+    stroke-width: 2.6px;
+  }
+  time { display: block; color: var(--hue); font: 600 13px/1.5 var(--font-mono); letter-spacing: 1px; margin: 17px 0 5px; }
+  h3 { font-size: clamp(20px, 1.9vw, 24px); letter-spacing: -.028em; font-weight: 800; line-height: 1.22; text-wrap: balance; }
+  li p { max-width: 32ch; margin: 9px auto 0; text-wrap: balance; }
+  footer { display: flex; gap: 8px; align-items: center; justify-content: center; }
+  footer p { font-size: 15px; text-align: left; }
+  footer strong { color: var(--ink); font-weight: 700; }
+  @media (max-width: 860px) {
+    .evening { max-width: 535px; padding: 38px 22px 33px; text-align: left; --size: 66px; }
+    ol { display: grid; gap: 30px; margin: 35px 0; }
+    li, li:nth-child(2) { width: 100%; padding: 0; display: grid; grid-template-columns: var(--size) 1fr; gap: 19px; }
+    .character { --title-icon: var(--size); align-self: start; }
+    .thread { display: none; }
+    li:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 9px;
+      width: 34px;
+      top: calc(var(--size) + 8px);
+      bottom: -22px;
+      opacity: .62;
+      border-left: 3px dotted var(--hue);
+      border-radius: 50%;
+      transform: rotate(8deg);
+    }
+    li:nth-child(2)::after { transform: scaleX(-1) rotate(12deg); left: calc(var(--size) - 46px); }
+    li p { font-size: 15.5px; margin: 6px 0 0; max-width: none; line-height: 1.55; text-wrap: pretty; }
+    time { margin: 0 0 4px; font-size: 12px; }
+    footer { align-items: start; gap: 9px; }
+    footer img { width: 31px; height: 31px; margin-left: -5px; flex: none; }
+    footer p { font-size: 14px; }
+  }
+  @media (max-width: 365px) {
+    .evening { padding-inline: 16px; --size: 52px; }
+    li, li:nth-child(2) { gap: 13px; }
+    h3 { font-size: 19px; }
+    h2 { font-size: 28px; }
+  }
+</style>
