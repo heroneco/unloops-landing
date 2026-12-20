@@ -1,12 +1,12 @@
 diff --git a/src/components/habit/HabitCustomization.tsx b/src/components/habit/HabitCustomization.tsx
-index 65ab19e..75ec01d 100644
+index 974eb17..c0567b3 100644
 --- a/src/components/habit/HabitCustomization.tsx
 +++ b/src/components/habit/HabitCustomization.tsx
 @@ -1,3 +1,4 @@
 +import { guardPreviewHabitSave } from "@/lib/landingPreview";
  import { useEffect, useRef, useState, useSyncExternalStore } from "react";
  import { useNavigate } from "@tanstack/react-router";
- import { ArrowLeft, CalendarDays, Clock, Coins, Heart, ListChecks, Pencil, Repeat, Target } from "lucide-react";
+ import { ArrowLeft, CalendarDays, Clock, Coins, Heart, ListChecks, Pencil, Repeat, Target } from "@/components/icons";
 @@ -155,7 +156,7 @@ export function HabitCustomization({
      if (value !== "custom") setGoal(value);
    }
@@ -26,7 +26,7 @@ index 65ab19e..75ec01d 100644
    const optionalImpact = step === "frequency" || step === "money" || step === "time";
    const progress = `${t("habits.quick.step")} ${stepIndex + 1} ${t("habits.quick.of")} ${total}`;
 diff --git a/src/components/habit/HabitForm.tsx b/src/components/habit/HabitForm.tsx
-index 974c483..c79c74f 100644
+index abb2fd0..c1914ce 100644
 --- a/src/components/habit/HabitForm.tsx
 +++ b/src/components/habit/HabitForm.tsx
 @@ -1,3 +1,4 @@
@@ -71,7 +71,7 @@ index 974c483..c79c74f 100644
      if (onCancel) {
        onCancel();
 diff --git a/src/components/habit/QuickSetup.tsx b/src/components/habit/QuickSetup.tsx
-index afe7521..04194a9 100644
+index a34e8c3..91fc789 100644
 --- a/src/components/habit/QuickSetup.tsx
 +++ b/src/components/habit/QuickSetup.tsx
 @@ -1,3 +1,4 @@
@@ -98,7 +98,7 @@ index afe7521..04194a9 100644
    useEffect(() => {
      if (choosingTemplate && !customizing) heading.current?.querySelector("h1")?.focus();
 diff --git a/src/components/ui/drawer.tsx b/src/components/ui/drawer.tsx
-index 8e64498..7d33749 100644
+index 472f4b0..e010c85 100644
 --- a/src/components/ui/drawer.tsx
 +++ b/src/components/ui/drawer.tsx
 @@ -9,6 +9,7 @@ import { useAppFrame } from "@/hooks/use-app-frame";

@@ -20,16 +20,19 @@ function screenshotUrl(folder: string, screen = file) {
   return pathname + '?v=' + revision
 }
 
-const screens: Props['file'][] = [file]
-if (file !== 'break-a-habit') screens.push('break-a-habit')
+const layers: { screen: Props['file']; className?: string }[] = [{ screen: file }]
+if (file !== 'break-a-habit') layers.push({ screen: 'break-a-habit', className: 'shared-back' })
+if (file === 'take-a-pause' || file === 'log-a-slip') {
+  layers.push({ screen: 'take-a-pause', className: 'shared-help' })
+}
 ---
 
 <figure class="habit-screenshot device-shell" data-habit-screenshot={file}>
   <div class="device-screen">
-    {screens.map(screen => {
+    {layers.map(({ screen, className }) => {
       const light = screenshotUrl(lightFolder, screen)
       const dark = screenshotUrl(darkFolder, screen)
-      return <img class:list={{ 'shared-back': screen !== file }} src={light} data-light-src={light} data-dark-src={dark}
+      return <img class={className} src={light} data-light-src={light} data-dark-src={dark}
         width="800" height="1422" alt="" loading="lazy" decoding="async" />
     })}
   </div>
@@ -55,7 +58,7 @@ if (file !== 'break-a-habit') screens.push('break-a-habit')
     zoom.addEventListener('click', () => {
       const title = figure.closest('.flow')!.querySelector('h3')!
       viewer.querySelector('[data-title]')!.textContent = title.textContent
-      // Keep the localized back button and the current theme in the enlarged view.
+      // Keep the localized header and current theme in the enlarged view.
       imageSlot.replaceChildren(figure.querySelector('.device-screen')!.cloneNode(true))
       viewer.showModal()
       viewer.scrollTop = 0
@@ -74,8 +77,11 @@ if (file !== 'break-a-habit') screens.push('break-a-habit')
   .habit-screenshot { width: min(100%, 320px); margin-inline: auto; align-self: start; }
   .device-screen { position: relative; aspect-ratio: 800 / 1422; }
   img { display: block; width: 100%; height: 100%; }
-  /* Reuse the first screen's localized Back button. The rest of the header stays native. */
-  .shared-back { position: absolute; inset: 0; clip-path: inset(0 68% 90.3% 0); pointer-events: none; }
+  /* Keep the same controls across captures made at different viewport widths. */
+  .shared-back, .shared-help { position: absolute; inset: 0; pointer-events: none; }
+  .shared-back { clip-path: inset(0 68% 90.3% 0); }
+  /* Align the pause capture's help button with Back, 14px lower in the 1422px image. */
+  .shared-help { clip-path: inset(0 0 91.3% 50%); translate: 0 1%; }
   .zoom { position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; }
   @media (max-width: 767px) {
     .habit-screenshot { width: 100%; }

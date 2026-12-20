@@ -1,6 +1,6 @@
 # Landing walkthroughs
 
-Each mobile and desktop walkthrough shows one real app screen in the page's language and theme. The screenshots and interactive hero use [Unloops 127f6a4](https://github.com/heroneco/unloop/commit/127f6a4db1d79d8a93e12123308968292853e9e2). The hero starts with the same phone and reading habits as the walkthrough.
+Each mobile and desktop walkthrough shows one real app screen in the page's language and theme. The screenshots and interactive hero use [Unloops c2da26c](https://github.com/heroneco/unloop/commit/c2da26c5a3454bc0a1b766374006c9911256cdba). The hero starts with the same phone and reading habits as the walkthrough.
 
 The walkthroughs follow the same example in English, Polish, European Portuguese and Turkish. Someone who uses their phone in bed tries reading two pages before sleep.
 
@@ -15,4 +15,6 @@ Use a fresh, disposable browser context for each capture with only localized sam
 
 Save each phone screen as a lossless 800 × 1422 WebP. English dark files go in `public/videos/` and English light files in `public/videos/light/`. Other languages use `public/videos/{pl,pt,tr}/{light,dark}/`.
 
-The phone frame uses the same aspect ratio on every slide. `HabitScreenshot.astro` reuses the first capture’s Back button for each language and theme. Keep the top-left 32% of the width and 9.7% of the height clear of other content when recapturing. Check this area against the longest translated button and the top of the slip form.
+The phone frame uses the same aspect ratio on every slide. `HabitScreenshot.astro` takes Back from the first capture and Get help now from the pause capture in the current language and theme. The pause and slip screens share both controls, including in the enlarged view.
+
+Keep the top 9.7% of the screen clear of other content in the leftmost 32% and, for pause and slip, the right half. The help crop moves down 1% to align with Back. After each refresh, compare both headers at the same display size and check that the longest labels and the slip title fit.

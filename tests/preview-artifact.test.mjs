@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../public/unloops-preview/', import.meta.url
 
 test('real app artifact includes every hashed client asset and no backend or service worker', async () => {
   const metadata = JSON.parse(await fs.readFile(path.join(root, 'build-info.json'), 'utf8'))
-  assert.equal(metadata.sourceCommit, '127f6a4db1d79d8a93e12123308968292853e9e2')
+  assert.equal(metadata.sourceCommit, 'c2da26c5a3454bc0a1b766374006c9911256cdba')
   assert.equal(metadata.mode, 'isolated-landing-preview')
   assert.equal(metadata.backendIncluded, false)
   assert.equal(metadata.sourceStylesUnchanged, true)
@@ -37,4 +37,13 @@ test('real app artifact includes every hashed client asset and no backend or ser
   const bootstrap = html.indexOf('const previewBuild = true')
   const secondScript = html.indexOf('<script', firstScript + 7)
   assert(firstScript < bootstrap && bootstrap < secondScript, 'Isolation runs before app hydration')
+})
+
+test('embedded habit artwork keeps its relative icon keys', async () => {
+  const metadata = JSON.parse(await fs.readFile(path.join(root, 'build-info.json'), 'utf8'))
+  const chunks = metadata.files.filter(file => file.path.endsWith('.js'))
+  const scripts = await Promise.all(chunks.map(file => fs.readFile(path.join(root, file.path), 'utf8')))
+  const artwork = scripts.find(script => script.includes('../../assets/habits/icons/'))
+  assert.ok(artwork, 'Missing bundled habit icons')
+  assert.ok(!artwork.includes('unloops-preview/icons/${'), 'Internal icon keys must match the bundled artwork')
 })

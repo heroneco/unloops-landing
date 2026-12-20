@@ -9,7 +9,7 @@ const app = path.resolve(process.argv[2] || path.join(workspace, '.astro/unloops
 const output = path.join(app, '.output/public')
 const destination = path.join(workspace, 'public/unloops-preview')
 const base = '/unloops-preview'
-const sourceCommit = '127f6a4db1d79d8a93e12123308968292853e9e2'
+const sourceCommit = 'c2da26c5a3454bc0a1b766374006c9911256cdba'
 const csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'"
 
 function withinWorkspace(value) {
@@ -104,8 +104,9 @@ const staticFiles = entries.filter(entry => entry.isFile() && !excluded.has(entr
 function namespaceAssets(text) {
   for (const delimiter of ['"', "'", '`', '(']) {
     for (const directory of staticDirectories) text = text.replaceAll(`${delimiter}/${directory}/`, `${delimiter}${base}/${directory}/`)
-    // Vite's preload dependency map uses root-relative entries without a slash.
-    for (const directory of staticDirectories) text = text.replaceAll(`${delimiter}${directory}/`, `${delimiter}${base.slice(1)}/${directory}/`)
+    // Only Vite preload paths need a prefix without a leading slash.
+    // Relative strings such as icons/<id> are keys in the app's artwork map.
+    text = text.replaceAll(`${delimiter}assets/`, `${delimiter}${base.slice(1)}/assets/`)
     for (const file of staticFiles) text = text.replaceAll(`${delimiter}/${file}`, `${delimiter}${base}/${file}`)
   }
   return text
