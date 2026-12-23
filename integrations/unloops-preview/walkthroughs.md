@@ -7,7 +7,7 @@ The walkthroughs follow the same example in English, Polish, European Portuguese
 | Section | Screen to capture | File stem | Viewport |
 | --- | --- | --- | --- |
 | Break a habit | Select Phone in bed from the phone and scrolling suggestions | `break-a-habit` | 420 × 747 |
-| Take a pause | Choose Take a breath, go to Before you start, and select 6 on the acorn scale | `take-a-pause` | 400 × 711 |
+| Take a pause | Open `/breathe`, start Box breathing, and capture the inhale with 2 seconds left | `take-a-pause` | 400 × 711 |
 | Log a slip | Select late-night boredom and the plan to read two pages | `log-a-slip` | 450 × 800, or 480 × 853 in Turkish |
 | Build a habit | Select Reading from the learning suggestions | `build-a-habit` | 400 × 711 |
 
@@ -15,6 +15,4 @@ Use a fresh, disposable browser context for each capture with only localized sam
 
 Save each phone screen as a lossless 800 × 1422 WebP. English dark files go in `public/videos/` and English light files in `public/videos/light/`. Other languages use `public/videos/{pl,pt,tr}/{light,dark}/`.
 
-The phone frame uses the same aspect ratio on every slide. `HabitScreenshot.astro` takes Back from the first capture and Get help now from the pause capture in the current language and theme. The pause and slip screens share both controls, including in the enlarged view.
-
-Keep the top 10% of the screen clear of other content in the leftmost 32% and, for pause and slip, the right half. The help crop moves up 0.7% to align with Back. After each refresh, compare both headers at the same display size and check that the longest labels and the slip title fit.
+The phone frame uses the same aspect ratio on every slide. `HabitScreenshot.astro` reuses the first capture’s localized Back button on the slip and build screens. Keep the top 10% of the leftmost 32% clear of other content on those screens. The slip screen keeps its own help button. Breathe shows the full app header, timer and bottom navigation without any overlays, including in the enlarged view.

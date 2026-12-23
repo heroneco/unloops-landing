@@ -21,9 +21,8 @@ function screenshotUrl(folder: string, screen = file) {
 }
 
 const layers: { screen: Props['file']; className?: string }[] = [{ screen: file }]
-if (file !== 'break-a-habit') layers.push({ screen: 'break-a-habit', className: 'shared-back' })
-if (file === 'take-a-pause' || file === 'log-a-slip') {
-  layers.push({ screen: 'take-a-pause', className: 'shared-help' })
+if (file === 'log-a-slip' || file === 'build-a-habit') {
+  layers.push({ screen: 'break-a-habit', className: 'shared-back' })
 }
 ---
 
@@ -77,11 +76,8 @@ if (file === 'take-a-pause' || file === 'log-a-slip') {
   .habit-screenshot { width: min(100%, 320px); margin-inline: auto; align-self: start; }
   .device-screen { position: relative; aspect-ratio: 800 / 1422; }
   img { display: block; width: 100%; height: 100%; }
-  /* Keep the same controls across captures made at different viewport widths. */
-  .shared-back, .shared-help { position: absolute; inset: 0; pointer-events: none; }
-  .shared-back { clip-path: inset(0 68% 90% 0); }
-  /* Align the pause capture's help button with Back, 10px higher in the 1422px image. */
-  .shared-help { clip-path: inset(0 0 89.5% 50%); translate: 0 -0.7%; }
+  /* Only the setup and slip screens have a Back button. Breathe has its own navigation. */
+  .shared-back { position: absolute; inset: 0; pointer-events: none; clip-path: inset(0 68% 90% 0); }
   .zoom { position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; }
   @media (max-width: 767px) {
     .habit-screenshot { width: 100%; }
