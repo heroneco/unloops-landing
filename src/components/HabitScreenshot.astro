@@ -79,9 +79,9 @@ if (file === 'take-a-pause' || file === 'log-a-slip') {
   img { display: block; width: 100%; height: 100%; }
   /* Keep the same controls across captures made at different viewport widths. */
   .shared-back, .shared-help { position: absolute; inset: 0; pointer-events: none; }
-  .shared-back { clip-path: inset(0 68% 90.3% 0); }
-  /* Align the pause capture's help button with Back, 14px lower in the 1422px image. */
-  .shared-help { clip-path: inset(0 0 91.3% 50%); translate: 0 1%; }
+  .shared-back { clip-path: inset(0 68% 90% 0); }
+  /* Align the pause capture's help button with Back, 10px higher in the 1422px image. */
+  .shared-help { clip-path: inset(0 0 89.5% 50%); translate: 0 -0.7%; }
   .zoom { position: absolute; inset: 0; cursor: zoom-in; border-radius: inherit; }
   @media (max-width: 767px) {
     .habit-screenshot { width: 100%; }

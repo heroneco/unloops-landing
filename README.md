@@ -17,7 +17,7 @@ This repository uses Astro 7 and Tailwind 4 with `@tailwindcss/vite`. The older 
 
 Set `SITE_URL` to the landing page's deployed URL when building to generate canonical and OpenGraph URL metadata. The landing page layout uses no external fonts, analytics, or icon packages.
 
-The hero phone uses a 400 × 711 viewport and embeds the real application's compiled client, including its original components, styles, router, onboarding, and habit setup. It is pinned to repository commit `c2da26c5a3454bc0a1b766374006c9911256cdba`. The client is checked into `public/unloops-preview`, so a normal landing build needs no app checkout, backend, or credentials. This snapshot does not automatically update when the public app changes.
+The hero phone uses a 400 × 711 viewport and embeds the real application's compiled client, including its original components, styles, router, onboarding, and habit setup. It is pinned to repository commit `cb77843d2fb64083483c0a62d640a0349036306e`. The client is checked into `public/unloops-preview`, so a normal landing build needs no app checkout, backend, or credentials. This snapshot does not automatically update when the public app changes.
 
 The demo starts with a phone habit to change and a reading habit to build, localized to the current page. Visitors can start or extend a pause, try guided breathing, log a slip and mark reading done. The sample data lives only in the preview’s memory. Creating a personal habit or leaving the allowed routes offers a fresh start in the full app. Restart resets both examples.
 
