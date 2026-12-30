@@ -13,12 +13,9 @@ const { traditional, unloops } = copy
 
 <section class="comparison" aria-labelledby="approach-title">
   <div class="comparison-heading">
-    <div>
-      <p class="kicker">{copy.kicker}</p>
-      <h2 id="approach-title">{copy.heading[0]}{language === 'en'
-        ? <> <span class="comparison-emphasis">{copy.heading[1]}</span></>
-        : copy.heading[1] && <><br />{copy.heading[1]}</>}</h2>
-    </div>
+    <h2 id="approach-title">{copy.heading[0]}{language === 'en'
+      ? <> <span class="comparison-emphasis">{copy.heading[1]}</span></>
+      : copy.heading[1] && <><br />{copy.heading[1]}</>}</h2>
     {copy.intro && <p class="section-intro">{copy.intro}</p>}
   </div>
   <div class="comparison-switch" role="tablist" aria-labelledby="approach-title" hidden>
@@ -31,7 +28,7 @@ const { traditional, unloops } = copy
         <img class="streak-calendar" src="/illustrations/habits/calendar-days.svg" width="74" height="74" loading="lazy" alt="" />
         <div>
           <p class="mini-label">{copy.traditionalApproach}</p>
-          <h3>{copy.streakApps}</h3>
+          <h3><span class="approach-name">{copy.traditionalTab}</span><span class="outcome">{copy.traditionalOutcome}</span></h3>
         </div>
       </div>
       <ul>{traditional.map((item) => (
@@ -52,7 +49,7 @@ const { traditional, unloops } = copy
         <LandingAcorn variant="comparison" grin />
         <div>
           <p class="mini-label">{copy.unloopsApproach}</p>
-          <h3>{copy.unloopsLabel}</h3>
+          <h3><span class="approach-name">{copy.unloopsTab}</span><span class="outcome">{copy.unloopsOutcome}</span></h3>
         </div>
       </div>
       <ul>{unloops.map((item) => (
@@ -64,7 +61,6 @@ const { traditional, unloops } = copy
       <div class="progress-example"><div class="progress-days" aria-hidden="true"><i></i><i></i><i></i><img src="/illustrations/habits/circle-dashed.svg" width="44" height="44" loading="lazy" alt="" /><i></i><i></i><i></i><svg><use href="#icon-arrow" /></svg></div><p>{copy.unloopsFootnote}</p></div>
     </article>
   </div>
-  <p class="comparison-footnote">{copy.footnote}</p>
 </section>
 
 <script>
@@ -128,11 +124,10 @@ const { traditional, unloops } = copy
 </script>
 
 <style>
-  .comparison-switch { display: none; }
+  .comparison-switch, .outcome { display: none; }
   .comparison { width: min(1200px, calc(100% - var(--wrap-gutters))); margin-inline: auto; padding-block: 58px 54px; }
-  .kicker { font-family: var(--font-mono); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; }
-  .comparison-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
-  h2 { margin-top: 16px; font-size: clamp(32px, 4vw, 40px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; text-wrap: balance; }
+  .comparison-heading { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  h2 { font-size: clamp(32px, 4vw, 40px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; text-wrap: balance; }
   .comparison svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .section-intro { color: var(--muted); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
   .comparison-heading .section-intro { max-width: 460px; }
@@ -174,7 +169,6 @@ const { traditional, unloops } = copy
   .progress-days i { width: 12px; height: 12px; border-radius: 50%; background: var(--comparison-accent); }
   .progress-days img { flex: none; margin: -8px; }
   .progress-days svg { width: 20px; height: 20px; color: var(--comparison-accent); }
-  .comparison-footnote { padding-top: 25px; text-align: center; color: var(--muted); font-size: 14px; }
   @media (min-width: 768px) {
     /* Share the heading, three comparison points and summary rows across both sides. */
     .comparison-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
@@ -251,7 +245,12 @@ const { traditional, unloops } = copy
     }
     .comparison-card:focus-visible { outline: 2px solid var(--info); outline-offset: -5px; }
     .comparison-card-heading > div { flex: 1; }
-    .progress-example p, .streak-example p { flex: 1 1 100px; text-wrap: balance; }
+    .comparison-switch:not([hidden]) + .comparison-grid :is(.mini-label, .approach-name) { display: none; }
+    .comparison-switch:not([hidden]) + .comparison-grid .outcome { display: inline; }
+    .comparison-switch:not([hidden]) + .comparison-grid h3 { margin-top: 0; text-wrap: balance; }
+    .progress-days, .streak-days { display: none; }
+    .progress-example, .streak-example { padding-block: 15px; }
+    .progress-example p, .streak-example p { text-wrap: balance; }
     .comparison-card ul { gap: 14px; margin-top: 20px; }
     .comparison-card li { line-height: 1.55; text-wrap: pretty; }
     .list-icon { margin-top: -6px; }

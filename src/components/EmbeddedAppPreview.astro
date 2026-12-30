@@ -1,6 +1,7 @@
 ---
 import LandingAcorn from "./LandingAcorn.astro"
 import { previewCopy } from '../lib/preview-copy'
+import { appLink } from '../lib/landing-languages'
 import type { PreviewLanguage } from '../lib/preview-protocol'
 
 interface Props {
@@ -27,17 +28,19 @@ const copy = previewCopy[language]
       <div class="demo-icon"><LandingAcorn variant="comparison" /></div>
       <h3 id="preview-lock-title" tabindex="-1">{copy.title}</h3>
       <p id="preview-lock-description">{copy.description}</p>
-      <a href="https://app.unloops.org/" class="preview-open" target="_blank" rel="noopener noreferrer" title={copy.newTab}>{copy.open}</a>
+      <a href={appLink(language)} class="preview-open" target="_blank" rel="noopener noreferrer" title={copy.newTab}>{copy.open}</a>
       <button type="button" class="preview-restart" data-preview-restart>{copy.restart}</button>
     </div>
   </section>
   <p class="sr-only" role="status" aria-live="polite" data-preview-status>{copy.loading}</p>
-  <noscript><div class="preview-nojs"><a href="https://app.unloops.org/" target="_blank" rel="noopener noreferrer" title={copy.newTab}>{copy.open}</a></div></noscript>
+  <noscript><div class="preview-nojs"><a href={appLink(language)} target="_blank" rel="noopener noreferrer" title={copy.newTab}>{copy.open}</a></div></noscript>
 </div>
 
 <script>
   import { acceptsPreviewMessage, isPreviewLanguage, isPreviewTheme, PREVIEW_CHANNEL, PREVIEW_VERSION, previewUrl, type PreviewLanguage, type PreviewTheme } from '../lib/preview-protocol'
   import { previewCopy } from '../lib/preview-copy'
+
+  import { appLink } from '../lib/landing-languages'
 
   const preview = document.querySelector<HTMLElement>('#unloops-app-preview')!
   const frame = preview.querySelector<HTMLIFrameElement>('iframe')!
@@ -74,6 +77,7 @@ const copy = previewCopy[language]
     description.textContent = unavailable ? copy.unavailableBody : copy.description
     open.textContent = copy.open
     open.title = copy.newTab
+    open.href = appLink(language)
     restart.textContent = copy.restart
     preview.dataset.state = unavailable ? 'unavailable' : 'locked'
     overlay.hidden = false

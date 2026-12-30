@@ -1,7 +1,7 @@
 ---
 import AiResources from './AiResources.astro'
 import LanguageSwitcher from './LanguageSwitcher.astro'
-import type { LandingCopy, LandingLanguage } from '../lib/landing-copy'
+import { linkedInProfile, type LandingCopy, type LandingLanguage } from '../lib/landing-copy'
 
 interface Props {
   copy: LandingCopy
@@ -11,7 +11,10 @@ interface Props {
   pressClasses: string
 }
 const { copy, language, appUrl, cardClasses, pressClasses } = Astro.props
-const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split('Eylem')
+const credits = [
+  { text: copy.footer.makerCredit, name: 'Martyna', href: linkedInProfile, network: 'LinkedIn' },
+  { text: copy.footer.illustrationCredit, name: 'Eylem', href: 'https://www.instagram.com/graphik_hekate/', network: 'Instagram' },
+]
 ---
 
   <footer class="section-divider">
@@ -19,9 +22,21 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     <div class="footer-brand"><a href="#top" class="wordmark" aria-label={copy.a11y.home}><img src="/logos/unloops-wordmark.svg" width="696" height="124" alt="Unloops" class="dark:brightness-0 dark:invert" /></a><span>&copy; {new Date().getFullYear()} Unloops</span></div>
     <div class="footer-links"><a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a><button id="install-link" type="button" aria-controls="install-guide" aria-expanded="false" hidden>{copy.footer.installGuide}</button><noscript><a href="#install-guide">{copy.footer.installGuide}</a></noscript><LanguageSwitcher language={language} label={copy.a11y.languageSelector} compact /></div>
     </div>
-    <div class="footer-credit-row"><p class="illustration-credit wrap">{creditBeforeName}<a href="https://www.instagram.com/graphik_hekate/" target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label="Eylem: Instagram">Eylem</a><img src="/illustrations/habits/heart.svg" width="27" height="27" loading="lazy" alt="" />{creditAfterName}</p></div>
-    <div class="section-divider">
-      <details class="wrap resources"><summary>{copy.hero.resources}</summary><AiResources language={language} newTab={copy.a11y.newTab} /></details>
+    <div class="footer-credit-row">
+      <div class="wrap footer-meta">
+        <div class="credits">
+          {credits.map(({ text, name, href, network }) => {
+            const [before, after] = text.split(name)
+            return (
+              <p>{before}<a href={href} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} aria-label={name + ', ' + network}>{name}</a>{after}{name === 'Eylem' && <img src="/illustrations/habits/heart.svg" width="27" height="27" loading="lazy" alt="" />}</p>
+            )
+          })}
+        </div>
+        <details class="resources">
+          <summary>{copy.hero.resources}</summary>
+          <AiResources language={language} newTab={copy.a11y.newTab} />
+        </details>
+      </div>
     </div>
   <section id="install-guide" class:list={['install-guide wrap', cardClasses]} aria-labelledby="install-title">
     <div class="install-heading"><div><p class="kicker">{copy.install.kicker}</p><h2 id="install-title">{copy.install.heading}</h2></div><button type="button" class:list={['close-install', pressClasses]} id="close-install" aria-label={copy.install.close} hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg></button></div>
@@ -70,7 +85,12 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .wordmark { display: inline-flex; flex-shrink: 0; width: 168px; }
   .wordmark img { width: 100%; height: auto; }
   .kicker { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: 1.3px; color: var(--accent); text-transform: uppercase; }
-  .resources { font-size: 14px; color: var(--muted); }
+  .footer-meta { display: grid; align-items: start; gap: 8px 32px; }
+  .resources { min-width: 0; font-size: 14px; color: var(--muted); }
+  @media (min-width: 768px) {
+    .footer-meta { grid-template-columns: 1fr 1fr; }
+    .resources summary { margin-inline-start: auto; }
+  }
   .install-note { margin-inline: calc(-1 * var(--panel-padding)); padding-inline: var(--panel-padding); }
   .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; flex-wrap: wrap; padding-block: 35px 27px; }
   .footer-brand { display: flex; align-items: center; gap: 23px; }
@@ -82,10 +102,10 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .footer-links button:hover, .footer-links a:hover { color: var(--accent); }
   .footer-links svg { width: 20px; height: 20px; transform: rotate(-35deg); }
   .footer-credit-row { background-color: var(--paper); border-top: 1px solid var(--soft-line); padding-block: 18px; }
-  .illustration-credit { font-size: 13px; color: var(--muted); font-family: var(--font-mono); letter-spacing: .3px; }
-  .illustration-credit a { color: var(--plum); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
-  .illustration-credit img { display: inline-block; vertical-align: middle; }
-  .illustration-credit a:hover { color: var(--ink); }
+  .credits { font-size: 13px; line-height: 1.8; text-wrap: pretty; color: var(--muted); font-family: var(--font-mono); letter-spacing: .3px; }
+  .credits a { color: var(--plum); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+  .credits img { display: inline-block; vertical-align: middle; }
+  .credits a:hover { color: var(--ink); }
   .install-guide { --panel-padding: 28px; margin-block: 20px 45px; padding: var(--panel-padding); border-radius: 6px; scroll-margin-top: 25px; }
   .install-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .install-heading h2 { font-size: 28px; font-weight: 800; line-height: 1.2; margin-top: 10px; letter-spacing: -.8px; }
@@ -96,7 +116,7 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
   .install-grid h3 { font-size: 18px; font-weight: 750; margin-bottom: 10px; }
   .install-grid ol { list-style: decimal; padding-left: 17px; color: var(--muted); font-size: 16px; line-height: 2; }
   .install-guide .install-note { font-size: 14px; border-top: 1px solid var(--soft-line); padding-top: 17px; margin-top: 25px; }
-  .resources summary { cursor: pointer; padding-block: 16px; width: fit-content; }
+  .resources summary { cursor: pointer; padding-block: 12px; width: fit-content; min-height: 44px; }
   @media (max-width: 1000px) {
     .wrap { --wrap-gutters: 64px; }
     .footer-links { gap: 20px; }
@@ -106,7 +126,6 @@ const [creditBeforeName, creditAfterName] = copy.footer.illustrationCredit.split
     .site-footer { gap: 27px; align-items: flex-start; }
     .footer-brand { width: 100%; justify-content: space-between; gap: 15px; }
     .footer-links { flex-wrap: wrap; gap: 22px; width: 100%; font-size: 14px; }
-    .illustration-credit { font-size: 13px; }
     .install-guide { --panel-padding: 22px; }
     .install-heading h2 { font-size: 25px; }
     .install-grid { gap: 24px; }

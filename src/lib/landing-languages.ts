@@ -6,3 +6,7 @@ export const landingLanguages = [
 ] as const
 
 export type LandingLanguage = typeof landingLanguages[number]['language']
+
+export function appLink(language: LandingLanguage) {
+  return 'https://app.unloops.org/?lang=' + language
+}

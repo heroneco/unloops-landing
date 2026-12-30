@@ -1,6 +1,6 @@
 ---
 import LandingAcorn from './LandingAcorn.astro'
-import type { CollaborationCopy } from '../lib/landing-copy'
+import { linkedInProfile, type CollaborationCopy } from '../lib/landing-copy'
 
 interface Props {
   copy: CollaborationCopy
@@ -8,12 +8,12 @@ interface Props {
 }
 
 const { copy, newTab } = Astro.props
-const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
 ---
 
 <div class="collaboration-layout">
   <header class="collaboration-intro">
     <h2 id="collaboration-title">{copy.title}</h2>
+    <p class="invitation">{copy.invitation}</p>
     <p class="contact">
       <a class="collaboration-link" href={linkedInProfile} target="_blank" rel="noopener noreferrer" title={newTab}>{copy.contact}</a>
       <LandingAcorn variant="contact" />
@@ -50,7 +50,7 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
   }
 
   h2 {
-    font-size: clamp(30px, 4vw, 40px);
+    font-size: clamp(30px, 3vw, 34px);
     font-weight: 800;
     letter-spacing: -.04em;
     line-height: 1.2;
@@ -58,6 +58,7 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
 
   p { color: var(--muted); line-height: 1.7; }
   .collaboration-intro p { margin-top: 16px; font-size: 17px; }
+  .invitation { max-width: 56ch; margin-inline: auto; text-wrap: balance; }
   .contact { display: flex; align-items: center; justify-content: center; }
   .open-source { text-align: center; margin-top: 20px; font-size: 15px; }
   summary { cursor: pointer; margin: auto; width: fit-content; color: var(--accent); padding-block: 12px; font-size: 16px; font-weight: 750; }
@@ -97,9 +98,13 @@ const linkedInProfile = 'https://www.linkedin.com/in/mkwojcik/'
   .chevron { display: none; }
   summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
+  @media (min-width: 768px) {
+    details[open] summary { margin-bottom: 14px; }
+  }
+
   @media (max-width: 767px) {
     .collaboration-intro { margin-inline: 0; text-align: left; }
-    h2 { text-wrap: balance; }
+    h2 { font-size: clamp(30px, 4vw, 40px); text-wrap: balance; }
     .collaboration-intro p { margin-top: 12px; font-size: 16px; text-wrap: balance; }
     .collaboration-intro .contact { justify-content: flex-start; gap: 8px; margin-top: 4px; }
     .open-source { text-align: left; }

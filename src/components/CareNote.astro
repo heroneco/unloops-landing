@@ -1,0 +1,33 @@
+---
+import { audienceAccessCopy, type LandingLanguage } from '../lib/landing-copy'
+
+interface Props {
+  language: LandingLanguage
+}
+
+const access = audienceAccessCopy[Astro.props.language]
+---
+
+<aside aria-label={access.title}>
+  <img src="/illustrations/habits/heart.svg" width="32" height="32" alt="" />
+  <p><strong>{access.title}</strong> {access.description}</p>
+</aside>
+
+<style>
+  aside {
+    display: flex;
+    align-items: flex-start;
+    justify-self: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    text-wrap: balance;
+    text-align: center;
+  }
+  aside img { flex: none; margin-top: -4px; }
+  aside strong { color: var(--ink); }
+  @media (max-width: 767px) {
+    aside { font-size: 14px; text-align: left; text-wrap: pretty; }
+  }
+</style>

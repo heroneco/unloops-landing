@@ -13,7 +13,7 @@
     --walkthrough-blue-bg: color-mix(in srgb, var(--paper), var(--walkthrough-blue) var(--walkthrough-tint));
     --walkthrough-amber-bg: color-mix(in srgb, var(--paper), var(--walkthrough-amber) var(--walkthrough-tint));
     --walkthrough-green-bg: color-mix(in srgb, var(--paper), var(--walkthrough-green) var(--walkthrough-tint));
-    --device-edge: #7195aa;
+    --device-edge: #54788f;
     --device-body: #d7eaf6;
   }
 

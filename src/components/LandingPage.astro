@@ -9,6 +9,8 @@ import CollaborationSection from './CollaborationSection.astro'
 import EmbeddedAppPreview from './EmbeddedAppPreview.astro'
 import HabitFlows from './HabitFlows.astro'
 import LanguageSwitcher from './LanguageSwitcher.astro'
+import CareNote from './CareNote.astro'
+import { appLink } from '../lib/landing-languages'
 import { collaborationCopy, landingCopy, type LandingLanguage } from '../lib/landing-copy'
 
 interface Props {
@@ -19,7 +21,7 @@ const { language = 'en' } = Astro.props
 const copy = landingCopy[language]
 const collaboration = collaborationCopy[language]
 
-const appUrl = 'https://app.unloops.org/'
+const appUrl = appLink(language)
 const cardClasses = 'border-2 border-[var(--line)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--offset)]'
 const pressClasses = 'border-2 border-[var(--line)] shadow-[3px_3px_0px_0px_var(--offset)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all'
 const privacy = copy.privacy.features
@@ -35,15 +37,12 @@ const privacy = copy.privacy.features
   <header class="page-divider"><div class="site-header wrap">
     <a href="#top" class="wordmark" aria-label={copy.a11y.home}><img src="/logos/unloops-wordmark.svg" width="696" height="124" alt="Unloops" class="dark:brightness-0 dark:invert" /></a>
     <nav class="main-nav" aria-label={copy.a11y.mainNavigation}><a href="#how-it-works">{copy.nav.how}</a><a href="#who-its-for">{copy.nav.story}</a><a href="#privacy">{copy.nav.privacy}</a></nav>
-    <div class="header-actions">
-      <div class="nav-preferences">
+    <div class="nav-preferences">
       <LanguageSwitcher language={language} label={copy.a11y.languageSelector} dropdownOnMobile />
       <button type="button" id="theme-toggle" class:list={['theme-toggle bg-[var(--surface)]', pressClasses]} aria-label={copy.a11y.themeToDark} aria-pressed="false" hidden>
         <img class="hidden dark:block" src="/illustrations/habits/sleep.morning-light.svg" width="36" height="36" alt="" />
         <img class="block dark:hidden" src="/illustrations/habits/sleep.wind-down.svg" width="36" height="36" alt="" />
       </button>
-      </div>
-      <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button button-small', pressClasses]}>{copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg></a>
     </div>
   </div></header>
 
@@ -70,10 +69,7 @@ const privacy = copy.privacy.features
       <img class="demo-squirrel" src="/illustrations/squirrel.webp" width="792" height="744" alt="" />
       <div class="hero-visual">
         <div class="phone-preview">
-          <p id="live-preview-caption" class="preview-caption">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8 13 5-6 2-2 6ZM4 4l2 2M3 10H1M10 3V1M5 14l-2 2M14 5l2-2" /></svg>
-            {copy.hero.previewCaption}
-          </p>
+          <p id="live-preview-caption" class="preview-caption">{copy.hero.previewCaption}</p>
           <div class="device-shell">
             <div class="device-screen hero-screen">
               <div class="hero-viewport">
@@ -103,6 +99,21 @@ const privacy = copy.privacy.features
       </HabitFlows>
     </div>
 
+    <script is:inline>
+      // Match the reading and tab order to the layout before the walkthrough initializes.
+      (() => {
+        const mobile = window.matchMedia('(max-width: 767px)')
+        const comparison = document.getElementById('approach')
+        const walkthrough = document.getElementById('how-it-works')
+        function orderSections() {
+          if (mobile.matches) comparison.before(walkthrough)
+          else walkthrough.before(comparison)
+        }
+        if (mobile.matches) orderSections()
+        mobile.addEventListener('change', orderSections)
+      })()
+    </script>
+
     <section id="who-its-for" class="section-divider" aria-labelledby="audience-title">
       <AudienceStory {language} />
     </section>
@@ -110,7 +121,6 @@ const privacy = copy.privacy.features
     <section id="privacy" class="section-divider" aria-labelledby="privacy-title"><div class="privacy-section wrap section">
       <div class="privacy-heading">
         <div>
-          <p class="kicker">{copy.privacy.kicker}</p>
           <h2 id="privacy-title">{copy.privacy.heading.join(' ')}</h2>
           <p class="section-intro">{copy.privacy.intro}</p>
         </div>
@@ -131,27 +141,13 @@ const privacy = copy.privacy.features
     <section id="closing" class="section-divider" aria-labelledby="closing-title">
       <div class="closing-layout wrap">
         <div class="closing-section">
-          <h2 id="closing-title">{copy.closing.heading[0]}{copy.closing.heading[1] && <><br />{copy.closing.heading[1]}</>}</h2>
+          <h2 id="closing-title">{copy.closing.heading}</h2>
           <a href={appUrl} target="_blank" rel="noopener noreferrer" title={copy.a11y.newTab} class:list={['button', pressClasses]}>
             {copy.hero.cta}<svg aria-hidden="true"><use href="#icon-arrow" /></svg>
           </a>
           <p>{copy.closing.reassurance}</p>
         </div>
-
-        <aside class="maker-note" aria-label={copy.a11y.authorNote}>
-          <p class="kicker">
-            <svg class="opening-quote" viewBox="0 0 32 24" aria-hidden="true">
-              <path d="M13 2C7 5 2 11 2 17c0 3 2 5 5 5 4 0 6-3 6-6 0-3-3-5-6-4 1-3 4-6 7-8Z" />
-              <path d="M29 1C22 5 17 11 17 17c0 3 2 5 5 5 4 0 6-3 6-6 0-4-3-5-6-4 2-4 5-6 9-9Z" />
-            </svg>
-            {copy.privacy.author.kicker}
-          </p>
-          <blockquote>{copy.privacy.author.quote}</blockquote>
-          <p class="maker-signature">
-            <strong>{copy.privacy.author.name}</strong>
-            <span>{copy.privacy.author.role}</span>
-          </p>
-        </aside>
+        <CareNote {language} />
       </div>
     </section>
 
@@ -187,15 +183,12 @@ const privacy = copy.privacy.features
   .main-nav { display: flex; gap: 24px; font-size: 14px; font-weight: 650; white-space: nowrap; }
   .main-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 2px; text-underline-offset: 7px; }
   .main-nav a:hover { text-decoration-line: underline; }
-  .header-actions { display: flex; align-items: center; gap: 14px; }
-  .header-actions > .button { flex: 0 0 224px; width: 224px; min-height: 44px; }
   .nav-preferences { display: grid; grid-template-columns: max-content 42px; align-items: center; gap: 14px; }
   .theme-toggle { width: 42px; height: 42px; flex-shrink: 0; padding: 1px; border-radius: 6px; }
   .theme-toggle:hover { background: var(--subtle); }
   .button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 54px; padding: 14px 22px; border-radius: 5px; border-color: var(--line); background: var(--highlight); color: var(--highlight-ink); font-size: 15px; font-weight: 750; }
   .button:hover { background: var(--highlight-hover); }
   .button svg { width: 22px; height: 22px; stroke-width: 2; }
-  .button-small { min-height: 42px; padding: 10px 14px; font-size: 13px; gap: 10px; white-space: nowrap; }
   .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: center; gap: 64px; max-width: 1080px; padding-top: 48px; padding-bottom: 72px; }
   .hero-copy { position: relative; z-index: 2; min-width: 0; max-width: 600px; }
   .kicker { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; font-weight: 600; letter-spacing: 1.3px; color: var(--accent); text-transform: uppercase; }
@@ -209,30 +202,15 @@ const privacy = copy.privacy.features
   .hero-button { margin-top: 28px; gap: 5px; font-size: 16px; }
   .hero-button svg { margin-left: 11px; }
   .microcopy { margin-top: 12px; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.7; }
-  .quiet-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 16px; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
-  .quiet-link svg { width: 22px; height: 22px; }
-  .quiet-link:hover { color: var(--accent); }
+  .quiet-link { display: none; }
   .hero-visual { display: flex; justify-content: center; min-width: 0; width: 100%; }
   .phone-preview { position: relative; --phone-width: 400px; --phone-height: 711px; --phone-scale: .84375; min-width: 0; width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .hero-screen { width: calc(var(--phone-width) * var(--phone-scale)); height: calc(var(--phone-height) * var(--phone-scale)); }
   .hero-viewport { width: var(--phone-width); height: var(--phone-height); transform: scale(var(--phone-scale)); transform-origin: top left; }
   @media (max-height: 800px) and (min-width: 1001px) { .phone-preview { --phone-scale: .7875; } }
-  .preview-caption {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--info);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.4;
-    text-align: center;
-    text-wrap: balance;
-  }
-  .preview-caption svg { width: 21px; height: 21px; }
+  .preview-caption { color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.4; text-align: center; }
   .section { padding-block: 74px 68px; scroll-margin-top: 25px; }
   h2 { font-size: 40px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.2; }
-  .privacy-heading h2 { margin-top: 16px; }
   .section-intro { color: var(--muted); font-size: 16px; line-height: 1.9; }
 
   .privacy-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
@@ -245,36 +223,13 @@ const privacy = copy.privacy.features
   .privacy-icon { flex: none; margin: -10px -7px 0; }
   .privacy-card h3 { font-size: 18px; font-weight: 750; margin-bottom: 6px; }
   .privacy-card p { font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
-  .closing-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
-    gap: clamp(32px, 5vw, 80px);
-    align-items: center;
-    padding-block: clamp(48px, 5vw, 72px);
-  }
-  .closing-section h2 { scroll-margin-top: 144px; font-size: clamp(28px, 3.5vw, 40px); letter-spacing: -.04em; text-wrap: balance; }
+  .closing-layout { display: grid; gap: 32px; padding-block: clamp(52px, 5vw, 72px); }
+  .closing-section { text-align: center; }
+  .closing-section h2 { font-size: clamp(28px, 3.5vw, 40px); letter-spacing: -.04em; text-wrap: balance; }
   .closing-section .button { margin-top: 24px; min-width: 220px; font-size: 16px; gap: 10px; }
   .closing-section p { margin-top: 15px; font-size: 15px; line-height: 1.5; text-wrap: balance; color: var(--muted); }
-  .maker-note {
-    background: var(--paper);
-    border-radius: 12px;
-    padding: clamp(26px, 3vw, 40px);
-  }
-  .maker-note .kicker { display: flex; align-items: center; gap: 10px; }
-  .maker-note .opening-quote {
-    width: 26px;
-    height: 20px;
-    fill: currentColor;
-    stroke: none;
-    transform: rotate(-6deg);
-  }
-  .maker-note blockquote { margin-block: 14px 20px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; text-wrap: pretty; }
-  .maker-signature { font-size: 14px; color: var(--muted); line-height: 1.5; text-wrap: pretty; }
-  .maker-signature strong { display: block; margin-bottom: 2px; font-size: 16px; color: var(--positive); }
 
   @media (max-width: 1150px) {
-    .site-header { flex-wrap: wrap; row-gap: 2px; padding-block: 14px 6px; }
-    .main-nav { order: 3; width: 100%; justify-content: center; }
     .hero { gap: 48px; }
     h1 { font-size: clamp(54px, 5.5vw, 62px); }
     .privacy-heading { gap: 40px; }
@@ -291,14 +246,16 @@ const privacy = copy.privacy.features
   @media (max-width: 767px) {
 
     .wrap, .loop-section, .comparison-section { --wrap-gutters: 40px; }
-    .site-header { gap: 12px; min-height: 88px; padding-block: 20px; }
+    .site-header { gap: 12px; min-height: 72px; padding-block: 14px; }
     .wordmark { width: 146px; }
     .nav-preferences { grid-template-columns: max-content 44px; gap: 10px; }
-    .header-actions > .button { display: none; }
     .theme-toggle { width: 44px; height: 44px; padding: 2px; }
-    .hero-visual, .hero-follow-up { display: none; }
-    .button-small { font-size: 13px; padding-inline: 10px; min-height: 44px; min-width: 0; gap: 8px; white-space: normal; line-height: 1.4; text-align: center; }
-    .hero { padding-block: 32px; }
+    .hero-visual { display: none; }
+    /* The walkthrough already has its own heading inset. Offset the page scroll padding. */
+    .loop-section { scroll-margin-top: -25px; }
+    .quiet-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; margin-top: 6px; gap: 6px; color: var(--info); font-size: 15px; font-weight: 600; }
+    .quiet-link svg { width: 18px; height: 18px; }
+    .hero { padding-block: 32px 18px; }
     h1 { font-size: clamp(42px, 10.5vw, 66px); letter-spacing: -.05em; }
     .hero-description { font-size: 17px; line-height: 1.55; margin-top: 20px; }
     .hero-kicker { margin-top: 0; font-size: 15px; letter-spacing: 1px; }
@@ -310,19 +267,16 @@ const privacy = copy.privacy.features
     .privacy-heading { grid-template-columns: 1fr; gap: 32px; }
     .privacy-heading .section-intro { max-width: 500px; margin-top: 16px; line-height: 1.65; text-wrap: pretty; }
     .privacy-icon { width: 44px; height: 44px; margin: -7px -6px 0; }
-    .closing-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px; }
-    .closing-section { text-align: center; }
+    .closing-layout { gap: 26px; padding-block: 48px; }
     .closing-section h2 { font-size: clamp(26px, 8vw, 34px); letter-spacing: -1.1px; }
-    .closing-section .button { display: flex; width: calc(100% - 4px); min-width: 0; }
+    .closing-section .button { width: min(100% - 4px, 360px); min-width: 0; }
     .closing-section .button svg { width: 20px; height: 20px; }
-    .maker-note { padding: 24px clamp(18px, 5.5vw, 32px); }
 
   }
 
   @media (max-width: 359px) {
     .wrap, .loop-section, .comparison-section { --wrap-gutters: 32px; }
     .wordmark { width: 130px; }
-    .button-small { font-size: 13px; }
     h1 { font-size: 36px; letter-spacing: -.05em; }
     :global(html:lang(pl)) h1 > span { font-size: .88em; letter-spacing: -1.8px; }
     .hero-kicker { font-size: 15px; letter-spacing: .8px; }
@@ -355,7 +309,7 @@ const privacy = copy.privacy.features
   }
   .demo-trigger { display: none; }
   @media (min-width: 768px) and (pointer: coarse) {
-    .demo-trigger:not([hidden]) { display: inline-flex; min-height: 44px; margin-right: 20px; color: var(--info); font-weight: 700; }
+    .demo-trigger:not([hidden]) { display: inline-flex; min-height: 44px; margin-top: 8px; color: var(--info); font-weight: 700; }
     .demo-label { display: flex; align-items: center; gap: 6px; }
     .demo-label svg { width: 20px; height: 20px; }
   }
@@ -371,6 +325,9 @@ const privacy = copy.privacy.features
     .demo-squirrel { width: 114px; right: 361px; }
   }
   @media (min-width: 768px) and (max-width: 1000px) {
+    .site-header { gap: 14px; min-height: 84px; }
+    .wordmark { width: 140px; }
+    .main-nav { gap: 16px; }
     .hero { grid-template-columns: minmax(0, 1fr) 315px; gap: 24px; padding-block: 40px 58px; }
     .phone-preview { --phone-scale: .745; }
     h1 { font-size: clamp(40px, 5vw, 50px); letter-spacing: -.05em; }
@@ -378,7 +335,6 @@ const privacy = copy.privacy.features
     .demo-squirrel { width: 90px; right: 303px; }
   }
   @media (max-width: 767px) {
-    .site-header { min-height: 72px; padding-block: 14px; }
     .main-nav { display: none; }
     .hero-kicker { font-size: 13px; margin-bottom: 12px; }
     .demo-squirrel { display: none; }

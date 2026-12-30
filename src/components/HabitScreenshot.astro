@@ -8,10 +8,11 @@ interface Props {
   lightFolder: string
   darkFolder: string
   title: string
+  description: string
   enlarge: string
 }
 
-const { file, lightFolder, darkFolder, title, enlarge } = Astro.props
+const { file, lightFolder, darkFolder, title, description, enlarge } = Astro.props
 
 function screenshotUrl(folder: string, screen = file) {
   const pathname = folder + '/' + screen + '.webp'
@@ -32,7 +33,7 @@ if (file === 'log-a-slip' || file === 'build-a-habit') {
       const light = screenshotUrl(lightFolder, screen)
       const dark = screenshotUrl(darkFolder, screen)
       return <img class={className} src={light} data-light-src={light} data-dark-src={dark}
-        width="800" height="1422" alt="" loading="lazy" decoding="async" />
+        width="800" height="1422" alt={screen === file ? description : ""} loading="lazy" decoding="async" />
     })}
   </div>
   <button type="button" class="zoom" hidden aria-label={enlarge + ', ' + title} aria-haspopup="dialog"></button>

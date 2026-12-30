@@ -30,9 +30,21 @@ const flows = [
 <section class="habit-flows" aria-labelledby="how-it-works-title">
   <WalkthroughLandscape />
   <h2 id="how-it-works-title">{copy.heading}</h2>
+  <div class="slide-controls" hidden>
+    <button type="button" aria-label={controls.previous} aria-controls="steps" data-prev>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    </button>
+    <span aria-live="polite" aria-atomic="true">
+      <span data-count>1 / {flows.length}</span>
+      <span class="sr-only" data-current></span>
+    </span>
+    <button type="button" aria-label={controls.next} aria-controls="steps" data-next>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+  </div>
   <div id="steps">
     {flows.map(({ id, anchor }, index) => {
-      const { title, summary } = copy.flows[index]!
+      const { title, summary, description } = copy.flows[index]!
       return (
         <section id={anchor} class="flow" aria-labelledby={id + '-title'}>
           <div class="flow-copy">
@@ -46,25 +58,13 @@ const flows = [
             </button>
           </div>
           <div id={id + '-screen'} class="screen">
-            <HabitScreenshot file={id} {...screenshot} {title} enlarge={controls.enlarge} />
+            <HabitScreenshot file={id} {...screenshot} {title} {description} enlarge={controls.enlarge} />
           </div>
         </section>
       )
     })}
   </div>
   <div class="step-actions">
-    <div class="slide-controls" hidden>
-      <button type="button" aria-label={controls.previous} aria-controls="steps" data-prev>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-      </button>
-      <span aria-live="polite" aria-atomic="true">
-        <span data-count>1 / {flows.length}</span>
-        <span class="sr-only" data-current></span>
-      </span>
-      <button type="button" aria-label={controls.next} aria-controls="steps" data-next>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-      </button>
-    </div>
     <slot />
   </div>
   <dialog id="screen-viewer" aria-labelledby="viewer-title">
@@ -275,8 +275,10 @@ const flows = [
     h3 { font-size: 20px; }
   }
   @media (max-width: 767px) {
-    h2 { font-size: clamp(28px, 8.3vw, 34px); padding-block: 40px 26px; }
+    h2 { font-size: clamp(28px, 8.3vw, 34px); padding-block: 32px 22px; }
+    .habit-flows { display: grid; grid-template-columns: minmax(0, 1fr); --title-icon: 64px; }
     #steps {
+      grid-area: 2 / 1;
       display: flex;
       scroll-snap-type: x mandatory;
       overflow-x: auto;
@@ -288,25 +290,39 @@ const flows = [
       min-width: 0;
       grid-template-rows: 1fr auto;
       align-items: start;
-      padding-block: 0 16px;
+      padding-block: 0 18px;
       gap: 12px;
       scroll-snap-align: start;
       scroll-snap-stop: always;
     }
-    .flow-copy { --title-icon: 64px; max-width: 40ch; }
+    .flow-copy { --title-icon: inherit; max-width: 40ch; }
     .flow-copy :global([data-acorn]) { margin-bottom: 10px; }
+    .interactive .flow-copy :global([data-acorn]) { margin-bottom: 34px; }
     h3 { font-size: 22px; }
     p { line-height: 1.4; text-wrap: balance; }
-    .screen { width: min(100% - 48px, clamp(240px, 46svh - 126px, 300px)); }
-    .step-actions { gap: 16px; padding-block: 0 26px; }
+    .screen { width: min(100% - 48px, clamp(240px, 46svh - 138px, 300px)); }
+    .step-actions { padding-block: 0 26px; }
+    /* Keep the controls stationary while the acorns slide between them. */
     .slide-controls {
-      display: flex;
+      grid-area: 2 / 1;
+      align-self: start;
+      justify-self: center;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 44px 120px 44px;
       align-items: center;
-      justify-content: center;
-      gap: 22px;
-      font: 600 15px var(--font-mono);
+      height: var(--title-icon);
+      pointer-events: none;
+    }
+    .slide-controls span[aria-live] {
+      position: relative;
+      top: calc(var(--title-icon) / 2 + 13px);
+      text-align: center;
+      font: 600 13px var(--font-mono);
+      color: var(--muted);
     }
     .slide-controls button {
+      pointer-events: auto;
       display: grid;
       place-items: center;
       width: 44px;
@@ -319,22 +335,12 @@ const flows = [
     .slide-controls button:active { transform: translate(2px,2px); box-shadow: none; }
   }
   @media (max-width: 767px) and (max-height: 805px) {
-    .step-actions:has(.slide-controls:not([hidden])) {
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      max-width: 440px;
-      margin-inline: auto;
-      gap: 14px;
-      padding-inline: 16px;
-    }
-    .slide-controls { gap: clamp(5px, 10vw - 27px, 9px); font-size: 13px; }
-    .flow { gap: 10px; padding-bottom: 14px; }
-    h2 { padding-block: 32px 22px; }
-    .flow-copy { --title-icon: 58px; }
-    .screen { width: min(100% - 48px, clamp(230px, 46svh - 96px, 272px)); }
+    h2 { padding-block: 20px 14px; }
+    .flow { gap: 10px; padding-bottom: 12px; }
+    .habit-flows { --title-icon: 58px; }
+    .screen { width: min(100% - 48px, clamp(230px, 46svh - 138px, 272px)); }
   }
   @media (max-width: 359px) and (max-height: 805px) {
-    .step-actions:has(.slide-controls:not([hidden])) { padding-inline: 12px; gap: 10px; }
-    .flow { gap: 8px; padding-bottom: 12px; }
+    .flow { gap: 8px; }
   }
 </style>
